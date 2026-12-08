@@ -1,0 +1,2553 @@
+{
+  "seed": 20261207,
+  "graphviz_version": "dot - graphviz version 2.43.0 (0)",
+  "total_pairs": 120,
+  "pairs": [
+    {
+      "pair_id": "pair_000",
+      "index": 0,
+      "topology": "dag",
+      "edit_class": "E1",
+      "n_nodes_t": 22,
+      "n_nodes_t1": 22,
+      "n_edges_t": 37,
+      "n_edges_t1": 37,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_000_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_000_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_001",
+      "index": 1,
+      "topology": "dag",
+      "edit_class": "E1",
+      "n_nodes_t": 25,
+      "n_nodes_t1": 25,
+      "n_edges_t": 42,
+      "n_edges_t1": 42,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_001_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_001_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_002",
+      "index": 2,
+      "topology": "dag",
+      "edit_class": "E1",
+      "n_nodes_t": 35,
+      "n_nodes_t1": 35,
+      "n_edges_t": 84,
+      "n_edges_t1": 84,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_002_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_002_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_003",
+      "index": 3,
+      "topology": "dag",
+      "edit_class": "E1",
+      "n_nodes_t": 27,
+      "n_nodes_t1": 27,
+      "n_edges_t": 64,
+      "n_edges_t1": 64,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_003_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_003_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_004",
+      "index": 4,
+      "topology": "dag",
+      "edit_class": "E1",
+      "n_nodes_t": 41,
+      "n_nodes_t1": 41,
+      "n_edges_t": 98,
+      "n_edges_t1": 98,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_004_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_004_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_005",
+      "index": 5,
+      "topology": "dag",
+      "edit_class": "E1",
+      "n_nodes_t": 34,
+      "n_nodes_t1": 34,
+      "n_edges_t": 57,
+      "n_edges_t1": 57,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_005_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_005_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_006",
+      "index": 6,
+      "topology": "dag",
+      "edit_class": "E1",
+      "n_nodes_t": 20,
+      "n_nodes_t1": 20,
+      "n_edges_t": 34,
+      "n_edges_t1": 34,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_006_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_006_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_007",
+      "index": 7,
+      "topology": "dag",
+      "edit_class": "E1",
+      "n_nodes_t": 26,
+      "n_nodes_t1": 26,
+      "n_edges_t": 62,
+      "n_edges_t1": 62,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_007_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_007_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_008",
+      "index": 8,
+      "topology": "dag",
+      "edit_class": "E2",
+      "n_nodes_t": 19,
+      "n_nodes_t1": 21,
+      "n_edges_t": 45,
+      "n_edges_t1": 50,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_008_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_008_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n00->n20",
+          "add_edge:n20->n14",
+          "add_node:n20",
+          "add_edge:n05->n21",
+          "add_edge:n21->n13",
+          "add_node:n21",
+          "add_shortcut:n00->n09"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_009",
+      "index": 9,
+      "topology": "dag",
+      "edit_class": "E2",
+      "n_nodes_t": 41,
+      "n_nodes_t1": 42,
+      "n_edges_t": 69,
+      "n_edges_t1": 71,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_009_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_009_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n11->n42",
+          "add_edge:n42->n36",
+          "add_node:n42"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_010",
+      "index": 10,
+      "topology": "dag",
+      "edit_class": "E2",
+      "n_nodes_t": 19,
+      "n_nodes_t1": 21,
+      "n_edges_t": 32,
+      "n_edges_t1": 36,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_010_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_010_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n01->n20",
+          "add_edge:n20->n11",
+          "add_node:n20",
+          "add_edge:n02->n21",
+          "add_edge:n21->n04",
+          "add_node:n21"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_011",
+      "index": 11,
+      "topology": "dag",
+      "edit_class": "E2",
+      "n_nodes_t": 33,
+      "n_nodes_t1": 36,
+      "n_edges_t": 56,
+      "n_edges_t1": 62,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_011_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_011_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n09->n34",
+          "add_edge:n34->n28",
+          "add_node:n34",
+          "add_edge:n01->n35",
+          "add_edge:n35->n10",
+          "add_node:n35",
+          "add_edge:n00->n36",
+          "add_edge:n36->n03",
+          "add_node:n36"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_012",
+      "index": 12,
+      "topology": "dag",
+      "edit_class": "E2",
+      "n_nodes_t": 32,
+      "n_nodes_t1": 34,
+      "n_edges_t": 76,
+      "n_edges_t1": 80,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_012_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_012_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n09->n33",
+          "add_edge:n33->n20",
+          "add_node:n33",
+          "add_edge:n28->n34",
+          "add_edge:n34->n12",
+          "add_node:n34"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_013",
+      "index": 13,
+      "topology": "dag",
+      "edit_class": "E2",
+      "n_nodes_t": 22,
+      "n_nodes_t1": 24,
+      "n_edges_t": 37,
+      "n_edges_t1": 42,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_013_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_013_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n17->n23",
+          "add_edge:n23->n07",
+          "add_node:n23",
+          "add_edge:n13->n24",
+          "add_edge:n24->n20",
+          "add_node:n24",
+          "add_shortcut:n08->n10"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_014",
+      "index": 14,
+      "topology": "dag",
+      "edit_class": "E2",
+      "n_nodes_t": 21,
+      "n_nodes_t1": 22,
+      "n_edges_t": 35,
+      "n_edges_t1": 38,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_014_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_014_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n10->n22",
+          "add_edge:n22->n16",
+          "add_node:n22",
+          "add_shortcut:n07->n15"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_015",
+      "index": 15,
+      "topology": "dag",
+      "edit_class": "E3",
+      "n_nodes_t": 36,
+      "n_nodes_t1": 36,
+      "n_edges_t": 86,
+      "n_edges_t1": 82,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_015_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_015_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n02->n03",
+          "del_edge:n23->n19",
+          "del_edge:n23->n22",
+          "del_edge:n01->n02"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_016",
+      "index": 16,
+      "topology": "dag",
+      "edit_class": "E3",
+      "n_nodes_t": 40,
+      "n_nodes_t1": 38,
+      "n_edges_t": 68,
+      "n_edges_t1": 64,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_016_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_016_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n00",
+          "del_node:n37"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_017",
+      "index": 17,
+      "topology": "dag",
+      "edit_class": "E3",
+      "n_nodes_t": 36,
+      "n_nodes_t1": 36,
+      "n_edges_t": 61,
+      "n_edges_t1": 59,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_017_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_017_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n33->n06",
+          "del_edge:n24->n04"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_018",
+      "index": 18,
+      "topology": "dag",
+      "edit_class": "E3",
+      "n_nodes_t": 33,
+      "n_nodes_t1": 31,
+      "n_edges_t": 56,
+      "n_edges_t1": 53,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_018_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_018_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n19",
+          "del_node:n00"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_019",
+      "index": 19,
+      "topology": "dag",
+      "edit_class": "E3",
+      "n_nodes_t": 40,
+      "n_nodes_t1": 40,
+      "n_edges_t": 68,
+      "n_edges_t1": 66,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_019_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_019_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n38->n22",
+          "del_edge:n08->n25"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_020",
+      "index": 20,
+      "topology": "dag",
+      "edit_class": "E3",
+      "n_nodes_t": 26,
+      "n_nodes_t1": 24,
+      "n_edges_t": 44,
+      "n_edges_t1": 40,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_020_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_020_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n11",
+          "del_node:n00"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_021",
+      "index": 21,
+      "topology": "dag",
+      "edit_class": "E3",
+      "n_nodes_t": 27,
+      "n_nodes_t1": 25,
+      "n_edges_t": 64,
+      "n_edges_t1": 58,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_021_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_021_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n02",
+          "del_node:n18"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_022",
+      "index": 22,
+      "topology": "dag",
+      "edit_class": "E3",
+      "n_nodes_t": 36,
+      "n_nodes_t1": 36,
+      "n_edges_t": 61,
+      "n_edges_t1": 58,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_022_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_022_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n21->n01",
+          "del_edge:n20->n34",
+          "del_edge:n02->n25"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_023",
+      "index": 23,
+      "topology": "dag",
+      "edit_class": "E4",
+      "n_nodes_t": 34,
+      "n_nodes_t1": 34,
+      "n_edges_t": 57,
+      "n_edges_t1": 59,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_023_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_023_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "rank_conflict:n04->n21",
+          "rank_conflict:n21->n33"
+        ],
+        "e4_variant": "rank_conflict"
+      }
+    },
+    {
+      "pair_id": "pair_024",
+      "index": 24,
+      "topology": "dag",
+      "edit_class": "E4",
+      "n_nodes_t": 40,
+      "n_nodes_t1": 40,
+      "n_edges_t": 68,
+      "n_edges_t1": 70,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_024_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_024_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "back_edge:n31->n14",
+          "back_edge:n36->n39"
+        ],
+        "e4_variant": "new_cycle"
+      }
+    },
+    {
+      "pair_id": "pair_025",
+      "index": 25,
+      "topology": "dag",
+      "edit_class": "E4",
+      "n_nodes_t": 34,
+      "n_nodes_t1": 34,
+      "n_edges_t": 57,
+      "n_edges_t1": 57,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_025_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_025_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "reverse:n28->n15",
+          "reverse:n32->n06"
+        ],
+        "e4_variant": "reverse_edge"
+      }
+    },
+    {
+      "pair_id": "pair_026",
+      "index": 26,
+      "topology": "dag",
+      "edit_class": "E4",
+      "n_nodes_t": 34,
+      "n_nodes_t1": 34,
+      "n_edges_t": 57,
+      "n_edges_t1": 59,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_026_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_026_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "rank_conflict:n15->n05",
+          "rank_conflict:n05->n12"
+        ],
+        "e4_variant": "rank_conflict"
+      }
+    },
+    {
+      "pair_id": "pair_027",
+      "index": 27,
+      "topology": "dag",
+      "edit_class": "E4",
+      "n_nodes_t": 24,
+      "n_nodes_t1": 24,
+      "n_edges_t": 57,
+      "n_edges_t1": 59,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_027_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_027_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "back_edge:n01->n14",
+          "back_edge:n17->n14"
+        ],
+        "e4_variant": "new_cycle"
+      }
+    },
+    {
+      "pair_id": "pair_028",
+      "index": 28,
+      "topology": "dag",
+      "edit_class": "E4",
+      "n_nodes_t": 40,
+      "n_nodes_t1": 40,
+      "n_edges_t": 96,
+      "n_edges_t1": 96,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_028_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_028_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "reverse:n36->n14",
+          "reverse:n08->n05"
+        ],
+        "e4_variant": "reverse_edge"
+      }
+    },
+    {
+      "pair_id": "pair_029",
+      "index": 29,
+      "topology": "dag",
+      "edit_class": "E4",
+      "n_nodes_t": 19,
+      "n_nodes_t1": 19,
+      "n_edges_t": 45,
+      "n_edges_t1": 47,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_029_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_029_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "rank_conflict:n01->n08",
+          "rank_conflict:n08->n06"
+        ],
+        "e4_variant": "rank_conflict"
+      }
+    },
+    {
+      "pair_id": "pair_030",
+      "index": 30,
+      "topology": "cyclic",
+      "edit_class": "E1",
+      "n_nodes_t": 18,
+      "n_nodes_t1": 18,
+      "n_edges_t": 31,
+      "n_edges_t1": 31,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_030_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_030_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_031",
+      "index": 31,
+      "topology": "cyclic",
+      "edit_class": "E1",
+      "n_nodes_t": 36,
+      "n_nodes_t1": 36,
+      "n_edges_t": 87,
+      "n_edges_t1": 87,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_031_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_031_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_032",
+      "index": 32,
+      "topology": "cyclic",
+      "edit_class": "E1",
+      "n_nodes_t": 24,
+      "n_nodes_t1": 24,
+      "n_edges_t": 60,
+      "n_edges_t1": 60,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_032_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_032_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_033",
+      "index": 33,
+      "topology": "cyclic",
+      "edit_class": "E1",
+      "n_nodes_t": 33,
+      "n_nodes_t1": 33,
+      "n_edges_t": 59,
+      "n_edges_t1": 59,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_033_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_033_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_034",
+      "index": 34,
+      "topology": "cyclic",
+      "edit_class": "E1",
+      "n_nodes_t": 29,
+      "n_nodes_t1": 29,
+      "n_edges_t": 72,
+      "n_edges_t1": 72,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_034_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_034_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_035",
+      "index": 35,
+      "topology": "cyclic",
+      "edit_class": "E1",
+      "n_nodes_t": 26,
+      "n_nodes_t1": 26,
+      "n_edges_t": 64,
+      "n_edges_t1": 64,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_035_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_035_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_036",
+      "index": 36,
+      "topology": "cyclic",
+      "edit_class": "E1",
+      "n_nodes_t": 28,
+      "n_nodes_t1": 28,
+      "n_edges_t": 68,
+      "n_edges_t1": 68,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_036_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_036_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_037",
+      "index": 37,
+      "topology": "cyclic",
+      "edit_class": "E2",
+      "n_nodes_t": 19,
+      "n_nodes_t1": 22,
+      "n_edges_t": 46,
+      "n_edges_t1": 52,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_037_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_037_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n05->n20",
+          "add_edge:n20->n11",
+          "add_node:n20",
+          "add_edge:n01->n21",
+          "add_edge:n21->n11",
+          "add_node:n21",
+          "add_edge:n06->n22",
+          "add_edge:n22->n15",
+          "add_node:n22"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_038",
+      "index": 38,
+      "topology": "cyclic",
+      "edit_class": "E2",
+      "n_nodes_t": 39,
+      "n_nodes_t1": 41,
+      "n_edges_t": 68,
+      "n_edges_t1": 73,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_038_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_038_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n19->n40",
+          "add_edge:n40->n12",
+          "add_node:n40",
+          "add_edge:n22->n41",
+          "add_edge:n41->n38",
+          "add_node:n41",
+          "add_shortcut:n30->n02"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_039",
+      "index": 39,
+      "topology": "cyclic",
+      "edit_class": "E2",
+      "n_nodes_t": 31,
+      "n_nodes_t1": 34,
+      "n_edges_t": 78,
+      "n_edges_t1": 84,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_039_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_039_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n27->n32",
+          "add_edge:n32->n13",
+          "add_node:n32",
+          "add_edge:n19->n33",
+          "add_edge:n33->n23",
+          "add_node:n33",
+          "add_edge:n19->n34",
+          "add_edge:n34->n16",
+          "add_node:n34"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_040",
+      "index": 40,
+      "topology": "cyclic",
+      "edit_class": "E2",
+      "n_nodes_t": 22,
+      "n_nodes_t1": 24,
+      "n_edges_t": 41,
+      "n_edges_t1": 45,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_040_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_040_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n09->n23",
+          "add_edge:n23->n01",
+          "add_node:n23",
+          "add_edge:n06->n24",
+          "add_edge:n24->n02",
+          "add_node:n24"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_041",
+      "index": 41,
+      "topology": "cyclic",
+      "edit_class": "E2",
+      "n_nodes_t": 19,
+      "n_nodes_t1": 22,
+      "n_edges_t": 35,
+      "n_edges_t1": 41,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_041_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_041_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n17->n20",
+          "add_edge:n20->n03",
+          "add_node:n20",
+          "add_edge:n02->n21",
+          "add_edge:n21->n14",
+          "add_node:n21",
+          "add_edge:n17->n22",
+          "add_edge:n22->n15",
+          "add_node:n22"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_042",
+      "index": 42,
+      "topology": "cyclic",
+      "edit_class": "E2",
+      "n_nodes_t": 39,
+      "n_nodes_t1": 41,
+      "n_edges_t": 96,
+      "n_edges_t1": 101,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_042_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_042_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n02->n40",
+          "add_edge:n40->n15",
+          "add_node:n40",
+          "add_edge:n16->n41",
+          "add_edge:n41->n26",
+          "add_node:n41",
+          "add_shortcut:n29->n26"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_043",
+      "index": 43,
+      "topology": "cyclic",
+      "edit_class": "E2",
+      "n_nodes_t": 33,
+      "n_nodes_t1": 35,
+      "n_edges_t": 57,
+      "n_edges_t1": 61,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_043_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_043_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n19->n34",
+          "add_edge:n34->n21",
+          "add_node:n34",
+          "add_edge:n09->n35",
+          "add_edge:n35->n12",
+          "add_node:n35"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_044",
+      "index": 44,
+      "topology": "cyclic",
+      "edit_class": "E2",
+      "n_nodes_t": 25,
+      "n_nodes_t1": 27,
+      "n_edges_t": 63,
+      "n_edges_t1": 67,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_044_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_044_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n14->n26",
+          "add_edge:n26->n21",
+          "add_node:n26",
+          "add_edge:n15->n27",
+          "add_edge:n27->n18",
+          "add_node:n27"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_045",
+      "index": 45,
+      "topology": "cyclic",
+      "edit_class": "E3",
+      "n_nodes_t": 36,
+      "n_nodes_t1": 36,
+      "n_edges_t": 89,
+      "n_edges_t1": 86,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_045_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_045_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n34->n18",
+          "del_edge:n23->n15",
+          "del_edge:n30->n09"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_046",
+      "index": 46,
+      "topology": "cyclic",
+      "edit_class": "E3",
+      "n_nodes_t": 39,
+      "n_nodes_t1": 39,
+      "n_edges_t": 97,
+      "n_edges_t1": 93,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_046_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_046_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n17->n10",
+          "del_edge:n01->n06",
+          "del_edge:n16->n04",
+          "del_edge:n30->n17"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_047",
+      "index": 47,
+      "topology": "cyclic",
+      "edit_class": "E3",
+      "n_nodes_t": 41,
+      "n_nodes_t1": 40,
+      "n_edges_t": 72,
+      "n_edges_t1": 69,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_047_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_047_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n35"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_048",
+      "index": 48,
+      "topology": "cyclic",
+      "edit_class": "E3",
+      "n_nodes_t": 29,
+      "n_nodes_t1": 28,
+      "n_edges_t": 73,
+      "n_edges_t1": 68,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_048_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_048_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n27"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_049",
+      "index": 49,
+      "topology": "cyclic",
+      "edit_class": "E3",
+      "n_nodes_t": 34,
+      "n_nodes_t1": 32,
+      "n_edges_t": 82,
+      "n_edges_t1": 74,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_049_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_049_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n08",
+          "del_node:n30"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_050",
+      "index": 50,
+      "topology": "cyclic",
+      "edit_class": "E3",
+      "n_nodes_t": 37,
+      "n_nodes_t1": 36,
+      "n_edges_t": 64,
+      "n_edges_t1": 62,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_050_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_050_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n30"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_051",
+      "index": 51,
+      "topology": "cyclic",
+      "edit_class": "E3",
+      "n_nodes_t": 30,
+      "n_nodes_t1": 29,
+      "n_edges_t": 53,
+      "n_edges_t1": 50,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_051_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_051_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n12"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_052",
+      "index": 52,
+      "topology": "cyclic",
+      "edit_class": "E4",
+      "n_nodes_t": 30,
+      "n_nodes_t1": 30,
+      "n_edges_t": 52,
+      "n_edges_t1": 52,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_052_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_052_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "reverse:n24->n01",
+          "reverse:n25->n17"
+        ],
+        "e4_variant": "reverse_edge"
+      }
+    },
+    {
+      "pair_id": "pair_053",
+      "index": 53,
+      "topology": "cyclic",
+      "edit_class": "E4",
+      "n_nodes_t": 18,
+      "n_nodes_t1": 18,
+      "n_edges_t": 46,
+      "n_edges_t1": 48,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_053_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_053_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "rank_conflict:n09->n01",
+          "rank_conflict:n14->n15"
+        ],
+        "e4_variant": "rank_conflict"
+      }
+    },
+    {
+      "pair_id": "pair_054",
+      "index": 54,
+      "topology": "cyclic",
+      "edit_class": "E4",
+      "n_nodes_t": 24,
+      "n_nodes_t1": 24,
+      "n_edges_t": 42,
+      "n_edges_t1": 44,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_054_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_054_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "back_edge:n19->n05",
+          "back_edge:n07->n05"
+        ],
+        "e4_variant": "new_cycle"
+      }
+    },
+    {
+      "pair_id": "pair_055",
+      "index": 55,
+      "topology": "cyclic",
+      "edit_class": "E4",
+      "n_nodes_t": 30,
+      "n_nodes_t1": 30,
+      "n_edges_t": 53,
+      "n_edges_t1": 53,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_055_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_055_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "reverse:n12->n02",
+          "reverse:n14->n26"
+        ],
+        "e4_variant": "reverse_edge"
+      }
+    },
+    {
+      "pair_id": "pair_056",
+      "index": 56,
+      "topology": "cyclic",
+      "edit_class": "E4",
+      "n_nodes_t": 34,
+      "n_nodes_t1": 34,
+      "n_edges_t": 84,
+      "n_edges_t1": 86,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_056_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_056_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "rank_conflict:n33->n14",
+          "rank_conflict:n14->n31"
+        ],
+        "e4_variant": "rank_conflict"
+      }
+    },
+    {
+      "pair_id": "pair_057",
+      "index": 57,
+      "topology": "cyclic",
+      "edit_class": "E4",
+      "n_nodes_t": 22,
+      "n_nodes_t1": 22,
+      "n_edges_t": 55,
+      "n_edges_t1": 57,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_057_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_057_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "back_edge:n03->n01",
+          "back_edge:n20->n02"
+        ],
+        "e4_variant": "new_cycle"
+      }
+    },
+    {
+      "pair_id": "pair_058",
+      "index": 58,
+      "topology": "cyclic",
+      "edit_class": "E4",
+      "n_nodes_t": 25,
+      "n_nodes_t1": 25,
+      "n_edges_t": 63,
+      "n_edges_t1": 63,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_058_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_058_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "reverse:n21->n16",
+          "reverse:n11->n04"
+        ],
+        "e4_variant": "reverse_edge"
+      }
+    },
+    {
+      "pair_id": "pair_059",
+      "index": 59,
+      "topology": "cyclic",
+      "edit_class": "E4",
+      "n_nodes_t": 32,
+      "n_nodes_t1": 32,
+      "n_edges_t": 79,
+      "n_edges_t1": 81,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_059_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_059_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "rank_conflict:n23->n28",
+          "rank_conflict:n28->n13"
+        ],
+        "e4_variant": "rank_conflict"
+      }
+    },
+    {
+      "pair_id": "pair_060",
+      "index": 60,
+      "topology": "compound",
+      "edit_class": "E1",
+      "n_nodes_t": 18,
+      "n_nodes_t1": 18,
+      "n_edges_t": 32,
+      "n_edges_t1": 32,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_060_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_060_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_061",
+      "index": 61,
+      "topology": "compound",
+      "edit_class": "E1",
+      "n_nodes_t": 31,
+      "n_nodes_t1": 31,
+      "n_edges_t": 59,
+      "n_edges_t1": 59,
+      "n_clusters": 3,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_061_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_061_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_062",
+      "index": 62,
+      "topology": "compound",
+      "edit_class": "E1",
+      "n_nodes_t": 27,
+      "n_nodes_t1": 27,
+      "n_edges_t": 51,
+      "n_edges_t1": 51,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_062_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_062_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_063",
+      "index": 63,
+      "topology": "compound",
+      "edit_class": "E1",
+      "n_nodes_t": 23,
+      "n_nodes_t1": 23,
+      "n_edges_t": 42,
+      "n_edges_t1": 42,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_063_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_063_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_064",
+      "index": 64,
+      "topology": "compound",
+      "edit_class": "E1",
+      "n_nodes_t": 40,
+      "n_nodes_t1": 40,
+      "n_edges_t": 71,
+      "n_edges_t1": 71,
+      "n_clusters": 3,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_064_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_064_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_065",
+      "index": 65,
+      "topology": "compound",
+      "edit_class": "E1",
+      "n_nodes_t": 34,
+      "n_nodes_t1": 34,
+      "n_edges_t": 61,
+      "n_edges_t1": 61,
+      "n_clusters": 3,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_065_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_065_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_066",
+      "index": 66,
+      "topology": "compound",
+      "edit_class": "E1",
+      "n_nodes_t": 19,
+      "n_nodes_t1": 19,
+      "n_edges_t": 38,
+      "n_edges_t1": 38,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_066_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_066_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_067",
+      "index": 67,
+      "topology": "compound",
+      "edit_class": "E1",
+      "n_nodes_t": 21,
+      "n_nodes_t1": 21,
+      "n_edges_t": 32,
+      "n_edges_t1": 32,
+      "n_clusters": 4,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_067_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_067_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_068",
+      "index": 68,
+      "topology": "compound",
+      "edit_class": "E2",
+      "n_nodes_t": 29,
+      "n_nodes_t1": 30,
+      "n_edges_t": 56,
+      "n_edges_t1": 61,
+      "n_clusters": 3,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_068_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_068_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n22->n30",
+          "add_edge:n30->n26",
+          "add_node:n30",
+          "add_shortcut:n08->n26",
+          "add_shortcut:n05->n12",
+          "add_shortcut:n22->n26"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_069",
+      "index": 69,
+      "topology": "compound",
+      "edit_class": "E2",
+      "n_nodes_t": 37,
+      "n_nodes_t1": 38,
+      "n_edges_t": 65,
+      "n_edges_t1": 70,
+      "n_clusters": 3,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_069_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_069_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n08->n38",
+          "add_edge:n38->n03",
+          "add_node:n38",
+          "add_shortcut:n08->n34",
+          "add_shortcut:n08->n05",
+          "add_shortcut:n21->n29"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_070",
+      "index": 70,
+      "topology": "compound",
+      "edit_class": "E2",
+      "n_nodes_t": 38,
+      "n_nodes_t1": 40,
+      "n_edges_t": 67,
+      "n_edges_t1": 72,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_070_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_070_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n25->n39",
+          "add_edge:n39->n36",
+          "add_node:n39",
+          "add_edge:n16->n40",
+          "add_edge:n40->n02",
+          "add_node:n40",
+          "add_shortcut:n05->n04"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_071",
+      "index": 71,
+      "topology": "compound",
+      "edit_class": "E2",
+      "n_nodes_t": 40,
+      "n_nodes_t1": 43,
+      "n_edges_t": 74,
+      "n_edges_t1": 80,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_071_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_071_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n09->n41",
+          "add_edge:n41->n05",
+          "add_node:n41",
+          "add_edge:n30->n42",
+          "add_edge:n42->n27",
+          "add_node:n42",
+          "add_edge:n01->n43",
+          "add_edge:n43->n09",
+          "add_node:n43"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_072",
+      "index": 72,
+      "topology": "compound",
+      "edit_class": "E2",
+      "n_nodes_t": 26,
+      "n_nodes_t1": 27,
+      "n_edges_t": 44,
+      "n_edges_t1": 47,
+      "n_clusters": 4,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_072_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_072_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n07->n27",
+          "add_edge:n27->n05",
+          "add_node:n27",
+          "add_shortcut:n00->n17"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_073",
+      "index": 73,
+      "topology": "compound",
+      "edit_class": "E2",
+      "n_nodes_t": 33,
+      "n_nodes_t1": 36,
+      "n_edges_t": 58,
+      "n_edges_t1": 64,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_073_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_073_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n00->n34",
+          "add_edge:n34->n01",
+          "add_node:n34",
+          "add_edge:n03->n35",
+          "add_edge:n35->n02",
+          "add_node:n35",
+          "add_edge:n05->n36",
+          "add_edge:n36->n07",
+          "add_node:n36"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_074",
+      "index": 74,
+      "topology": "compound",
+      "edit_class": "E2",
+      "n_nodes_t": 38,
+      "n_nodes_t1": 39,
+      "n_edges_t": 70,
+      "n_edges_t1": 73,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_074_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_074_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n03->n39",
+          "add_edge:n39->n16",
+          "add_node:n39",
+          "add_shortcut:n23->n07"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_075",
+      "index": 75,
+      "topology": "compound",
+      "edit_class": "E3",
+      "n_nodes_t": 18,
+      "n_nodes_t1": 18,
+      "n_edges_t": 34,
+      "n_edges_t1": 31,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_075_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_075_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n09->n03",
+          "del_edge:n07->n03",
+          "del_edge:n13->n15"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_076",
+      "index": 76,
+      "topology": "compound",
+      "edit_class": "E3",
+      "n_nodes_t": 29,
+      "n_nodes_t1": 26,
+      "n_edges_t": 56,
+      "n_edges_t1": 46,
+      "n_clusters": 3,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_076_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_076_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n25",
+          "del_node:n22",
+          "del_node:n12"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_077",
+      "index": 77,
+      "topology": "compound",
+      "edit_class": "E3",
+      "n_nodes_t": 21,
+      "n_nodes_t1": 21,
+      "n_edges_t": 37,
+      "n_edges_t1": 33,
+      "n_clusters": 3,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_077_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_077_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n16->n18",
+          "del_edge:n11->n13",
+          "del_edge:n05->n01",
+          "del_edge:n13->n16"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_078",
+      "index": 78,
+      "topology": "compound",
+      "edit_class": "E3",
+      "n_nodes_t": 31,
+      "n_nodes_t1": 28,
+      "n_edges_t": 55,
+      "n_edges_t1": 45,
+      "n_clusters": 3,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_078_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_078_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n07",
+          "del_node:n23",
+          "del_node:n10"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_079",
+      "index": 79,
+      "topology": "compound",
+      "edit_class": "E3",
+      "n_nodes_t": 39,
+      "n_nodes_t1": 39,
+      "n_edges_t": 69,
+      "n_edges_t1": 67,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_079_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_079_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n09->n12",
+          "del_edge:n24->n19"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_080",
+      "index": 80,
+      "topology": "compound",
+      "edit_class": "E3",
+      "n_nodes_t": 24,
+      "n_nodes_t1": 23,
+      "n_edges_t": 43,
+      "n_edges_t1": 42,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_080_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_080_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n04"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_081",
+      "index": 81,
+      "topology": "compound",
+      "edit_class": "E3",
+      "n_nodes_t": 39,
+      "n_nodes_t1": 37,
+      "n_edges_t": 70,
+      "n_edges_t1": 64,
+      "n_clusters": 4,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_081_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_081_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n33",
+          "del_node:n01"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_082",
+      "index": 82,
+      "topology": "compound",
+      "edit_class": "E3",
+      "n_nodes_t": 24,
+      "n_nodes_t1": 23,
+      "n_edges_t": 39,
+      "n_edges_t1": 36,
+      "n_clusters": 4,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_082_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_082_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n02"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_083",
+      "index": 83,
+      "topology": "compound",
+      "edit_class": "E4",
+      "n_nodes_t": 37,
+      "n_nodes_t1": 37,
+      "n_edges_t": 67,
+      "n_edges_t1": 69,
+      "n_clusters": 3,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_083_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_083_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "back_edge:n22->n24",
+          "back_edge:n20->n21"
+        ],
+        "e4_variant": "new_cycle"
+      }
+    },
+    {
+      "pair_id": "pair_084",
+      "index": 84,
+      "topology": "compound",
+      "edit_class": "E4",
+      "n_nodes_t": 18,
+      "n_nodes_t1": 18,
+      "n_edges_t": 33,
+      "n_edges_t1": 33,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_084_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_084_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "move_cluster:n06:cluster_0->cluster_1",
+          "move_cluster:n01:cluster_0->cluster_1"
+        ],
+        "e4_variant": "cluster_move"
+      }
+    },
+    {
+      "pair_id": "pair_085",
+      "index": 85,
+      "topology": "compound",
+      "edit_class": "E4",
+      "n_nodes_t": 36,
+      "n_nodes_t1": 36,
+      "n_edges_t": 67,
+      "n_edges_t1": 69,
+      "n_clusters": 3,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_085_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_085_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "rank_conflict:n05->n13",
+          "rank_conflict:n13->n01"
+        ],
+        "e4_variant": "rank_conflict"
+      }
+    },
+    {
+      "pair_id": "pair_086",
+      "index": 86,
+      "topology": "compound",
+      "edit_class": "E4",
+      "n_nodes_t": 39,
+      "n_nodes_t1": 39,
+      "n_edges_t": 73,
+      "n_edges_t1": 73,
+      "n_clusters": 4,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_086_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_086_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "reverse:n00->n07",
+          "reverse:n23->n24"
+        ],
+        "e4_variant": "reverse_edge"
+      }
+    },
+    {
+      "pair_id": "pair_087",
+      "index": 87,
+      "topology": "compound",
+      "edit_class": "E4",
+      "n_nodes_t": 26,
+      "n_nodes_t1": 26,
+      "n_edges_t": 49,
+      "n_edges_t1": 51,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_087_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_087_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "back_edge:n20->n14",
+          "back_edge:n11->n10"
+        ],
+        "e4_variant": "new_cycle"
+      }
+    },
+    {
+      "pair_id": "pair_088",
+      "index": 88,
+      "topology": "compound",
+      "edit_class": "E4",
+      "n_nodes_t": 24,
+      "n_nodes_t1": 24,
+      "n_edges_t": 42,
+      "n_edges_t1": 42,
+      "n_clusters": 3,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_088_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_088_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "move_cluster:n15:cluster_2->cluster_1",
+          "move_cluster:n19:cluster_2->cluster_1"
+        ],
+        "e4_variant": "cluster_move"
+      }
+    },
+    {
+      "pair_id": "pair_089",
+      "index": 89,
+      "topology": "compound",
+      "edit_class": "E4",
+      "n_nodes_t": 38,
+      "n_nodes_t1": 38,
+      "n_edges_t": 70,
+      "n_edges_t1": 72,
+      "n_clusters": 2,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_089_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_089_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "rank_conflict:n04->n05",
+          "rank_conflict:n05->n13"
+        ],
+        "e4_variant": "rank_conflict"
+      }
+    },
+    {
+      "pair_id": "pair_090",
+      "index": 90,
+      "topology": "symmetric",
+      "edit_class": "E1",
+      "n_nodes_t": 19,
+      "n_nodes_t1": 19,
+      "n_edges_t": 29,
+      "n_edges_t1": 29,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_090_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_090_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_091",
+      "index": 91,
+      "topology": "symmetric",
+      "edit_class": "E1",
+      "n_nodes_t": 32,
+      "n_nodes_t1": 32,
+      "n_edges_t": 51,
+      "n_edges_t1": 51,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_091_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_091_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_092",
+      "index": 92,
+      "topology": "symmetric",
+      "edit_class": "E1",
+      "n_nodes_t": 28,
+      "n_nodes_t1": 28,
+      "n_edges_t": 46,
+      "n_edges_t1": 46,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_092_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_092_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_093",
+      "index": 93,
+      "topology": "symmetric",
+      "edit_class": "E1",
+      "n_nodes_t": 37,
+      "n_nodes_t1": 37,
+      "n_edges_t": 58,
+      "n_edges_t1": 58,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_093_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_093_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_094",
+      "index": 94,
+      "topology": "symmetric",
+      "edit_class": "E1",
+      "n_nodes_t": 26,
+      "n_nodes_t1": 26,
+      "n_edges_t": 42,
+      "n_edges_t1": 42,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_094_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_094_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_095",
+      "index": 95,
+      "topology": "symmetric",
+      "edit_class": "E1",
+      "n_nodes_t": 26,
+      "n_nodes_t1": 26,
+      "n_edges_t": 40,
+      "n_edges_t1": 40,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_095_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_095_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_096",
+      "index": 96,
+      "topology": "symmetric",
+      "edit_class": "E1",
+      "n_nodes_t": 39,
+      "n_nodes_t1": 39,
+      "n_edges_t": 42,
+      "n_edges_t1": 42,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_096_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_096_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E1",
+        "ops": [
+          "shuffle_declarations"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_097",
+      "index": 97,
+      "topology": "symmetric",
+      "edit_class": "E2",
+      "n_nodes_t": 24,
+      "n_nodes_t1": 26,
+      "n_edges_t": 38,
+      "n_edges_t1": 43,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_097_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_097_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n06->n25",
+          "add_edge:n25->n12",
+          "add_node:n25",
+          "add_edge:n15->n26",
+          "add_edge:n26->n12",
+          "add_node:n26",
+          "add_shortcut:n08->n23"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_098",
+      "index": 98,
+      "topology": "symmetric",
+      "edit_class": "E2",
+      "n_nodes_t": 19,
+      "n_nodes_t1": 21,
+      "n_edges_t": 28,
+      "n_edges_t1": 32,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_098_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_098_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n01->n20",
+          "add_edge:n20->n13",
+          "add_node:n20",
+          "add_edge:n00->n21",
+          "add_edge:n21->n15",
+          "add_node:n21"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_099",
+      "index": 99,
+      "topology": "symmetric",
+      "edit_class": "E2",
+      "n_nodes_t": 30,
+      "n_nodes_t1": 32,
+      "n_edges_t": 46,
+      "n_edges_t1": 50,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_099_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_099_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n16->n31",
+          "add_edge:n31->n22",
+          "add_node:n31",
+          "add_edge:n20->n32",
+          "add_edge:n32->n13",
+          "add_node:n32"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_100",
+      "index": 100,
+      "topology": "symmetric",
+      "edit_class": "E2",
+      "n_nodes_t": 25,
+      "n_nodes_t1": 27,
+      "n_edges_t": 41,
+      "n_edges_t1": 45,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_100_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_100_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n12->n26",
+          "add_edge:n26->n23",
+          "add_node:n26",
+          "add_edge:n12->n27",
+          "add_edge:n27->n18",
+          "add_node:n27"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_101",
+      "index": 101,
+      "topology": "symmetric",
+      "edit_class": "E2",
+      "n_nodes_t": 38,
+      "n_nodes_t1": 39,
+      "n_edges_t": 58,
+      "n_edges_t1": 63,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_101_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_101_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n23->n39",
+          "add_edge:n39->n30",
+          "add_node:n39",
+          "add_shortcut:n05->n37",
+          "add_shortcut:n02->n36",
+          "add_shortcut:n26->n37"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_102",
+      "index": 102,
+      "topology": "symmetric",
+      "edit_class": "E2",
+      "n_nodes_t": 35,
+      "n_nodes_t1": 37,
+      "n_edges_t": 38,
+      "n_edges_t1": 43,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_102_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_102_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n02->n36",
+          "add_edge:n36->n32",
+          "add_node:n36",
+          "add_edge:n04->n37",
+          "add_edge:n37->n32",
+          "add_node:n37",
+          "add_shortcut:n00->n30"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_103",
+      "index": 103,
+      "topology": "symmetric",
+      "edit_class": "E2",
+      "n_nodes_t": 24,
+      "n_nodes_t1": 25,
+      "n_edges_t": 38,
+      "n_edges_t1": 43,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_103_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_103_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n02->n25",
+          "add_edge:n25->n23",
+          "add_node:n25",
+          "add_shortcut:n16->n20",
+          "add_shortcut:n14->n23",
+          "add_shortcut:n05->n07"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_104",
+      "index": 104,
+      "topology": "symmetric",
+      "edit_class": "E2",
+      "n_nodes_t": 34,
+      "n_nodes_t1": 35,
+      "n_edges_t": 56,
+      "n_edges_t1": 61,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_104_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_104_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E2",
+        "ops": [
+          "add_edge:n16->n35",
+          "add_edge:n35->n19",
+          "add_node:n35",
+          "add_shortcut:n00->n22",
+          "add_shortcut:n25->n33",
+          "add_shortcut:n11->n02"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_105",
+      "index": 105,
+      "topology": "symmetric",
+      "edit_class": "E3",
+      "n_nodes_t": 22,
+      "n_nodes_t1": 21,
+      "n_edges_t": 34,
+      "n_edges_t1": 32,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_105_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_105_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n19"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_106",
+      "index": 106,
+      "topology": "symmetric",
+      "edit_class": "E3",
+      "n_nodes_t": 29,
+      "n_nodes_t1": 29,
+      "n_edges_t": 46,
+      "n_edges_t1": 43,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_106_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_106_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n03->n13",
+          "del_edge:n24->n28",
+          "del_edge:n08->n28"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_107",
+      "index": 107,
+      "topology": "symmetric",
+      "edit_class": "E3",
+      "n_nodes_t": 22,
+      "n_nodes_t1": 22,
+      "n_edges_t": 34,
+      "n_edges_t1": 32,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_107_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_107_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n12->n21",
+          "del_edge:n08->n10"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_108",
+      "index": 108,
+      "topology": "symmetric",
+      "edit_class": "E3",
+      "n_nodes_t": 31,
+      "n_nodes_t1": 31,
+      "n_edges_t": 52,
+      "n_edges_t1": 48,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_108_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_108_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n12->n18",
+          "del_edge:n11->n14",
+          "del_edge:n13->n18",
+          "del_edge:n29->n30"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_109",
+      "index": 109,
+      "topology": "symmetric",
+      "edit_class": "E3",
+      "n_nodes_t": 37,
+      "n_nodes_t1": 37,
+      "n_edges_t": 58,
+      "n_edges_t1": 54,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_109_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_109_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_edge:n32->n36",
+          "del_edge:n35->n36",
+          "del_edge:n01->n02",
+          "del_edge:n18->n20"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_110",
+      "index": 110,
+      "topology": "symmetric",
+      "edit_class": "E3",
+      "n_nodes_t": 32,
+      "n_nodes_t1": 30,
+      "n_edges_t": 50,
+      "n_edges_t1": 45,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_110_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_110_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n22",
+          "del_node:n25"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_111",
+      "index": 111,
+      "topology": "symmetric",
+      "edit_class": "E3",
+      "n_nodes_t": 18,
+      "n_nodes_t1": 15,
+      "n_edges_t": 29,
+      "n_edges_t1": 14,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_111_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_111_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E3",
+        "ops": [
+          "del_node:n17",
+          "del_node:n08",
+          "del_node:n11"
+        ]
+      }
+    },
+    {
+      "pair_id": "pair_112",
+      "index": 112,
+      "topology": "symmetric",
+      "edit_class": "E4",
+      "n_nodes_t": 24,
+      "n_nodes_t1": 24,
+      "n_edges_t": 39,
+      "n_edges_t1": 39,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_112_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_112_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "reverse:n07->n23",
+          "reverse:n09->n12"
+        ],
+        "e4_variant": "reverse_edge"
+      }
+    },
+    {
+      "pair_id": "pair_113",
+      "index": 113,
+      "topology": "symmetric",
+      "edit_class": "E4",
+      "n_nodes_t": 25,
+      "n_nodes_t1": 25,
+      "n_edges_t": 40,
+      "n_edges_t1": 42,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_113_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_113_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "rank_conflict:n22->n04",
+          "rank_conflict:n04->n23"
+        ],
+        "e4_variant": "rank_conflict"
+      }
+    },
+    {
+      "pair_id": "pair_114",
+      "index": 114,
+      "topology": "symmetric",
+      "edit_class": "E4",
+      "n_nodes_t": 31,
+      "n_nodes_t1": 31,
+      "n_edges_t": 34,
+      "n_edges_t1": 36,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_114_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_114_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "back_edge:n01->n00",
+          "back_edge:n10->n00"
+        ],
+        "e4_variant": "new_cycle"
+      }
+    },
+    {
+      "pair_id": "pair_115",
+      "index": 115,
+      "topology": "symmetric",
+      "edit_class": "E4",
+      "n_nodes_t": 34,
+      "n_nodes_t1": 34,
+      "n_edges_t": 53,
+      "n_edges_t1": 53,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_115_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_115_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "reverse:n00->n01",
+          "reverse:n04->n08"
+        ],
+        "e4_variant": "reverse_edge"
+      }
+    },
+    {
+      "pair_id": "pair_116",
+      "index": 116,
+      "topology": "symmetric",
+      "edit_class": "E4",
+      "n_nodes_t": 40,
+      "n_nodes_t1": 40,
+      "n_edges_t": 63,
+      "n_edges_t1": 65,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_116_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_116_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "rank_conflict:n03->n04",
+          "rank_conflict:n04->n22"
+        ],
+        "e4_variant": "rank_conflict"
+      }
+    },
+    {
+      "pair_id": "pair_117",
+      "index": 117,
+      "topology": "symmetric",
+      "edit_class": "E4",
+      "n_nodes_t": 37,
+      "n_nodes_t1": 37,
+      "n_edges_t": 59,
+      "n_edges_t1": 61,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_117_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_117_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "back_edge:n23->n01",
+          "back_edge:n36->n02"
+        ],
+        "e4_variant": "new_cycle"
+      }
+    },
+    {
+      "pair_id": "pair_118",
+      "index": 118,
+      "topology": "symmetric",
+      "edit_class": "E4",
+      "n_nodes_t": 28,
+      "n_nodes_t1": 28,
+      "n_edges_t": 47,
+      "n_edges_t1": 47,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_118_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_118_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "reverse:n03->n08",
+          "reverse:n09->n11"
+        ],
+        "e4_variant": "reverse_edge"
+      }
+    },
+    {
+      "pair_id": "pair_119",
+      "index": 119,
+      "topology": "symmetric",
+      "edit_class": "E4",
+      "n_nodes_t": 28,
+      "n_nodes_t1": 28,
+      "n_edges_t": 46,
+      "n_edges_t1": 48,
+      "n_clusters": 0,
+      "gt_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_119_Gt.dot",
+      "gt1_path": "/mnt/c/Users/ghana/Desktop/arXivAttempts/stabledot-killtest/benchmarks/pair_119_Gt1.dot",
+      "edit_meta": {
+        "edit_class": "E4",
+        "ops": [
+          "rank_conflict:n25->n22",
+          "rank_conflict:n22->n23"
+        ],
+        "e4_variant": "rank_conflict"
+      }
+    }
+  ]
+}

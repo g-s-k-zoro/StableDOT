@@ -1,0 +1,9 @@
+probe_id,dot_idiom,gv_2_43_0_behavior,gv_2_43_0_obs,gv_14_1_2_behavior,gv_14_1_2_obs
+P1_constraint_false,"c->b [style=invis, constraint=false] with rank=same",IGNORED,"c.x=99.0, b.x=27.0",IGNORED,"c.x=99.0, b.x=27.0"
+P2_bare_invis,c->b [style=invis] without rank=same/minlen=0,FORCES_VERTICAL_RANK,"c.y=162.0, b.y=90.0",FORCES_VERTICAL_RANK,"c.y=162.0, b.y=90.0"
+P3_minlen0_ordering,"c->b [style=invis, minlen=0] without rank=same",ENFORCED_SAME_OR_BELOW,"c=(27.0, 90.0), b=(99.0, 90.0); asym b=(27.0, 90.0), c=(99.0, 90.0)",ENFORCED_SAME_OR_BELOW,"c=(27.0, 90.0), b=(99.0, 90.0); asym b=(27.0, 90.0), c=(99.0, 90.0)"
+P4a_cross_cluster_no_newrank,{rank=same; a2; b1;} across clusters (newrank=false),INVERTS_CLUSTER_RANK,"a1.y=178.0, a2.y=106.0, a3.y=178.0",CRASH_RC=-11,"CRASH_RC=-11 (Warning: a2 was already in a rankset, deleted from cluster G)"
+P4b_cross_cluster_newrank,{rank=same; a2; b1;} across clusters (newrank=true),ENFORCED_CLEAN,"a2.y=106.0, b1.y=106.0, a3.y=34.0",ENFORCED_CLEAN,"a2.y=106.0, b1.y=106.0, a3.y=34.0"
+P4c_inter_cluster_order,b1->a1 [minlen=0] across clusters (newrank=true vs false),nr=true:IGNORED / nr=false:OK,"nr=true: b1.x=121.0,a1.x=43.0 | nr=false: b1.x=46.0,a1.x=118.0",nr=true:IGNORED / nr=false:CRASH(-11),"nr=true: b1.x=121.0,a1.x=43.0 | nr=false: CRASH(-11)"
+P4d_intra_cluster_newrank,Intra-cluster a3->a2 [minlen=0] with newrank=true,ENFORCED,"a3.x=43.0, a2.x=115.0",ENFORCED,"a3.x=43.0, a2.x=115.0"
+P5_record_flat_edge,"u->v [style=invis, minlen=0] vs {rank=same} on shape=record/Mrecord",FLAT_EDGE_FAIL_RC=1 / RANK_SAME_OK,flat_rec rc=1 (Warning: flat edge between adjacent nodes one of which has a record shape - replace records with HTML-like labels); flat_Mrec rc=1; rank_same_only rc=0,FLAT_EDGE_FAIL_RC=1 / RANK_SAME_OK,flat_rec rc=1 (Warning: flat edge between adjacent nodes one of which has a record shape - replace records with HTML-like labels); flat_Mrec rc=1; rank_same_only rc=0

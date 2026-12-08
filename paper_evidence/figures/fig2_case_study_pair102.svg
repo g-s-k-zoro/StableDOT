@@ -1,0 +1,2455 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1908pt" height="368pt" viewBox="0 0 1908.0 368.0"><rect x="0" y="0" width="1908.0" height="368.0" fill="#ffffff" /><text x="954.0" y="28" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111111">Case Study: pair_102 (Symmetric / E2) — B6c_guard Prevents B1 Collapse</text><rect x="18.0" y="54.0" width="360.0" height="294.0" fill="#fafafa" stroke="#cccccc" stroke-width="1" rx="4" /><text x="198.0" y="70.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222">Gt (canon)</text><text x="198.0" y="84.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#444444">V=35, E=38</text><g transform="translate(26.00,163.58) scale(0.26938)"><g id="p0_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 400)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-400 1273.25,-400 1273.25,4 -4,4" />
+
+<g id="p0_node1" class="node">
+<title>n00</title>
+<polygon fill="none" stroke="black" points="723,-396 669,-396 669,-360 723,-360 723,-396" />
+<text xml:space="preserve" text-anchor="middle" x="696" y="-374.88" font-family="Times,serif" font-size="10.00">n00</text>
+</g>
+
+<g id="p0_node2" class="node">
+<title>n01</title>
+<polygon fill="none" stroke="black" points="560,-324 506,-324 506,-288 560,-288 560,-324" />
+<text xml:space="preserve" text-anchor="middle" x="533" y="-302.88" font-family="Times,serif" font-size="10.00">n01</text>
+</g>
+
+<g id="p0_edge1" class="edge">
+<title>n00-&gt;n01</title>
+<path fill="none" stroke="black" d="M668.72,-365.28C641.92,-353.78 600.81,-336.12 570.86,-323.26" />
+<polygon fill="black" stroke="black" points="572.33,-320.08 561.76,-319.35 569.57,-326.51 572.33,-320.08" />
+</g>
+
+<g id="p0_node19" class="node">
+<title>n18</title>
+<polygon fill="none" stroke="black" points="886,-324 832,-324 832,-288 886,-288 886,-324" />
+<text xml:space="preserve" text-anchor="middle" x="859" y="-302.88" font-family="Times,serif" font-size="10.00">n18</text>
+</g>
+
+<g id="p0_edge2" class="edge">
+<title>n00-&gt;n18</title>
+<path fill="none" stroke="black" d="M723.28,-365.28C750.08,-353.78 791.19,-336.12 821.14,-323.26" />
+<polygon fill="black" stroke="black" points="822.43,-326.51 830.24,-319.35 819.67,-320.08 822.43,-326.51" />
+</g>
+
+<g id="p0_node3" class="node">
+<title>n02</title>
+<polygon fill="none" stroke="black" points="298,-252 244,-252 244,-216 298,-216 298,-252" />
+<text xml:space="preserve" text-anchor="middle" x="271" y="-230.88" font-family="Times,serif" font-size="10.00">n02</text>
+</g>
+
+<g id="p0_edge3" class="edge">
+<title>n01-&gt;n02</title>
+<path fill="none" stroke="black" d="M505.95,-297.77C459.17,-285.28 363.06,-259.6 309.39,-245.26" />
+<polygon fill="black" stroke="black" points="310.32,-241.88 299.76,-242.68 308.52,-248.65 310.32,-241.88" />
+</g>
+
+<g id="p0_node4" class="node">
+<title>n03</title>
+<polygon fill="none" stroke="black" points="560,-252 506,-252 506,-216 560,-216 560,-252" />
+<text xml:space="preserve" text-anchor="middle" x="533" y="-230.88" font-family="Times,serif" font-size="10.00">n03</text>
+</g>
+
+<g id="p0_edge4" class="edge">
+<title>n01-&gt;n03</title>
+<path fill="none" stroke="black" d="M533,-287.7C533,-280.41 533,-271.73 533,-263.54" />
+<polygon fill="black" stroke="black" points="536.5,-263.62 533,-253.62 529.5,-263.62 536.5,-263.62" />
+</g>
+
+<g id="p0_node5" class="node">
+<title>n04</title>
+<polygon fill="none" stroke="black" points="126,-180 72,-180 72,-144 126,-144 126,-180" />
+<text xml:space="preserve" text-anchor="middle" x="99" y="-158.88" font-family="Times,serif" font-size="10.00">n04</text>
+</g>
+
+<g id="p0_edge5" class="edge">
+<title>n02-&gt;n04</title>
+<path fill="none" stroke="black" d="M243.75,-221.91C214.9,-210.17 169.15,-191.55 136.82,-178.39" />
+<polygon fill="black" stroke="black" points="138.39,-175.25 127.81,-174.73 135.76,-181.74 138.39,-175.25" />
+</g>
+
+<g id="p0_node6" class="node">
+<title>n05</title>
+<polygon fill="none" stroke="black" points="270,-180 216,-180 216,-144 270,-144 270,-180" />
+<text xml:space="preserve" text-anchor="middle" x="243" y="-158.88" font-family="Times,serif" font-size="10.00">n05</text>
+</g>
+
+<g id="p0_edge6" class="edge">
+<title>n02-&gt;n05</title>
+<path fill="none" stroke="black" d="M264.08,-215.7C261.06,-208.15 257.45,-199.12 254.07,-190.68" />
+<polygon fill="black" stroke="black" points="257.37,-189.49 250.4,-181.51 250.87,-192.09 257.37,-189.49" />
+</g>
+
+<g id="p0_node18" class="node">
+<title>n17</title>
+<polygon fill="none" stroke="black" points="325,-36 271,-36 271,0 325,0 325,-36" />
+<text xml:space="preserve" text-anchor="middle" x="298" y="-14.88" font-family="Times,serif" font-size="10.00">n17</text>
+</g>
+
+<g id="p0_edge7" class="edge">
+<title>n02-&gt;n17</title>
+<path fill="none" stroke="black" d="M273.73,-215.83C275.35,-205.47 277.39,-191.99 279,-180 285.22,-133.75 291.35,-79.87 294.9,-47.64" />
+<polygon fill="black" stroke="black" points="298.36,-48.24 295.97,-37.92 291.4,-47.48 298.36,-48.24" />
+</g>
+
+<g id="p0_node7" class="node">
+<title>n06</title>
+<polygon fill="none" stroke="black" points="452,-180 398,-180 398,-144 452,-144 452,-180" />
+<text xml:space="preserve" text-anchor="middle" x="425" y="-158.88" font-family="Times,serif" font-size="10.00">n06</text>
+</g>
+
+<g id="p0_edge8" class="edge">
+<title>n03-&gt;n06</title>
+<path fill="none" stroke="black" d="M506.03,-215.52C492.39,-206.68 475.66,-195.84 460.95,-186.3" />
+<polygon fill="black" stroke="black" points="463.2,-183.59 452.9,-181.08 459.39,-189.46 463.2,-183.59" />
+</g>
+
+<g id="p0_node8" class="node">
+<title>n07</title>
+<polygon fill="none" stroke="black" points="560,-180 506,-180 506,-144 560,-144 560,-180" />
+<text xml:space="preserve" text-anchor="middle" x="533" y="-158.88" font-family="Times,serif" font-size="10.00">n07</text>
+</g>
+
+<g id="p0_edge9" class="edge">
+<title>n03-&gt;n07</title>
+<path fill="none" stroke="black" d="M533,-215.7C533,-208.41 533,-199.73 533,-191.54" />
+<polygon fill="black" stroke="black" points="536.5,-191.62 533,-181.62 529.5,-191.62 536.5,-191.62" />
+</g>
+
+<g id="p0_edge10" class="edge">
+<title>n03-&gt;n17</title>
+<path fill="none" stroke="black" d="M552.11,-215.54C584.36,-183.98 642.57,-116.62 605,-72 571.1,-31.75 411.36,-22.07 336.67,-19.74" />
+<polygon fill="black" stroke="black" points="337.05,-16.25 326.96,-19.47 336.86,-23.24 337.05,-16.25" />
+</g>
+
+<g id="p0_node9" class="node">
+<title>n08</title>
+<polygon fill="none" stroke="black" points="54,-108 0,-108 0,-72 54,-72 54,-108" />
+<text xml:space="preserve" text-anchor="middle" x="27" y="-86.88" font-family="Times,serif" font-size="10.00">n08</text>
+</g>
+
+<g id="p0_edge11" class="edge">
+<title>n04-&gt;n08</title>
+<path fill="none" stroke="black" d="M81.2,-143.7C72.72,-135.45 62.41,-125.43 53.07,-116.35" />
+<polygon fill="black" stroke="black" points="55.54,-113.86 45.93,-109.4 50.66,-118.88 55.54,-113.86" />
+</g>
+
+<g id="p0_node10" class="node">
+<title>n09</title>
+<polygon fill="none" stroke="black" points="126,-108 72,-108 72,-72 126,-72 126,-108" />
+<text xml:space="preserve" text-anchor="middle" x="99" y="-86.88" font-family="Times,serif" font-size="10.00">n09</text>
+</g>
+
+<g id="p0_edge12" class="edge">
+<title>n04-&gt;n09</title>
+<path fill="none" stroke="black" d="M99,-143.7C99,-136.41 99,-127.73 99,-119.54" />
+<polygon fill="black" stroke="black" points="102.5,-119.62 99,-109.62 95.5,-119.62 102.5,-119.62" />
+</g>
+
+<g id="p0_node11" class="node">
+<title>n10</title>
+<polygon fill="none" stroke="black" points="198,-108 144,-108 144,-72 198,-72 198,-108" />
+<text xml:space="preserve" text-anchor="middle" x="171" y="-86.88" font-family="Times,serif" font-size="10.00">n10</text>
+</g>
+
+<g id="p0_edge13" class="edge">
+<title>n05-&gt;n10</title>
+<path fill="none" stroke="black" d="M225.2,-143.7C216.72,-135.45 206.41,-125.43 197.07,-116.35" />
+<polygon fill="black" stroke="black" points="199.54,-113.86 189.93,-109.4 194.66,-118.88 199.54,-113.86" />
+</g>
+
+<g id="p0_node12" class="node">
+<title>n11</title>
+<polygon fill="none" stroke="black" points="270,-108 216,-108 216,-72 270,-72 270,-108" />
+<text xml:space="preserve" text-anchor="middle" x="243" y="-86.88" font-family="Times,serif" font-size="10.00">n11</text>
+</g>
+
+<g id="p0_edge14" class="edge">
+<title>n05-&gt;n11</title>
+<path fill="none" stroke="black" d="M243,-143.7C243,-136.41 243,-127.73 243,-119.54" />
+<polygon fill="black" stroke="black" points="246.5,-119.62 243,-109.62 239.5,-119.62 246.5,-119.62" />
+</g>
+
+<g id="p0_node13" class="node">
+<title>n12</title>
+<polygon fill="none" stroke="black" points="380,-108 326,-108 326,-72 380,-72 380,-108" />
+<text xml:space="preserve" text-anchor="middle" x="353" y="-86.88" font-family="Times,serif" font-size="10.00">n12</text>
+</g>
+
+<g id="p0_edge15" class="edge">
+<title>n06-&gt;n12</title>
+<path fill="none" stroke="black" d="M407.2,-143.7C398.72,-135.45 388.41,-125.43 379.07,-116.35" />
+<polygon fill="black" stroke="black" points="381.54,-113.86 371.93,-109.4 376.66,-118.88 381.54,-113.86" />
+</g>
+
+<g id="p0_node14" class="node">
+<title>n13</title>
+<polygon fill="none" stroke="black" points="452,-108 398,-108 398,-72 452,-72 452,-108" />
+<text xml:space="preserve" text-anchor="middle" x="425" y="-86.88" font-family="Times,serif" font-size="10.00">n13</text>
+</g>
+
+<g id="p0_edge16" class="edge">
+<title>n06-&gt;n13</title>
+<path fill="none" stroke="black" d="M425,-143.7C425,-136.41 425,-127.73 425,-119.54" />
+<polygon fill="black" stroke="black" points="428.5,-119.62 425,-109.62 421.5,-119.62 428.5,-119.62" />
+</g>
+
+<g id="p0_node15" class="node">
+<title>n14</title>
+<polygon fill="none" stroke="black" points="524,-108 470,-108 470,-72 524,-72 524,-108" />
+<text xml:space="preserve" text-anchor="middle" x="497" y="-86.88" font-family="Times,serif" font-size="10.00">n14</text>
+</g>
+
+<g id="p0_edge17" class="edge">
+<title>n07-&gt;n14</title>
+<path fill="none" stroke="black" d="M524.1,-143.7C520.13,-135.98 515.37,-126.71 510.94,-118.11" />
+<polygon fill="black" stroke="black" points="514.17,-116.74 506.49,-109.45 507.95,-119.94 514.17,-116.74" />
+</g>
+
+<g id="p0_node16" class="node">
+<title>n15</title>
+<polygon fill="none" stroke="black" points="596,-108 542,-108 542,-72 596,-72 596,-108" />
+<text xml:space="preserve" text-anchor="middle" x="569" y="-86.88" font-family="Times,serif" font-size="10.00">n15</text>
+</g>
+
+<g id="p0_edge18" class="edge">
+<title>n07-&gt;n15</title>
+<path fill="none" stroke="black" d="M541.9,-143.7C545.87,-135.98 550.63,-126.71 555.06,-118.11" />
+<polygon fill="black" stroke="black" points="558.05,-119.94 559.51,-109.45 551.83,-116.74 558.05,-119.94" />
+</g>
+
+<g id="p0_node17" class="node">
+<title>n16</title>
+<polygon fill="none" stroke="black" points="54,-36 0,-36 0,0 54,0 54,-36" />
+<text xml:space="preserve" text-anchor="middle" x="27" y="-14.88" font-family="Times,serif" font-size="10.00">n16</text>
+</g>
+
+<g id="p0_edge19" class="edge">
+<title>n08-&gt;n16</title>
+<path fill="none" stroke="black" d="M27,-71.7C27,-64.41 27,-55.73 27,-47.54" />
+<polygon fill="black" stroke="black" points="30.5,-47.62 27,-37.62 23.5,-47.62 30.5,-47.62" />
+</g>
+
+<g id="p0_edge20" class="edge">
+<title>n08-&gt;n17</title>
+<path fill="none" stroke="black" d="M54.26,-75.37C57.17,-74.14 60.12,-72.99 63,-72 130.44,-48.79 212.32,-32.98 259.47,-25.01" />
+<polygon fill="black" stroke="black" points="259.89,-28.49 269.19,-23.41 258.75,-21.59 259.89,-28.49" />
+</g>
+
+<g id="p0_node20" class="node">
+<title>n19</title>
+<polygon fill="none" stroke="black" points="886,-252 832,-252 832,-216 886,-216 886,-252" />
+<text xml:space="preserve" text-anchor="middle" x="859" y="-230.88" font-family="Times,serif" font-size="10.00">n19</text>
+</g>
+
+<g id="p0_edge21" class="edge">
+<title>n18-&gt;n19</title>
+<path fill="none" stroke="black" d="M859,-287.7C859,-280.41 859,-271.73 859,-263.54" />
+<polygon fill="black" stroke="black" points="862.5,-263.62 859,-253.62 855.5,-263.62 862.5,-263.62" />
+</g>
+
+<g id="p0_node21" class="node">
+<title>n20</title>
+<polygon fill="none" stroke="black" points="1140,-252 1086,-252 1086,-216 1140,-216 1140,-252" />
+<text xml:space="preserve" text-anchor="middle" x="1113" y="-230.88" font-family="Times,serif" font-size="10.00">n20</text>
+</g>
+
+<g id="p0_edge22" class="edge">
+<title>n18-&gt;n20</title>
+<path fill="none" stroke="black" d="M886.18,-297.51C931.51,-285.02 1022.68,-259.89 1074.57,-245.59" />
+<polygon fill="black" stroke="black" points="1075.46,-248.98 1084.17,-242.95 1073.6,-242.23 1075.46,-248.98" />
+</g>
+
+<g id="p0_node22" class="node">
+<title>n21</title>
+<polygon fill="none" stroke="black" points="778,-180 724,-180 724,-144 778,-144 778,-180" />
+<text xml:space="preserve" text-anchor="middle" x="751" y="-158.88" font-family="Times,serif" font-size="10.00">n21</text>
+</g>
+
+<g id="p0_edge23" class="edge">
+<title>n19-&gt;n21</title>
+<path fill="none" stroke="black" d="M832.03,-215.52C818.39,-206.68 801.66,-195.84 786.95,-186.3" />
+<polygon fill="black" stroke="black" points="789.2,-183.59 778.9,-181.08 785.39,-189.46 789.2,-183.59" />
+</g>
+
+<g id="p0_node23" class="node">
+<title>n22</title>
+<polygon fill="none" stroke="black" points="886,-180 832,-180 832,-144 886,-144 886,-180" />
+<text xml:space="preserve" text-anchor="middle" x="859" y="-158.88" font-family="Times,serif" font-size="10.00">n22</text>
+</g>
+
+<g id="p0_edge24" class="edge">
+<title>n19-&gt;n22</title>
+<path fill="none" stroke="black" d="M859,-215.7C859,-208.41 859,-199.73 859,-191.54" />
+<polygon fill="black" stroke="black" points="862.5,-191.62 859,-181.62 855.5,-191.62 862.5,-191.62" />
+</g>
+
+<g id="p0_node35" class="node">
+<title>n34</title>
+<polygon fill="none" stroke="black" points="977,-36 923,-36 923,0 977,0 977,-36" />
+<text xml:space="preserve" text-anchor="middle" x="950" y="-14.88" font-family="Times,serif" font-size="10.00">n34</text>
+</g>
+
+<g id="p0_edge25" class="edge">
+<title>n19-&gt;n34</title>
+<path fill="none" stroke="black" d="M871.6,-215.71C878.8,-205.53 887.8,-192.28 895,-180 913.09,-149.13 919.17,-141.76 931,-108 937.88,-88.37 942.7,-65.4 945.77,-47.71" />
+<polygon fill="black" stroke="black" points="949.22,-48.34 947.38,-37.91 942.31,-47.21 949.22,-48.34" />
+</g>
+
+<g id="p0_node24" class="node">
+<title>n23</title>
+<polygon fill="none" stroke="black" points="1104,-180 1050,-180 1050,-144 1104,-144 1104,-180" />
+<text xml:space="preserve" text-anchor="middle" x="1077" y="-158.88" font-family="Times,serif" font-size="10.00">n23</text>
+</g>
+
+<g id="p0_edge26" class="edge">
+<title>n20-&gt;n23</title>
+<path fill="none" stroke="black" d="M1104.1,-215.7C1100.13,-207.98 1095.37,-198.71 1090.94,-190.11" />
+<polygon fill="black" stroke="black" points="1094.17,-188.74 1086.49,-181.45 1087.95,-191.94 1094.17,-188.74" />
+</g>
+
+<g id="p0_node25" class="node">
+<title>n24</title>
+<polygon fill="none" stroke="black" points="1176,-180 1122,-180 1122,-144 1176,-144 1176,-180" />
+<text xml:space="preserve" text-anchor="middle" x="1149" y="-158.88" font-family="Times,serif" font-size="10.00">n24</text>
+</g>
+
+<g id="p0_edge27" class="edge">
+<title>n20-&gt;n24</title>
+<path fill="none" stroke="black" d="M1121.9,-215.7C1125.87,-207.98 1130.63,-198.71 1135.06,-190.11" />
+<polygon fill="black" stroke="black" points="1138.05,-191.94 1139.51,-181.45 1131.83,-188.74 1138.05,-191.94" />
+</g>
+
+<g id="p0_edge28" class="edge">
+<title>n20-&gt;n34</title>
+<path fill="none" stroke="black" d="M1140.41,-220.09C1194.22,-193.06 1304.47,-128.36 1257,-72 1223.1,-31.75 1063.36,-22.07 988.67,-19.74" />
+<polygon fill="black" stroke="black" points="989.05,-16.25 978.96,-19.47 988.86,-23.24 989.05,-16.25" />
+</g>
+
+<g id="p0_node26" class="node">
+<title>n25</title>
+<polygon fill="none" stroke="black" points="706,-108 652,-108 652,-72 706,-72 706,-108" />
+<text xml:space="preserve" text-anchor="middle" x="679" y="-86.88" font-family="Times,serif" font-size="10.00">n25</text>
+</g>
+
+<g id="p0_edge29" class="edge">
+<title>n21-&gt;n25</title>
+<path fill="none" stroke="black" d="M733.2,-143.7C724.72,-135.45 714.41,-125.43 705.07,-116.35" />
+<polygon fill="black" stroke="black" points="707.54,-113.86 697.93,-109.4 702.66,-118.88 707.54,-113.86" />
+</g>
+
+<g id="p0_node27" class="node">
+<title>n26</title>
+<polygon fill="none" stroke="black" points="778,-108 724,-108 724,-72 778,-72 778,-108" />
+<text xml:space="preserve" text-anchor="middle" x="751" y="-86.88" font-family="Times,serif" font-size="10.00">n26</text>
+</g>
+
+<g id="p0_edge30" class="edge">
+<title>n21-&gt;n26</title>
+<path fill="none" stroke="black" d="M751,-143.7C751,-136.41 751,-127.73 751,-119.54" />
+<polygon fill="black" stroke="black" points="754.5,-119.62 751,-109.62 747.5,-119.62 754.5,-119.62" />
+</g>
+
+<g id="p0_node28" class="node">
+<title>n27</title>
+<polygon fill="none" stroke="black" points="850,-108 796,-108 796,-72 850,-72 850,-108" />
+<text xml:space="preserve" text-anchor="middle" x="823" y="-86.88" font-family="Times,serif" font-size="10.00">n27</text>
+</g>
+
+<g id="p0_edge31" class="edge">
+<title>n22-&gt;n27</title>
+<path fill="none" stroke="black" d="M850.1,-143.7C846.13,-135.98 841.37,-126.71 836.94,-118.11" />
+<polygon fill="black" stroke="black" points="840.17,-116.74 832.49,-109.45 833.95,-119.94 840.17,-116.74" />
+</g>
+
+<g id="p0_node29" class="node">
+<title>n28</title>
+<polygon fill="none" stroke="black" points="922,-108 868,-108 868,-72 922,-72 922,-108" />
+<text xml:space="preserve" text-anchor="middle" x="895" y="-86.88" font-family="Times,serif" font-size="10.00">n28</text>
+</g>
+
+<g id="p0_edge32" class="edge">
+<title>n22-&gt;n28</title>
+<path fill="none" stroke="black" d="M867.9,-143.7C871.87,-135.98 876.63,-126.71 881.06,-118.11" />
+<polygon fill="black" stroke="black" points="884.05,-119.94 885.51,-109.45 877.83,-116.74 884.05,-119.94" />
+</g>
+
+<g id="p0_node30" class="node">
+<title>n29</title>
+<polygon fill="none" stroke="black" points="1032,-108 978,-108 978,-72 1032,-72 1032,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1005" y="-86.88" font-family="Times,serif" font-size="10.00">n29</text>
+</g>
+
+<g id="p0_edge33" class="edge">
+<title>n23-&gt;n29</title>
+<path fill="none" stroke="black" d="M1059.2,-143.7C1050.72,-135.45 1040.41,-125.43 1031.07,-116.35" />
+<polygon fill="black" stroke="black" points="1033.54,-113.86 1023.93,-109.4 1028.66,-118.88 1033.54,-113.86" />
+</g>
+
+<g id="p0_node31" class="node">
+<title>n30</title>
+<polygon fill="none" stroke="black" points="1104,-108 1050,-108 1050,-72 1104,-72 1104,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1077" y="-86.88" font-family="Times,serif" font-size="10.00">n30</text>
+</g>
+
+<g id="p0_edge34" class="edge">
+<title>n23-&gt;n30</title>
+<path fill="none" stroke="black" d="M1077,-143.7C1077,-136.41 1077,-127.73 1077,-119.54" />
+<polygon fill="black" stroke="black" points="1080.5,-119.62 1077,-109.62 1073.5,-119.62 1080.5,-119.62" />
+</g>
+
+<g id="p0_node32" class="node">
+<title>n31</title>
+<polygon fill="none" stroke="black" points="1176,-108 1122,-108 1122,-72 1176,-72 1176,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1149" y="-86.88" font-family="Times,serif" font-size="10.00">n31</text>
+</g>
+
+<g id="p0_edge35" class="edge">
+<title>n24-&gt;n31</title>
+<path fill="none" stroke="black" d="M1149,-143.7C1149,-136.41 1149,-127.73 1149,-119.54" />
+<polygon fill="black" stroke="black" points="1152.5,-119.62 1149,-109.62 1145.5,-119.62 1152.5,-119.62" />
+</g>
+
+<g id="p0_node33" class="node">
+<title>n32</title>
+<polygon fill="none" stroke="black" points="1248,-108 1194,-108 1194,-72 1248,-72 1248,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1221" y="-86.88" font-family="Times,serif" font-size="10.00">n32</text>
+</g>
+
+<g id="p0_edge36" class="edge">
+<title>n24-&gt;n32</title>
+<path fill="none" stroke="black" d="M1166.8,-143.7C1175.28,-135.45 1185.59,-125.43 1194.93,-116.35" />
+<polygon fill="black" stroke="black" points="1197.34,-118.88 1202.07,-109.4 1192.46,-113.86 1197.34,-118.88" />
+</g>
+
+<g id="p0_node34" class="node">
+<title>n33</title>
+<polygon fill="none" stroke="black" points="706,-36 652,-36 652,0 706,0 706,-36" />
+<text xml:space="preserve" text-anchor="middle" x="679" y="-14.88" font-family="Times,serif" font-size="10.00">n33</text>
+</g>
+
+<g id="p0_edge37" class="edge">
+<title>n25-&gt;n33</title>
+<path fill="none" stroke="black" d="M679,-71.7C679,-64.41 679,-55.73 679,-47.54" />
+<polygon fill="black" stroke="black" points="682.5,-47.62 679,-37.62 675.5,-47.62 682.5,-47.62" />
+</g>
+
+<g id="p0_edge38" class="edge">
+<title>n25-&gt;n34</title>
+<path fill="none" stroke="black" d="M706.26,-75.37C709.17,-74.14 712.12,-72.99 715,-72 782.44,-48.79 864.32,-32.98 911.47,-25.01" />
+<polygon fill="black" stroke="black" points="911.89,-28.49 921.19,-23.41 910.75,-21.59 911.89,-28.49" />
+</g>
+</g>
+</g><rect x="396.0" y="54.0" width="360.0" height="294.0" fill="#fafafa" stroke="#cccccc" stroke-width="1" rx="4" /><text x="576.0" y="70.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222">B1</text><text x="576.0" y="84.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#444444">D=0.216, Ro=0.60, c=1, ad=0.00, len=1.04</text><g transform="translate(404.00,167.28) scale(0.25109)"><g id="p1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 400)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-400 1366,-400 1366,4 -4,4" />
+
+<g id="p1_node1" class="node">
+<title>n00</title>
+<polygon fill="none" stroke="black" points="926,-396 872,-396 872,-360 926,-360 926,-396" />
+<text xml:space="preserve" text-anchor="middle" x="899" y="-374.88" font-family="Times,serif" font-size="10.00">n00</text>
+</g>
+
+<g id="p1_node2" class="node">
+<title>n01</title>
+<polygon fill="none" stroke="black" points="526,-324 472,-324 472,-288 526,-288 526,-324" />
+<text xml:space="preserve" text-anchor="middle" x="499" y="-302.88" font-family="Times,serif" font-size="10.00">n01</text>
+</g>
+
+<g id="p1_edge1" class="edge">
+<title>n00-&gt;n01</title>
+<path fill="none" stroke="black" d="M871.51,-372.19C801.77,-359.99 617.87,-327.8 537.5,-313.74" />
+<polygon fill="black" stroke="black" points="538.37,-310.34 527.91,-312.06 537.16,-317.23 538.37,-310.34" />
+</g>
+
+<g id="p1_node19" class="node">
+<title>n18</title>
+<polygon fill="none" stroke="black" points="989,-324 935,-324 935,-288 989,-288 989,-324" />
+<text xml:space="preserve" text-anchor="middle" x="962" y="-302.88" font-family="Times,serif" font-size="10.00">n18</text>
+</g>
+
+<g id="p1_edge2" class="edge">
+<title>n00-&gt;n18</title>
+<path fill="none" stroke="black" d="M914.57,-359.7C921.97,-351.47 930.97,-341.48 939.12,-332.42" />
+<polygon fill="black" stroke="black" points="941.51,-335 945.59,-325.23 936.3,-330.32 941.51,-335" />
+</g>
+
+<g id="p1_node31" class="node">
+<title>n30</title>
+<polygon fill="none" stroke="black" points="926,-108 872,-108 872,-72 926,-72 926,-108" />
+<text xml:space="preserve" text-anchor="middle" x="899" y="-86.88" font-family="Times,serif" font-size="10.00">n30</text>
+</g>
+
+<g id="p1_edge3" class="edge">
+<title>n00-&gt;n30</title>
+<path fill="none" stroke="black" d="M899,-359.54C899,-311.76 899,-178.51 899,-119.61" />
+<polygon fill="black" stroke="black" points="902.5,-119.75 899,-109.75 895.5,-119.75 902.5,-119.75" />
+</g>
+
+<g id="p1_node3" class="node">
+<title>n02</title>
+<polygon fill="none" stroke="black" points="526,-252 472,-252 472,-216 526,-216 526,-252" />
+<text xml:space="preserve" text-anchor="middle" x="499" y="-230.88" font-family="Times,serif" font-size="10.00">n02</text>
+</g>
+
+<g id="p1_edge4" class="edge">
+<title>n01-&gt;n02</title>
+<path fill="none" stroke="black" d="M499,-287.7C499,-280.41 499,-271.73 499,-263.54" />
+<polygon fill="black" stroke="black" points="502.5,-263.62 499,-253.62 495.5,-263.62 502.5,-263.62" />
+</g>
+
+<g id="p1_node4" class="node">
+<title>n03</title>
+<polygon fill="none" stroke="black" points="298,-252 244,-252 244,-216 298,-216 298,-252" />
+<text xml:space="preserve" text-anchor="middle" x="271" y="-230.88" font-family="Times,serif" font-size="10.00">n03</text>
+</g>
+
+<g id="p1_edge5" class="edge">
+<title>n01-&gt;n03</title>
+<path fill="none" stroke="black" d="M471.95,-296.7C431.52,-284.28 355.17,-260.84 309.11,-246.7" />
+<polygon fill="black" stroke="black" points="310.4,-243.44 299.82,-243.85 308.35,-250.13 310.4,-243.44" />
+</g>
+
+<g id="p1_node5" class="node">
+<title>n04</title>
+<polygon fill="none" stroke="black" points="598,-180 544,-180 544,-144 598,-144 598,-180" />
+<text xml:space="preserve" text-anchor="middle" x="571" y="-158.88" font-family="Times,serif" font-size="10.00">n04</text>
+</g>
+
+<g id="p1_edge6" class="edge">
+<title>n02-&gt;n04</title>
+<path fill="none" stroke="black" d="M516.8,-215.7C525.28,-207.45 535.59,-197.43 544.93,-188.35" />
+<polygon fill="black" stroke="black" points="547.34,-190.88 552.07,-181.4 542.46,-185.86 547.34,-190.88" />
+</g>
+
+<g id="p1_node6" class="node">
+<title>n05</title>
+<polygon fill="none" stroke="black" points="490,-180 436,-180 436,-144 490,-144 490,-180" />
+<text xml:space="preserve" text-anchor="middle" x="463" y="-158.88" font-family="Times,serif" font-size="10.00">n05</text>
+</g>
+
+<g id="p1_edge7" class="edge">
+<title>n02-&gt;n05</title>
+<path fill="none" stroke="black" d="M490.1,-215.7C486.13,-207.98 481.37,-198.71 476.94,-190.11" />
+<polygon fill="black" stroke="black" points="480.17,-188.74 472.49,-181.45 473.95,-191.94 480.17,-188.74" />
+</g>
+
+<g id="p1_node18" class="node">
+<title>n17</title>
+<polygon fill="none" stroke="black" points="363,-36 309,-36 309,0 363,0 363,-36" />
+<text xml:space="preserve" text-anchor="middle" x="336" y="-14.88" font-family="Times,serif" font-size="10.00">n17</text>
+</g>
+
+<g id="p1_edge8" class="edge">
+<title>n02-&gt;n17</title>
+<path fill="none" stroke="black" d="M471.74,-217.79C438.17,-197.49 382.27,-158.17 355,-108 344.9,-89.41 340.17,-65.92 337.95,-47.74" />
+<polygon fill="black" stroke="black" points="341.44,-47.5 336.96,-37.91 334.48,-48.21 341.44,-47.5" />
+</g>
+
+<g id="p1_node36" class="node">
+<title>n36</title>
+<polygon fill="none" stroke="black" points="716,-180 662,-180 662,-144 716,-144 716,-180" />
+<text xml:space="preserve" text-anchor="middle" x="689" y="-158.88" font-family="Times,serif" font-size="10.00">n36</text>
+</g>
+
+<g id="p1_edge9" class="edge">
+<title>n02-&gt;n36</title>
+<path fill="none" stroke="black" d="M526.22,-222.97C559,-210.89 614.25,-190.54 651.16,-176.94" />
+<polygon fill="black" stroke="black" points="651.93,-180.39 660.1,-173.65 649.51,-173.82 651.93,-180.39" />
+</g>
+
+<g id="p1_node7" class="node">
+<title>n06</title>
+<polygon fill="none" stroke="black" points="126,-180 72,-180 72,-144 126,-144 126,-180" />
+<text xml:space="preserve" text-anchor="middle" x="99" y="-158.88" font-family="Times,serif" font-size="10.00">n06</text>
+</g>
+
+<g id="p1_edge10" class="edge">
+<title>n03-&gt;n06</title>
+<path fill="none" stroke="black" d="M243.75,-221.91C214.9,-210.17 169.15,-191.55 136.82,-178.39" />
+<polygon fill="black" stroke="black" points="138.39,-175.25 127.81,-174.73 135.76,-181.74 138.39,-175.25" />
+</g>
+
+<g id="p1_node8" class="node">
+<title>n07</title>
+<polygon fill="none" stroke="black" points="270,-180 216,-180 216,-144 270,-144 270,-180" />
+<text xml:space="preserve" text-anchor="middle" x="243" y="-158.88" font-family="Times,serif" font-size="10.00">n07</text>
+</g>
+
+<g id="p1_edge11" class="edge">
+<title>n03-&gt;n07</title>
+<path fill="none" stroke="black" d="M264.08,-215.7C261.06,-208.15 257.45,-199.12 254.07,-190.68" />
+<polygon fill="black" stroke="black" points="257.37,-189.49 250.4,-181.51 250.87,-192.09 257.37,-189.49" />
+</g>
+
+<g id="p1_edge12" class="edge">
+<title>n03-&gt;n17</title>
+<path fill="none" stroke="black" d="M276.21,-215.85C287.38,-179.07 313.74,-92.29 327.42,-47.24" />
+<polygon fill="black" stroke="black" points="330.77,-48.27 330.33,-37.68 324.07,-46.23 330.77,-48.27" />
+</g>
+
+<g id="p1_node9" class="node">
+<title>n08</title>
+<polygon fill="none" stroke="black" points="634,-108 580,-108 580,-72 634,-72 634,-108" />
+<text xml:space="preserve" text-anchor="middle" x="607" y="-86.88" font-family="Times,serif" font-size="10.00">n08</text>
+</g>
+
+<g id="p1_edge13" class="edge">
+<title>n04-&gt;n08</title>
+<path fill="none" stroke="black" d="M579.9,-143.7C583.87,-135.98 588.63,-126.71 593.06,-118.11" />
+<polygon fill="black" stroke="black" points="596.05,-119.94 597.51,-109.45 589.83,-116.74 596.05,-119.94" />
+</g>
+
+<g id="p1_node10" class="node">
+<title>n09</title>
+<polygon fill="none" stroke="black" points="562,-108 508,-108 508,-72 562,-72 562,-108" />
+<text xml:space="preserve" text-anchor="middle" x="535" y="-86.88" font-family="Times,serif" font-size="10.00">n09</text>
+</g>
+
+<g id="p1_edge14" class="edge">
+<title>n04-&gt;n09</title>
+<path fill="none" stroke="black" d="M562.1,-143.7C558.13,-135.98 553.37,-126.71 548.94,-118.11" />
+<polygon fill="black" stroke="black" points="552.17,-116.74 544.49,-109.45 545.95,-119.94 552.17,-116.74" />
+</g>
+
+<g id="p1_node37" class="node">
+<title>n37</title>
+<polygon fill="none" stroke="black" points="706,-108 652,-108 652,-72 706,-72 706,-108" />
+<text xml:space="preserve" text-anchor="middle" x="679" y="-86.88" font-family="Times,serif" font-size="10.00">n37</text>
+</g>
+
+<g id="p1_edge15" class="edge">
+<title>n04-&gt;n37</title>
+<path fill="none" stroke="black" d="M597.97,-143.52C611.61,-134.68 628.34,-123.84 643.05,-114.3" />
+<polygon fill="black" stroke="black" points="644.61,-117.46 651.1,-109.08 640.8,-111.59 644.61,-117.46" />
+</g>
+
+<g id="p1_node11" class="node">
+<title>n10</title>
+<polygon fill="none" stroke="black" points="490,-108 436,-108 436,-72 490,-72 490,-108" />
+<text xml:space="preserve" text-anchor="middle" x="463" y="-86.88" font-family="Times,serif" font-size="10.00">n10</text>
+</g>
+
+<g id="p1_edge16" class="edge">
+<title>n05-&gt;n10</title>
+<path fill="none" stroke="black" d="M463,-143.7C463,-136.41 463,-127.73 463,-119.54" />
+<polygon fill="black" stroke="black" points="466.5,-119.62 463,-109.62 459.5,-119.62 466.5,-119.62" />
+</g>
+
+<g id="p1_node12" class="node">
+<title>n11</title>
+<polygon fill="none" stroke="black" points="418,-108 364,-108 364,-72 418,-72 418,-108" />
+<text xml:space="preserve" text-anchor="middle" x="391" y="-86.88" font-family="Times,serif" font-size="10.00">n11</text>
+</g>
+
+<g id="p1_edge17" class="edge">
+<title>n05-&gt;n11</title>
+<path fill="none" stroke="black" d="M445.2,-143.7C436.72,-135.45 426.41,-125.43 417.07,-116.35" />
+<polygon fill="black" stroke="black" points="419.54,-113.86 409.93,-109.4 414.66,-118.88 419.54,-113.86" />
+</g>
+
+<g id="p1_node13" class="node">
+<title>n12</title>
+<polygon fill="none" stroke="black" points="54,-108 0,-108 0,-72 54,-72 54,-108" />
+<text xml:space="preserve" text-anchor="middle" x="27" y="-86.88" font-family="Times,serif" font-size="10.00">n12</text>
+</g>
+
+<g id="p1_edge18" class="edge">
+<title>n06-&gt;n12</title>
+<path fill="none" stroke="black" d="M81.2,-143.7C72.72,-135.45 62.41,-125.43 53.07,-116.35" />
+<polygon fill="black" stroke="black" points="55.54,-113.86 45.93,-109.4 50.66,-118.88 55.54,-113.86" />
+</g>
+
+<g id="p1_node14" class="node">
+<title>n13</title>
+<polygon fill="none" stroke="black" points="126,-108 72,-108 72,-72 126,-72 126,-108" />
+<text xml:space="preserve" text-anchor="middle" x="99" y="-86.88" font-family="Times,serif" font-size="10.00">n13</text>
+</g>
+
+<g id="p1_edge19" class="edge">
+<title>n06-&gt;n13</title>
+<path fill="none" stroke="black" d="M99,-143.7C99,-136.41 99,-127.73 99,-119.54" />
+<polygon fill="black" stroke="black" points="102.5,-119.62 99,-109.62 95.5,-119.62 102.5,-119.62" />
+</g>
+
+<g id="p1_node15" class="node">
+<title>n14</title>
+<polygon fill="none" stroke="black" points="198,-108 144,-108 144,-72 198,-72 198,-108" />
+<text xml:space="preserve" text-anchor="middle" x="171" y="-86.88" font-family="Times,serif" font-size="10.00">n14</text>
+</g>
+
+<g id="p1_edge20" class="edge">
+<title>n07-&gt;n14</title>
+<path fill="none" stroke="black" d="M225.2,-143.7C216.72,-135.45 206.41,-125.43 197.07,-116.35" />
+<polygon fill="black" stroke="black" points="199.54,-113.86 189.93,-109.4 194.66,-118.88 199.54,-113.86" />
+</g>
+
+<g id="p1_node16" class="node">
+<title>n15</title>
+<polygon fill="none" stroke="black" points="270,-108 216,-108 216,-72 270,-72 270,-108" />
+<text xml:space="preserve" text-anchor="middle" x="243" y="-86.88" font-family="Times,serif" font-size="10.00">n15</text>
+</g>
+
+<g id="p1_edge21" class="edge">
+<title>n07-&gt;n15</title>
+<path fill="none" stroke="black" d="M243,-143.7C243,-136.41 243,-127.73 243,-119.54" />
+<polygon fill="black" stroke="black" points="246.5,-119.62 243,-109.62 239.5,-119.62 246.5,-119.62" />
+</g>
+
+<g id="p1_node17" class="node">
+<title>n16</title>
+<polygon fill="none" stroke="black" points="634,-36 580,-36 580,0 634,0 634,-36" />
+<text xml:space="preserve" text-anchor="middle" x="607" y="-14.88" font-family="Times,serif" font-size="10.00">n16</text>
+</g>
+
+<g id="p1_edge22" class="edge">
+<title>n08-&gt;n16</title>
+<path fill="none" stroke="black" d="M607,-71.7C607,-64.41 607,-55.73 607,-47.54" />
+<polygon fill="black" stroke="black" points="610.5,-47.62 607,-37.62 603.5,-47.62 610.5,-47.62" />
+</g>
+
+<g id="p1_edge23" class="edge">
+<title>n08-&gt;n17</title>
+<path fill="none" stroke="black" d="M579.74,-75.37C576.83,-74.14 573.88,-72.99 571,-72 503.56,-48.79 421.68,-32.98 374.53,-25.01" />
+<polygon fill="black" stroke="black" points="375.25,-21.59 364.81,-23.41 374.11,-28.49 375.25,-21.59" />
+</g>
+
+<g id="p1_node20" class="node">
+<title>n19</title>
+<polygon fill="none" stroke="black" points="1118,-252 1064,-252 1064,-216 1118,-216 1118,-252" />
+<text xml:space="preserve" text-anchor="middle" x="1091" y="-230.88" font-family="Times,serif" font-size="10.00">n19</text>
+</g>
+
+<g id="p1_edge24" class="edge">
+<title>n18-&gt;n19</title>
+<path fill="none" stroke="black" d="M989.36,-290.15C1008.09,-279.99 1033.15,-266.39 1053.7,-255.24" />
+<polygon fill="black" stroke="black" points="1055.23,-258.39 1062.35,-250.55 1051.89,-252.24 1055.23,-258.39" />
+</g>
+
+<g id="p1_node21" class="node">
+<title>n20</title>
+<polygon fill="none" stroke="black" points="989,-252 935,-252 935,-216 989,-216 989,-252" />
+<text xml:space="preserve" text-anchor="middle" x="962" y="-230.88" font-family="Times,serif" font-size="10.00">n20</text>
+</g>
+
+<g id="p1_edge25" class="edge">
+<title>n18-&gt;n20</title>
+<path fill="none" stroke="black" d="M962,-287.7C962,-280.41 962,-271.73 962,-263.54" />
+<polygon fill="black" stroke="black" points="965.5,-263.62 962,-253.62 958.5,-263.62 965.5,-263.62" />
+</g>
+
+<g id="p1_node22" class="node">
+<title>n21</title>
+<polygon fill="none" stroke="black" points="1290,-180 1236,-180 1236,-144 1290,-144 1290,-180" />
+<text xml:space="preserve" text-anchor="middle" x="1263" y="-158.88" font-family="Times,serif" font-size="10.00">n21</text>
+</g>
+
+<g id="p1_edge26" class="edge">
+<title>n19-&gt;n21</title>
+<path fill="none" stroke="black" d="M1118.25,-221.91C1147.1,-210.17 1192.85,-191.55 1225.18,-178.39" />
+<polygon fill="black" stroke="black" points="1226.24,-181.74 1234.19,-174.73 1223.61,-175.25 1226.24,-181.74" />
+</g>
+
+<g id="p1_node23" class="node">
+<title>n22</title>
+<polygon fill="none" stroke="black" points="1146,-180 1092,-180 1092,-144 1146,-144 1146,-180" />
+<text xml:space="preserve" text-anchor="middle" x="1119" y="-158.88" font-family="Times,serif" font-size="10.00">n22</text>
+</g>
+
+<g id="p1_edge27" class="edge">
+<title>n19-&gt;n22</title>
+<path fill="none" stroke="black" d="M1097.92,-215.7C1100.94,-208.15 1104.55,-199.12 1107.93,-190.68" />
+<polygon fill="black" stroke="black" points="1111.13,-192.09 1111.6,-181.51 1104.63,-189.49 1111.13,-192.09" />
+</g>
+
+<g id="p1_node35" class="node">
+<title>n34</title>
+<polygon fill="none" stroke="black" points="1091,-36 1037,-36 1037,0 1091,0 1091,-36" />
+<text xml:space="preserve" text-anchor="middle" x="1064" y="-14.88" font-family="Times,serif" font-size="10.00">n34</text>
+</g>
+
+<g id="p1_edge28" class="edge">
+<title>n19-&gt;n34</title>
+<path fill="none" stroke="black" d="M1088.27,-215.83C1086.65,-205.47 1084.61,-191.99 1083,-180 1076.78,-133.75 1070.65,-79.87 1067.1,-47.64" />
+<polygon fill="black" stroke="black" points="1070.6,-47.48 1066.03,-37.92 1063.64,-48.24 1070.6,-47.48" />
+</g>
+
+<g id="p1_node24" class="node">
+<title>n23</title>
+<polygon fill="none" stroke="black" points="989,-180 935,-180 935,-144 989,-144 989,-180" />
+<text xml:space="preserve" text-anchor="middle" x="962" y="-158.88" font-family="Times,serif" font-size="10.00">n23</text>
+</g>
+
+<g id="p1_edge29" class="edge">
+<title>n20-&gt;n23</title>
+<path fill="none" stroke="black" d="M962,-215.7C962,-208.41 962,-199.73 962,-191.54" />
+<polygon fill="black" stroke="black" points="965.5,-191.62 962,-181.62 958.5,-191.62 965.5,-191.62" />
+</g>
+
+<g id="p1_node25" class="node">
+<title>n24</title>
+<polygon fill="none" stroke="black" points="854,-180 800,-180 800,-144 854,-144 854,-180" />
+<text xml:space="preserve" text-anchor="middle" x="827" y="-158.88" font-family="Times,serif" font-size="10.00">n24</text>
+</g>
+
+<g id="p1_edge30" class="edge">
+<title>n20-&gt;n24</title>
+<path fill="none" stroke="black" d="M934.68,-218.83C914.46,-208.35 886.68,-193.94 864.4,-182.39" />
+<polygon fill="black" stroke="black" points="866.11,-179.34 855.62,-177.84 862.89,-185.55 866.11,-179.34" />
+</g>
+
+<g id="p1_edge31" class="edge">
+<title>n20-&gt;n34</title>
+<path fill="none" stroke="black" d="M974.95,-215.91C982.26,-205.79 991.26,-192.54 998,-180 1022.04,-135.24 1042.98,-79.81 1054.51,-47.04" />
+<polygon fill="black" stroke="black" points="1057.72,-48.48 1057.69,-37.88 1051.11,-46.18 1057.72,-48.48" />
+</g>
+
+<g id="p1_node26" class="node">
+<title>n25</title>
+<polygon fill="none" stroke="black" points="1362,-108 1308,-108 1308,-72 1362,-72 1362,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1335" y="-86.88" font-family="Times,serif" font-size="10.00">n25</text>
+</g>
+
+<g id="p1_edge32" class="edge">
+<title>n21-&gt;n25</title>
+<path fill="none" stroke="black" d="M1280.8,-143.7C1289.28,-135.45 1299.59,-125.43 1308.93,-116.35" />
+<polygon fill="black" stroke="black" points="1311.34,-118.88 1316.07,-109.4 1306.46,-113.86 1311.34,-118.88" />
+</g>
+
+<g id="p1_node27" class="node">
+<title>n26</title>
+<polygon fill="none" stroke="black" points="1290,-108 1236,-108 1236,-72 1290,-72 1290,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1263" y="-86.88" font-family="Times,serif" font-size="10.00">n26</text>
+</g>
+
+<g id="p1_edge33" class="edge">
+<title>n21-&gt;n26</title>
+<path fill="none" stroke="black" d="M1263,-143.7C1263,-136.41 1263,-127.73 1263,-119.54" />
+<polygon fill="black" stroke="black" points="1266.5,-119.62 1263,-109.62 1259.5,-119.62 1266.5,-119.62" />
+</g>
+
+<g id="p1_node28" class="node">
+<title>n27</title>
+<polygon fill="none" stroke="black" points="1218,-108 1164,-108 1164,-72 1218,-72 1218,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1191" y="-86.88" font-family="Times,serif" font-size="10.00">n27</text>
+</g>
+
+<g id="p1_edge34" class="edge">
+<title>n22-&gt;n27</title>
+<path fill="none" stroke="black" d="M1136.8,-143.7C1145.28,-135.45 1155.59,-125.43 1164.93,-116.35" />
+<polygon fill="black" stroke="black" points="1167.34,-118.88 1172.07,-109.4 1162.46,-113.86 1167.34,-118.88" />
+</g>
+
+<g id="p1_node29" class="node">
+<title>n28</title>
+<polygon fill="none" stroke="black" points="1146,-108 1092,-108 1092,-72 1146,-72 1146,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1119" y="-86.88" font-family="Times,serif" font-size="10.00">n28</text>
+</g>
+
+<g id="p1_edge35" class="edge">
+<title>n22-&gt;n28</title>
+<path fill="none" stroke="black" d="M1119,-143.7C1119,-136.41 1119,-127.73 1119,-119.54" />
+<polygon fill="black" stroke="black" points="1122.5,-119.62 1119,-109.62 1115.5,-119.62 1122.5,-119.62" />
+</g>
+
+<g id="p1_node30" class="node">
+<title>n29</title>
+<polygon fill="none" stroke="black" points="998,-108 944,-108 944,-72 998,-72 998,-108" />
+<text xml:space="preserve" text-anchor="middle" x="971" y="-86.88" font-family="Times,serif" font-size="10.00">n29</text>
+</g>
+
+<g id="p1_edge36" class="edge">
+<title>n23-&gt;n29</title>
+<path fill="none" stroke="black" d="M964.22,-143.7C965.17,-136.32 966.3,-127.52 967.37,-119.25" />
+<polygon fill="black" stroke="black" points="970.8,-119.97 968.61,-109.61 963.86,-119.08 970.8,-119.97" />
+</g>
+
+<g id="p1_edge37" class="edge">
+<title>n23-&gt;n30</title>
+<path fill="none" stroke="black" d="M946.43,-143.7C939.03,-135.47 930.03,-125.48 921.88,-116.42" />
+<polygon fill="black" stroke="black" points="924.7,-114.32 915.41,-109.23 919.49,-119 924.7,-114.32" />
+</g>
+
+<g id="p1_node32" class="node">
+<title>n31</title>
+<polygon fill="none" stroke="black" points="854,-108 800,-108 800,-72 854,-72 854,-108" />
+<text xml:space="preserve" text-anchor="middle" x="827" y="-86.88" font-family="Times,serif" font-size="10.00">n31</text>
+</g>
+
+<g id="p1_edge38" class="edge">
+<title>n24-&gt;n31</title>
+<path fill="none" stroke="black" d="M827,-143.7C827,-136.41 827,-127.73 827,-119.54" />
+<polygon fill="black" stroke="black" points="830.5,-119.62 827,-109.62 823.5,-119.62 830.5,-119.62" />
+</g>
+
+<g id="p1_node33" class="node">
+<title>n32</title>
+<polygon fill="none" stroke="black" points="761,-36 707,-36 707,0 761,0 761,-36" />
+<text xml:space="preserve" text-anchor="middle" x="734" y="-14.88" font-family="Times,serif" font-size="10.00">n32</text>
+</g>
+
+<g id="p1_edge39" class="edge">
+<title>n24-&gt;n32</title>
+<path fill="none" stroke="black" d="M815.21,-143.89C808.12,-133.55 798.96,-120.07 791,-108 777.4,-87.39 762.35,-63.85 751.13,-46.16" />
+<polygon fill="black" stroke="black" points="754.12,-44.34 745.81,-37.76 748.2,-48.09 754.12,-44.34" />
+</g>
+
+<g id="p1_node34" class="node">
+<title>n33</title>
+<polygon fill="none" stroke="black" points="1362,-36 1308,-36 1308,0 1362,0 1362,-36" />
+<text xml:space="preserve" text-anchor="middle" x="1335" y="-14.88" font-family="Times,serif" font-size="10.00">n33</text>
+</g>
+
+<g id="p1_edge40" class="edge">
+<title>n25-&gt;n33</title>
+<path fill="none" stroke="black" d="M1335,-71.7C1335,-64.41 1335,-55.73 1335,-47.54" />
+<polygon fill="black" stroke="black" points="1338.5,-47.62 1335,-37.62 1331.5,-47.62 1338.5,-47.62" />
+</g>
+
+<g id="p1_edge41" class="edge">
+<title>n25-&gt;n34</title>
+<path fill="none" stroke="black" d="M1307.74,-75.37C1304.83,-74.14 1301.88,-72.99 1299,-72 1231.56,-48.79 1149.68,-32.98 1102.53,-25.01" />
+<polygon fill="black" stroke="black" points="1103.25,-21.59 1092.81,-23.41 1102.11,-28.49 1103.25,-21.59" />
+</g>
+
+<g id="p1_edge42" class="edge">
+<title>n36-&gt;n32</title>
+<path fill="none" stroke="black" d="M698.78,-143.8C704.21,-133.65 710.71,-120.4 715,-108 721.8,-88.35 726.63,-65.38 729.72,-47.69" />
+<polygon fill="black" stroke="black" points="733.16,-48.33 731.34,-37.9 726.26,-47.19 733.16,-48.33" />
+</g>
+
+<g id="p1_edge43" class="edge">
+<title>n37-&gt;n32</title>
+<path fill="none" stroke="black" d="M692.6,-71.7C698.92,-63.64 706.58,-53.89 713.59,-44.98" />
+<polygon fill="black" stroke="black" points="716.2,-47.32 719.63,-37.29 710.7,-43 716.2,-47.32" />
+</g>
+</g>
+</g><rect x="774.0" y="54.0" width="360.0" height="294.0" fill="#fafafa" stroke="#cccccc" stroke-width="1" rx="4" /><text x="954.0" y="70.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222">B4</text><text x="954.0" y="84.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#444444">D=0.091, Ro=1.00, c=34, ad=0.15, len=2.47</text><g transform="translate(782.00,154.58) scale(0.26646)"><g id="p2_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 472)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-472 1286.98,-472 1286.98,4 -4,4" />
+
+<g id="p2_node1" class="node">
+<title>n00</title>
+<polygon fill="none" stroke="black" points="1068,-468 1014,-468 1014,-432 1068,-432 1068,-468" />
+<text xml:space="preserve" text-anchor="middle" x="1041" y="-446.88" font-family="Times,serif" font-size="10.00">n00</text>
+</g>
+
+<g id="p2_node2" class="node">
+<title>n01</title>
+<polygon fill="none" stroke="black" points="977,-396 923,-396 923,-360 977,-360 977,-396" />
+<text xml:space="preserve" text-anchor="middle" x="950" y="-374.88" font-family="Times,serif" font-size="10.00">n01</text>
+</g>
+
+<g id="p2_edge1" class="edge">
+<title>n00-&gt;n01</title>
+<path fill="none" stroke="black" d="M1018.51,-431.7C1007.35,-423.11 993.69,-412.61 981.51,-403.24" />
+<polygon fill="black" stroke="black" points="983.81,-400.59 973.75,-397.27 979.54,-406.14 983.81,-400.59" />
+</g>
+
+<g id="p2_node19" class="node">
+<title>n18</title>
+<polygon fill="none" stroke="black" points="1123,-396 1069,-396 1069,-360 1123,-360 1123,-396" />
+<text xml:space="preserve" text-anchor="middle" x="1096" y="-374.88" font-family="Times,serif" font-size="10.00">n18</text>
+</g>
+
+<g id="p2_edge2" class="edge">
+<title>n00-&gt;n18</title>
+<path fill="none" stroke="black" d="M1054.6,-431.7C1060.92,-423.64 1068.58,-413.89 1075.59,-404.98" />
+<polygon fill="black" stroke="black" points="1078.2,-407.32 1081.63,-397.29 1072.7,-403 1078.2,-407.32" />
+</g>
+
+<g id="p2_node31" class="node">
+<title>n30</title>
+<polygon fill="none" stroke="black" points="1028,-108 974,-108 974,-72 1028,-72 1028,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1001" y="-86.88" font-family="Times,serif" font-size="10.00">n30</text>
+</g>
+
+<g id="p2_edge3" class="edge">
+<title>n00-&gt;n30</title>
+<path fill="none" stroke="black" d="M1044.47,-431.56C1053.18,-383.97 1072.97,-248.49 1039,-144 1035.88,-134.4 1030.33,-125.07 1024.41,-116.97" />
+<polygon fill="black" stroke="black" points="1027.3,-114.98 1018.36,-109.28 1021.8,-119.3 1027.3,-114.98" />
+</g>
+
+<g id="p2_node3" class="node">
+<title>n02</title>
+<polygon fill="none" stroke="black" points="403,-324 349,-324 349,-288 403,-288 403,-324" />
+<text xml:space="preserve" text-anchor="middle" x="376" y="-302.88" font-family="Times,serif" font-size="10.00">n02</text>
+</g>
+
+<g id="p2_edge4" class="edge">
+<title>n01-&gt;n02</title>
+<path fill="none" stroke="black" d="M922.7,-373.67C829.5,-362.3 523.65,-325.01 414.85,-311.74" />
+<polygon fill="black" stroke="black" points="415.32,-308.27 404.97,-310.53 414.47,-315.22 415.32,-308.27" />
+</g>
+
+<g id="p2_node4" class="node">
+<title>n03</title>
+<polygon fill="none" stroke="black" points="741,-324 687,-324 687,-288 741,-288 741,-324" />
+<text xml:space="preserve" text-anchor="middle" x="714" y="-302.88" font-family="Times,serif" font-size="10.00">n03</text>
+</g>
+
+<g id="p2_edge5" class="edge">
+<title>n01-&gt;n03</title>
+<path fill="none" stroke="black" d="M922.93,-368.97C881.01,-356.54 800.24,-332.58 752.33,-318.37" />
+<polygon fill="black" stroke="black" points="753.52,-315.07 742.93,-315.58 751.53,-321.78 753.52,-315.07" />
+</g>
+
+
+
+<g id="p2_node5" class="node">
+<title>n04</title>
+<polygon fill="none" stroke="black" points="198,-252 144,-252 144,-216 198,-216 198,-252" />
+<text xml:space="preserve" text-anchor="middle" x="171" y="-230.88" font-family="Times,serif" font-size="10.00">n04</text>
+</g>
+
+<g id="p2_edge8" class="edge">
+<title>n02-&gt;n04</title>
+<path fill="none" stroke="black" d="M348.68,-297.68C316.97,-288.92 263.02,-273.19 208.82,-252.46" />
+<polygon fill="black" stroke="black" points="210.35,-249.3 199.76,-248.94 207.81,-255.82 210.35,-249.3" />
+</g>
+
+<g id="p2_node6" class="node">
+<title>n05</title>
+<polygon fill="none" stroke="black" points="270,-252 216,-252 216,-216 270,-216 270,-252" />
+<text xml:space="preserve" text-anchor="middle" x="243" y="-230.88" font-family="Times,serif" font-size="10.00">n05</text>
+</g>
+
+<g id="p2_edge9" class="edge">
+<title>n02-&gt;n05</title>
+<path fill="none" stroke="black" d="M348.76,-290.67C328.95,-280.24 301.89,-266 280.1,-254.53" />
+<polygon fill="black" stroke="black" points="282.02,-251.58 271.54,-250.02 278.76,-257.77 282.02,-251.58" />
+</g>
+
+<g id="p2_node18" class="node">
+<title>n17</title>
+<polygon fill="none" stroke="black" points="325,-36 271,-36 271,0 325,0 325,-36" />
+<text xml:space="preserve" text-anchor="middle" x="298" y="-14.88" font-family="Times,serif" font-size="10.00">n17</text>
+</g>
+
+<g id="p2_edge10" class="edge">
+<title>n02-&gt;n17</title>
+<path fill="none" stroke="black" d="M370.32,-287.74C359.2,-253.63 334.18,-175.1 317,-108 311.87,-87.98 307.03,-65.18 303.51,-47.67" />
+<polygon fill="black" stroke="black" points="306.97,-47.11 301.59,-37.98 300.1,-48.47 306.97,-47.11" />
+</g>
+
+<g id="p2_node36" class="node">
+<title>n36</title>
+<polygon fill="none" stroke="black" points="1030,-180 976,-180 976,-144 1030,-144 1030,-180" />
+<text xml:space="preserve" text-anchor="middle" x="1003" y="-158.88" font-family="Times,serif" font-size="10.00">n36</text>
+</g>
+
+<g id="p2_edge11" class="edge">
+<title>n02-&gt;n36</title>
+<path fill="none" stroke="black" d="M403.45,-303.35C506.33,-297.04 865.6,-273.64 912,-252 941.87,-238.07 967.83,-210.16 984.29,-189.29" />
+<polygon fill="black" stroke="black" points="986.97,-191.55 990.25,-181.47 981.4,-187.3 986.97,-191.55" />
+</g>
+
+<g id="p2_node7" class="node">
+<title>n06</title>
+<polygon fill="none" stroke="black" points="452,-252 398,-252 398,-216 452,-216 452,-252" />
+<text xml:space="preserve" text-anchor="middle" x="425" y="-230.88" font-family="Times,serif" font-size="10.00">n06</text>
+</g>
+
+<g id="p2_edge12" class="edge">
+<title>n03-&gt;n06</title>
+<path fill="none" stroke="black" d="M686.55,-298.35C634.77,-285.81 522.57,-258.63 463.37,-244.29" />
+<polygon fill="black" stroke="black" points="464.28,-240.91 453.74,-241.96 462.63,-247.72 464.28,-240.91" />
+</g>
+
+<g id="p2_node8" class="node">
+<title>n07</title>
+<polygon fill="none" stroke="black" points="596,-252 542,-252 542,-216 596,-216 596,-252" />
+<text xml:space="preserve" text-anchor="middle" x="569" y="-230.88" font-family="Times,serif" font-size="10.00">n07</text>
+</g>
+
+<g id="p2_edge13" class="edge">
+<title>n03-&gt;n07</title>
+<path fill="none" stroke="black" d="M686.73,-291.83C664.04,-280.88 631.53,-265.18 606.41,-253.06" />
+<polygon fill="black" stroke="black" points="608.04,-249.96 597.51,-248.77 605,-256.26 608.04,-249.96" />
+</g>
+
+<g id="p2_edge14" class="edge">
+<title>n03-&gt;n17</title>
+<path fill="none" stroke="black" d="M741.24,-302.34C831.63,-293.43 1116.75,-264.44 1132,-252 1196.24,-199.58 1237.84,-132.36 1181,-72 1177.32,-68.09 506.24,-30.57 336.6,-21.14" />
+<polygon fill="black" stroke="black" points="336.96,-17.65 326.78,-20.59 336.57,-24.64 336.96,-17.65" />
+</g>
+
+<g id="p2_node20" class="node">
+<title>n19</title>
+<polygon fill="none" stroke="black" points="946,-324 892,-324 892,-288 946,-288 946,-324" />
+<text xml:space="preserve" text-anchor="middle" x="919" y="-302.88" font-family="Times,serif" font-size="10.00">n19</text>
+</g>
+
+
+
+<g id="p2_node9" class="node">
+<title>n08</title>
+<polygon fill="none" stroke="black" points="54,-108 0,-108 0,-72 54,-72 54,-108" />
+<text xml:space="preserve" text-anchor="middle" x="27" y="-86.88" font-family="Times,serif" font-size="10.00">n08</text>
+</g>
+
+<g id="p2_edge17" class="edge">
+<title>n04-&gt;n08</title>
+<path fill="none" stroke="black" d="M153.34,-215.59C128.05,-190.65 81.37,-144.62 52.38,-116.03" />
+<polygon fill="black" stroke="black" points="55.01,-113.7 45.43,-109.17 50.09,-118.69 55.01,-113.7" />
+</g>
+
+<g id="p2_node10" class="node">
+<title>n09</title>
+<polygon fill="none" stroke="black" points="126,-108 72,-108 72,-72 126,-72 126,-108" />
+<text xml:space="preserve" text-anchor="middle" x="99" y="-86.88" font-family="Times,serif" font-size="10.00">n09</text>
+</g>
+
+<g id="p2_edge18" class="edge">
+<title>n04-&gt;n09</title>
+<path fill="none" stroke="black" d="M162.17,-215.59C149.85,-191.29 127.38,-146.97 112.83,-118.27" />
+<polygon fill="black" stroke="black" points="116,-116.8 108.36,-109.46 109.76,-119.96 116,-116.8" />
+</g>
+
+<g id="p2_node37" class="node">
+<title>n37</title>
+<polygon fill="none" stroke="black" points="958,-180 904,-180 904,-144 958,-144 958,-180" />
+<text xml:space="preserve" text-anchor="middle" x="931" y="-158.88" font-family="Times,serif" font-size="10.00">n37</text>
+</g>
+
+<g id="p2_edge19" class="edge">
+<title>n04-&gt;n37</title>
+<path fill="none" stroke="black" d="M198.12,-218.93C201.07,-217.78 204.06,-216.77 207,-216 338.35,-181.46 761.68,-167.51 892.27,-163.97" />
+<polygon fill="black" stroke="black" points="892.21,-167.47 902.12,-163.7 892.03,-160.47 892.21,-167.47" />
+</g>
+
+
+<g id="p2_node11" class="node">
+<title>n10</title>
+<polygon fill="none" stroke="black" points="198,-108 144,-108 144,-72 198,-72 198,-108" />
+<text xml:space="preserve" text-anchor="middle" x="171" y="-86.88" font-family="Times,serif" font-size="10.00">n10</text>
+</g>
+
+<g id="p2_edge21" class="edge">
+<title>n05-&gt;n10</title>
+<path fill="none" stroke="black" d="M234.17,-215.59C221.85,-191.29 199.38,-146.97 184.83,-118.27" />
+<polygon fill="black" stroke="black" points="188,-116.8 180.36,-109.46 181.76,-119.96 188,-116.8" />
+</g>
+
+<g id="p2_node12" class="node">
+<title>n11</title>
+<polygon fill="none" stroke="black" points="270,-108 216,-108 216,-72 270,-72 270,-108" />
+<text xml:space="preserve" text-anchor="middle" x="243" y="-86.88" font-family="Times,serif" font-size="10.00">n11</text>
+</g>
+
+<g id="p2_edge22" class="edge">
+<title>n05-&gt;n11</title>
+<path fill="none" stroke="black" d="M243,-215.59C243,-191.61 243,-148.14 243,-119.42" />
+<polygon fill="black" stroke="black" points="246.5,-119.62 243,-109.62 239.5,-119.62 246.5,-119.62" />
+</g>
+
+
+<g id="p2_node13" class="node">
+<title>n12</title>
+<polygon fill="none" stroke="black" points="380,-108 326,-108 326,-72 380,-72 380,-108" />
+<text xml:space="preserve" text-anchor="middle" x="353" y="-86.88" font-family="Times,serif" font-size="10.00">n12</text>
+</g>
+
+<g id="p2_edge24" class="edge">
+<title>n06-&gt;n12</title>
+<path fill="none" stroke="black" d="M416.17,-215.59C403.85,-191.29 381.38,-146.97 366.83,-118.27" />
+<polygon fill="black" stroke="black" points="370,-116.8 362.36,-109.46 363.76,-119.96 370,-116.8" />
+</g>
+
+<g id="p2_node14" class="node">
+<title>n13</title>
+<polygon fill="none" stroke="black" points="452,-108 398,-108 398,-72 452,-72 452,-108" />
+<text xml:space="preserve" text-anchor="middle" x="425" y="-86.88" font-family="Times,serif" font-size="10.00">n13</text>
+</g>
+
+<g id="p2_edge25" class="edge">
+<title>n06-&gt;n13</title>
+<path fill="none" stroke="black" d="M425,-215.59C425,-191.61 425,-148.14 425,-119.42" />
+<polygon fill="black" stroke="black" points="428.5,-119.62 425,-109.62 421.5,-119.62 428.5,-119.62" />
+</g>
+
+<g id="p2_node15" class="node">
+<title>n14</title>
+<polygon fill="none" stroke="black" points="524,-108 470,-108 470,-72 524,-72 524,-108" />
+<text xml:space="preserve" text-anchor="middle" x="497" y="-86.88" font-family="Times,serif" font-size="10.00">n14</text>
+</g>
+
+<g id="p2_edge26" class="edge">
+<title>n07-&gt;n14</title>
+<path fill="none" stroke="black" d="M560.17,-215.59C547.85,-191.29 525.38,-146.97 510.83,-118.27" />
+<polygon fill="black" stroke="black" points="514,-116.8 506.36,-109.46 507.76,-119.96 514,-116.8" />
+</g>
+
+<g id="p2_node16" class="node">
+<title>n15</title>
+<polygon fill="none" stroke="black" points="596,-108 542,-108 542,-72 596,-72 596,-108" />
+<text xml:space="preserve" text-anchor="middle" x="569" y="-86.88" font-family="Times,serif" font-size="10.00">n15</text>
+</g>
+
+<g id="p2_edge27" class="edge">
+<title>n07-&gt;n15</title>
+<path fill="none" stroke="black" d="M569,-215.59C569,-191.61 569,-148.14 569,-119.42" />
+<polygon fill="black" stroke="black" points="572.5,-119.62 569,-109.62 565.5,-119.62 572.5,-119.62" />
+</g>
+
+<g id="p2_node22" class="node">
+<title>n21</title>
+<polygon fill="none" stroke="black" points="740,-252 686,-252 686,-216 740,-216 740,-252" />
+<text xml:space="preserve" text-anchor="middle" x="713" y="-230.88" font-family="Times,serif" font-size="10.00">n21</text>
+</g>
+
+
+
+<g id="p2_node17" class="node">
+<title>n16</title>
+<polygon fill="none" stroke="black" points="154,-36 100,-36 100,0 154,0 154,-36" />
+<text xml:space="preserve" text-anchor="middle" x="127" y="-14.88" font-family="Times,serif" font-size="10.00">n16</text>
+</g>
+
+<g id="p2_edge30" class="edge">
+<title>n08-&gt;n16</title>
+<path fill="none" stroke="black" d="M51.98,-71.52C64.36,-62.85 79.5,-52.25 92.93,-42.85" />
+<polygon fill="black" stroke="black" points="94.92,-45.73 101.1,-37.13 90.9,-40 94.92,-45.73" />
+</g>
+
+<g id="p2_edge31" class="edge">
+<title>n08-&gt;n17</title>
+<path fill="none" stroke="black" d="M54.26,-75.37C57.17,-74.14 60.12,-72.99 63,-72 130.44,-48.79 212.32,-32.98 259.47,-25.01" />
+<polygon fill="black" stroke="black" points="259.89,-28.49 269.19,-23.41 258.75,-21.59 259.89,-28.49" />
+</g>
+
+
+
+
+
+
+
+<g id="p2_node26" class="node">
+<title>n25</title>
+<polygon fill="none" stroke="black" points="668,-108 614,-108 614,-72 668,-72 668,-108" />
+<text xml:space="preserve" text-anchor="middle" x="641" y="-86.88" font-family="Times,serif" font-size="10.00">n25</text>
+</g>
+
+
+
+<g id="p2_node34" class="node">
+<title>n33</title>
+<polygon fill="none" stroke="black" points="668,-36 614,-36 614,0 668,0 668,-36" />
+<text xml:space="preserve" text-anchor="middle" x="641" y="-14.88" font-family="Times,serif" font-size="10.00">n33</text>
+</g>
+
+
+<g id="p2_edge41" class="edge">
+<title>n18-&gt;n19</title>
+<path fill="none" stroke="black" d="M1068.73,-366.22C1038.72,-354.35 990.28,-335.19 956.65,-321.89" />
+<polygon fill="black" stroke="black" points="958.29,-318.78 947.71,-318.35 955.72,-325.29 958.29,-318.78" />
+</g>
+
+<g id="p2_node21" class="node">
+<title>n20</title>
+<polygon fill="none" stroke="black" points="1123,-324 1069,-324 1069,-288 1123,-288 1123,-324" />
+<text xml:space="preserve" text-anchor="middle" x="1096" y="-302.88" font-family="Times,serif" font-size="10.00">n20</text>
+</g>
+
+<g id="p2_edge42" class="edge">
+<title>n18-&gt;n20</title>
+<path fill="none" stroke="black" d="M1096,-359.7C1096,-352.41 1096,-343.73 1096,-335.54" />
+<polygon fill="black" stroke="black" points="1099.5,-335.62 1096,-325.62 1092.5,-335.62 1099.5,-335.62" />
+</g>
+
+
+<g id="p2_edge44" class="edge">
+<title>n19-&gt;n21</title>
+<path fill="none" stroke="black" d="M891.64,-295.7C855.63,-283.47 792.12,-261.88 751.33,-248.02" />
+<polygon fill="black" stroke="black" points="752.5,-244.72 741.9,-244.82 750.24,-251.35 752.5,-244.72" />
+</g>
+
+<g id="p2_node23" class="node">
+<title>n22</title>
+<polygon fill="none" stroke="black" points="827,-252 773,-252 773,-216 827,-216 827,-252" />
+<text xml:space="preserve" text-anchor="middle" x="800" y="-230.88" font-family="Times,serif" font-size="10.00">n22</text>
+</g>
+
+<g id="p2_edge45" class="edge">
+<title>n19-&gt;n22</title>
+<path fill="none" stroke="black" d="M891.7,-288.94C875.37,-279.34 854.42,-267.01 836.66,-256.56" />
+<polygon fill="black" stroke="black" points="838.87,-253.81 828.48,-251.75 835.32,-259.84 838.87,-253.81" />
+</g>
+
+<g id="p2_node35" class="node">
+<title>n34</title>
+<polygon fill="none" stroke="black" points="1002,-36 948,-36 948,0 1002,0 1002,-36" />
+<text xml:space="preserve" text-anchor="middle" x="975" y="-14.88" font-family="Times,serif" font-size="10.00">n34</text>
+</g>
+
+<g id="p2_edge46" class="edge">
+<title>n19-&gt;n34</title>
+<path fill="none" stroke="black" d="M946.4,-302.08C1016.27,-294.35 1196.81,-272.56 1214,-252 1265.32,-190.63 1264.07,-134.39 1214,-72 1189.31,-41.24 1074.77,-27.22 1013.66,-21.84" />
+<polygon fill="black" stroke="black" points="1013.96,-18.35 1003.7,-21 1013.37,-25.33 1013.96,-18.35" />
+</g>
+
+<g id="p2_node24" class="node">
+<title>n23</title>
+<polygon fill="none" stroke="black" points="903,-252 849,-252 849,-216 903,-216 903,-252" />
+<text xml:space="preserve" text-anchor="middle" x="876" y="-230.88" font-family="Times,serif" font-size="10.00">n23</text>
+</g>
+
+<g id="p2_edge47" class="edge">
+<title>n20-&gt;n23</title>
+<path fill="none" stroke="black" d="M1068.58,-296.28C1029.69,-283.9 958.36,-261.2 914.27,-247.18" />
+<polygon fill="black" stroke="black" points="915.45,-243.88 904.86,-244.18 913.33,-250.55 915.45,-243.88" />
+</g>
+
+<g id="p2_node25" class="node">
+<title>n24</title>
+<polygon fill="none" stroke="black" points="1123,-252 1069,-252 1069,-216 1123,-216 1123,-252" />
+<text xml:space="preserve" text-anchor="middle" x="1096" y="-230.88" font-family="Times,serif" font-size="10.00">n24</text>
+</g>
+
+<g id="p2_edge48" class="edge">
+<title>n20-&gt;n24</title>
+<path fill="none" stroke="black" d="M1096,-287.7C1096,-280.41 1096,-271.73 1096,-263.54" />
+<polygon fill="black" stroke="black" points="1099.5,-263.62 1096,-253.62 1092.5,-263.62 1099.5,-263.62" />
+</g>
+
+<g id="p2_edge49" class="edge">
+<title>n20-&gt;n34</title>
+<path fill="none" stroke="black" d="M1123.3,-302.22C1155.6,-297.48 1208.89,-284.91 1240,-252 1294.96,-193.87 1299.3,-125.7 1240,-72 1207.18,-42.28 1078.69,-27.57 1013.46,-21.9" />
+<polygon fill="black" stroke="black" points="1013.81,-18.42 1003.56,-21.07 1013.23,-25.39 1013.81,-18.42" />
+</g>
+
+
+<g id="p2_edge51" class="edge">
+<title>n21-&gt;n25</title>
+<path fill="none" stroke="black" d="M704.17,-215.59C691.85,-191.29 669.38,-146.97 654.83,-118.27" />
+<polygon fill="black" stroke="black" points="658,-116.8 650.36,-109.46 651.76,-119.96 658,-116.8" />
+</g>
+
+<g id="p2_node27" class="node">
+<title>n26</title>
+<polygon fill="none" stroke="black" points="740,-108 686,-108 686,-72 740,-72 740,-108" />
+<text xml:space="preserve" text-anchor="middle" x="713" y="-86.88" font-family="Times,serif" font-size="10.00">n26</text>
+</g>
+
+<g id="p2_edge52" class="edge">
+<title>n21-&gt;n26</title>
+<path fill="none" stroke="black" d="M713,-215.59C713,-191.61 713,-148.14 713,-119.42" />
+<polygon fill="black" stroke="black" points="716.5,-119.62 713,-109.62 709.5,-119.62 716.5,-119.62" />
+</g>
+
+
+<g id="p2_node28" class="node">
+<title>n27</title>
+<polygon fill="none" stroke="black" points="812,-108 758,-108 758,-72 812,-72 812,-108" />
+<text xml:space="preserve" text-anchor="middle" x="785" y="-86.88" font-family="Times,serif" font-size="10.00">n27</text>
+</g>
+
+<g id="p2_edge54" class="edge">
+<title>n22-&gt;n27</title>
+<path fill="none" stroke="black" d="M794.23,-215.55C791.14,-205.32 787.64,-192.07 786,-180 783.3,-160.07 783.09,-137.39 783.53,-119.92" />
+<polygon fill="black" stroke="black" points="787.02,-120.12 783.88,-110 780.03,-119.87 787.02,-120.12" />
+</g>
+
+<g id="p2_node29" class="node">
+<title>n28</title>
+<polygon fill="none" stroke="black" points="884,-108 830,-108 830,-72 884,-72 884,-108" />
+<text xml:space="preserve" text-anchor="middle" x="857" y="-86.88" font-family="Times,serif" font-size="10.00">n28</text>
+</g>
+
+<g id="p2_edge55" class="edge">
+<title>n22-&gt;n28</title>
+<path fill="none" stroke="black" d="M806.99,-215.59C816.7,-191.4 834.37,-147.36 845.9,-118.65" />
+<polygon fill="black" stroke="black" points="849.09,-120.1 849.57,-109.52 842.59,-117.49 849.09,-120.1" />
+</g>
+
+
+<g id="p2_node30" class="node">
+<title>n29</title>
+<polygon fill="none" stroke="black" points="956,-108 902,-108 902,-72 956,-72 956,-108" />
+<text xml:space="preserve" text-anchor="middle" x="929" y="-86.88" font-family="Times,serif" font-size="10.00">n29</text>
+</g>
+
+<g id="p2_edge57" class="edge">
+<title>n23-&gt;n29</title>
+<path fill="none" stroke="black" d="M867.55,-215.72C859.71,-197.12 850.82,-167.09 862,-144 868.53,-130.52 880.33,-119.42 892.23,-110.93" />
+<polygon fill="black" stroke="black" points="894.02,-113.95 900.44,-105.52 890.17,-108.1 894.02,-113.95" />
+</g>
+
+<g id="p2_edge58" class="edge">
+<title>n23-&gt;n30</title>
+<path fill="none" stroke="black" d="M875.44,-215.77C875.68,-196.38 878.85,-164.86 895,-144 897.38,-140.93 933.91,-123 963.43,-108.84" />
+<polygon fill="black" stroke="black" points="964.64,-112.14 972.15,-104.67 961.62,-105.82 964.64,-112.14" />
+</g>
+
+<g id="p2_node32" class="node">
+<title>n31</title>
+<polygon fill="none" stroke="black" points="1100,-108 1046,-108 1046,-72 1100,-72 1100,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1073" y="-86.88" font-family="Times,serif" font-size="10.00">n31</text>
+</g>
+
+<g id="p2_edge59" class="edge">
+<title>n24-&gt;n31</title>
+<path fill="none" stroke="black" d="M1093.18,-215.59C1089.3,-191.61 1082.26,-148.14 1077.6,-119.42" />
+<polygon fill="black" stroke="black" points="1081.07,-118.92 1076.01,-109.6 1074.16,-120.04 1081.07,-118.92" />
+</g>
+
+<g id="p2_node33" class="node">
+<title>n32</title>
+<polygon fill="none" stroke="black" points="1172,-108 1118,-108 1118,-72 1172,-72 1172,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1145" y="-86.88" font-family="Times,serif" font-size="10.00">n32</text>
+</g>
+
+<g id="p2_edge60" class="edge">
+<title>n24-&gt;n32</title>
+<path fill="none" stroke="black" d="M1102.01,-215.59C1110.36,-191.4 1125.55,-147.36 1135.46,-118.65" />
+<polygon fill="black" stroke="black" points="1138.65,-120.14 1138.6,-109.54 1132.03,-117.85 1138.65,-120.14" />
+</g>
+
+
+<g id="p2_edge62" class="edge">
+<title>n25-&gt;n33</title>
+<path fill="none" stroke="black" d="M641,-71.7C641,-64.41 641,-55.73 641,-47.54" />
+<polygon fill="black" stroke="black" points="644.5,-47.62 641,-37.62 637.5,-47.62 644.5,-47.62" />
+</g>
+
+<g id="p2_edge63" class="edge">
+<title>n25-&gt;n34</title>
+<path fill="none" stroke="black" d="M668.21,-75.23C671.14,-74.03 674.1,-72.92 677,-72 767.63,-43.11 879.1,-28.57 936.61,-22.54" />
+<polygon fill="black" stroke="black" points="936.61,-26.06 946.2,-21.57 935.9,-19.1 936.61,-26.06" />
+</g>
+
+
+
+
+
+
+
+
+<g id="p2_edge71" class="edge">
+<title>n36-&gt;n32</title>
+<path fill="none" stroke="black" d="M1030.38,-147.5C1052.28,-136.71 1083.23,-121.45 1107.45,-109.51" />
+<polygon fill="black" stroke="black" points="1108.93,-112.69 1116.35,-105.12 1105.83,-106.41 1108.93,-112.69" />
+</g>
+
+<g id="p2_edge72" class="edge">
+<title>n37-&gt;n32</title>
+<path fill="none" stroke="black" d="M958.29,-147.45C961.2,-146.2 964.14,-145.03 967,-144 1025.05,-123.16 1045.56,-129.24 1107.05,-108.31" />
+<polygon fill="black" stroke="black" points="1108.02,-111.68 1116.29,-105.05 1105.69,-105.08 1108.02,-111.68" />
+</g>
+</g>
+</g><rect x="1152.0" y="54.0" width="360.0" height="294.0" fill="#fafafa" stroke="#cccccc" stroke-width="1" rx="4" /><text x="1332.0" y="70.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222">B4_prefilt</text><text x="1332.0" y="84.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#444444">D=0.117, Ro=0.93, c=8, ad=0.00, len=1.37</text><g transform="translate(1160.00,167.28) scale(0.25109)"><g id="p3_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 400)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-400 1366,-400 1366,4 -4,4" />
+
+<g id="p3_node1" class="node">
+<title>n00</title>
+<polygon fill="none" stroke="black" points="996,-396 942,-396 942,-360 996,-360 996,-396" />
+<text xml:space="preserve" text-anchor="middle" x="969" y="-374.88" font-family="Times,serif" font-size="10.00">n00</text>
+</g>
+
+<g id="p3_node2" class="node">
+<title>n01</title>
+<polygon fill="none" stroke="black" points="780,-324 726,-324 726,-288 780,-288 780,-324" />
+<text xml:space="preserve" text-anchor="middle" x="753" y="-302.88" font-family="Times,serif" font-size="10.00">n01</text>
+</g>
+
+<g id="p3_edge1" class="edge">
+<title>n00-&gt;n01</title>
+<path fill="none" stroke="black" d="M941.64,-368.13C903.61,-355.81 834.57,-333.43 791.39,-319.44" />
+<polygon fill="black" stroke="black" points="792.51,-316.12 781.91,-316.37 790.35,-322.78 792.51,-316.12" />
+</g>
+
+<g id="p3_node19" class="node">
+<title>n18</title>
+<polygon fill="none" stroke="black" points="996,-324 942,-324 942,-288 996,-288 996,-324" />
+<text xml:space="preserve" text-anchor="middle" x="969" y="-302.88" font-family="Times,serif" font-size="10.00">n18</text>
+</g>
+
+<g id="p3_edge2" class="edge">
+<title>n00-&gt;n18</title>
+<path fill="none" stroke="black" d="M969,-359.7C969,-352.41 969,-343.73 969,-335.54" />
+<polygon fill="black" stroke="black" points="972.5,-335.62 969,-325.62 965.5,-335.62 972.5,-335.62" />
+</g>
+
+<g id="p3_node31" class="node">
+<title>n30</title>
+<polygon fill="none" stroke="black" points="1252,-108 1198,-108 1198,-72 1252,-72 1252,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1225" y="-86.88" font-family="Times,serif" font-size="10.00">n30</text>
+</g>
+
+<g id="p3_edge3" class="edge">
+<title>n00-&gt;n30</title>
+<path fill="none" stroke="black" d="M996.49,-359.55C1030.78,-337.05 1090.2,-295.62 1134,-252 1162.53,-223.58 1169.05,-214.98 1189,-180 1200.09,-160.55 1209.46,-137 1215.85,-119.02" />
+<polygon fill="black" stroke="black" points="1219.08,-120.39 1219.03,-109.79 1212.47,-118.1 1219.08,-120.39" />
+</g>
+
+<g id="p3_node3" class="node">
+<title>n02</title>
+<polygon fill="none" stroke="black" points="425,-252 371,-252 371,-216 425,-216 425,-252" />
+<text xml:space="preserve" text-anchor="middle" x="398" y="-230.88" font-family="Times,serif" font-size="10.00">n02</text>
+</g>
+
+<g id="p3_edge4" class="edge">
+<title>n01-&gt;n02</title>
+<path fill="none" stroke="black" d="M725.73,-299.62C663.14,-287.28 508.98,-256.88 436.65,-242.62" />
+<polygon fill="black" stroke="black" points="437.33,-239.19 426.84,-240.69 435.98,-246.06 437.33,-239.19" />
+</g>
+
+<g id="p3_node4" class="node">
+<title>n03</title>
+<polygon fill="none" stroke="black" points="645,-252 591,-252 591,-216 645,-216 645,-252" />
+<text xml:space="preserve" text-anchor="middle" x="618" y="-230.88" font-family="Times,serif" font-size="10.00">n03</text>
+</g>
+
+<g id="p3_edge5" class="edge">
+<title>n01-&gt;n03</title>
+<path fill="none" stroke="black" d="M725.68,-290.83C705.46,-280.35 677.68,-265.94 655.4,-254.39" />
+<polygon fill="black" stroke="black" points="657.11,-251.34 646.62,-249.84 653.89,-257.55 657.11,-251.34" />
+</g>
+
+
+
+<g id="p3_node5" class="node">
+<title>n04</title>
+<polygon fill="none" stroke="black" points="198,-180 144,-180 144,-144 198,-144 198,-180" />
+<text xml:space="preserve" text-anchor="middle" x="171" y="-158.88" font-family="Times,serif" font-size="10.00">n04</text>
+</g>
+
+<g id="p3_edge8" class="edge">
+<title>n02-&gt;n04</title>
+<path fill="none" stroke="black" d="M370.62,-224.56C330.4,-212.15 255.17,-188.96 209.43,-174.85" />
+<polygon fill="black" stroke="black" points="210.51,-171.52 199.92,-171.92 208.45,-178.21 210.51,-171.52" />
+</g>
+
+<g id="p3_node6" class="node">
+<title>n05</title>
+<polygon fill="none" stroke="black" points="342,-180 288,-180 288,-144 342,-144 342,-180" />
+<text xml:space="preserve" text-anchor="middle" x="315" y="-158.88" font-family="Times,serif" font-size="10.00">n05</text>
+</g>
+
+<g id="p3_edge9" class="edge">
+<title>n02-&gt;n05</title>
+<path fill="none" stroke="black" d="M377.48,-215.7C367.41,-207.2 355.09,-196.81 344.07,-187.51" />
+<polygon fill="black" stroke="black" points="346.63,-185.09 336.73,-181.32 342.11,-190.45 346.63,-185.09" />
+</g>
+
+<g id="p3_node18" class="node">
+<title>n17</title>
+<polygon fill="none" stroke="black" points="380,-36 326,-36 326,0 380,0 380,-36" />
+<text xml:space="preserve" text-anchor="middle" x="353" y="-14.88" font-family="Times,serif" font-size="10.00">n17</text>
+</g>
+
+<g id="p3_edge10" class="edge">
+<title>n02-&gt;n17</title>
+<path fill="none" stroke="black" d="M394.39,-215.85C386.66,-179.07 368.41,-92.29 358.94,-47.24" />
+<polygon fill="black" stroke="black" points="362.42,-46.78 356.94,-37.71 355.57,-48.22 362.42,-46.78" />
+</g>
+
+<g id="p3_node36" class="node">
+<title>n36</title>
+<polygon fill="none" stroke="black" points="452,-180 398,-180 398,-144 452,-144 452,-180" />
+<text xml:space="preserve" text-anchor="middle" x="425" y="-158.88" font-family="Times,serif" font-size="10.00">n36</text>
+</g>
+
+<g id="p3_edge11" class="edge">
+<title>n02-&gt;n36</title>
+<path fill="none" stroke="black" d="M404.67,-215.7C407.58,-208.15 411.07,-199.12 414.32,-190.68" />
+<polygon fill="black" stroke="black" points="417.52,-192.11 417.86,-181.52 410.99,-189.59 417.52,-192.11" />
+</g>
+
+<g id="p3_node7" class="node">
+<title>n06</title>
+<polygon fill="none" stroke="black" points="562,-180 508,-180 508,-144 562,-144 562,-180" />
+<text xml:space="preserve" text-anchor="middle" x="535" y="-158.88" font-family="Times,serif" font-size="10.00">n06</text>
+</g>
+
+<g id="p3_edge12" class="edge">
+<title>n03-&gt;n06</title>
+<path fill="none" stroke="black" d="M597.48,-215.7C587.41,-207.2 575.09,-196.81 564.07,-187.51" />
+<polygon fill="black" stroke="black" points="566.63,-185.09 556.73,-181.32 562.11,-190.45 566.63,-185.09" />
+</g>
+
+<g id="p3_node8" class="node">
+<title>n07</title>
+<polygon fill="none" stroke="black" points="672,-180 618,-180 618,-144 672,-144 672,-180" />
+<text xml:space="preserve" text-anchor="middle" x="645" y="-158.88" font-family="Times,serif" font-size="10.00">n07</text>
+</g>
+
+<g id="p3_edge13" class="edge">
+<title>n03-&gt;n07</title>
+<path fill="none" stroke="black" d="M624.67,-215.7C627.58,-208.15 631.07,-199.12 634.32,-190.68" />
+<polygon fill="black" stroke="black" points="637.52,-192.11 637.86,-181.52 630.99,-189.59 637.52,-192.11" />
+</g>
+
+<g id="p3_edge14" class="edge">
+<title>n03-&gt;n17</title>
+<path fill="none" stroke="black" d="M615.23,-215.52C608.92,-178 592.38,-91.56 571,-72 512.78,-18.73 471.03,-58.08 391.22,-36.06" />
+<polygon fill="black" stroke="black" points="392.27,-32.72 381.68,-33.15 390.22,-39.42 392.27,-32.72" />
+</g>
+
+<g id="p3_node20" class="node">
+<title>n19</title>
+<polygon fill="none" stroke="black" points="996,-252 942,-252 942,-216 996,-216 996,-252" />
+<text xml:space="preserve" text-anchor="middle" x="969" y="-230.88" font-family="Times,serif" font-size="10.00">n19</text>
+</g>
+
+
+
+<g id="p3_node9" class="node">
+<title>n08</title>
+<polygon fill="none" stroke="black" points="54,-108 0,-108 0,-72 54,-72 54,-108" />
+<text xml:space="preserve" text-anchor="middle" x="27" y="-86.88" font-family="Times,serif" font-size="10.00">n08</text>
+</g>
+
+<g id="p3_edge17" class="edge">
+<title>n04-&gt;n08</title>
+<path fill="none" stroke="black" d="M143.58,-147.67C121.16,-136.77 89.23,-121.25 64.45,-109.21" />
+<polygon fill="black" stroke="black" points="66.21,-106.17 55.68,-104.94 63.15,-112.46 66.21,-106.17" />
+</g>
+
+<g id="p3_node10" class="node">
+<title>n09</title>
+<polygon fill="none" stroke="black" points="198,-108 144,-108 144,-72 198,-72 198,-108" />
+<text xml:space="preserve" text-anchor="middle" x="171" y="-86.88" font-family="Times,serif" font-size="10.00">n09</text>
+</g>
+
+<g id="p3_edge18" class="edge">
+<title>n04-&gt;n09</title>
+<path fill="none" stroke="black" d="M171,-143.7C171,-136.41 171,-127.73 171,-119.54" />
+<polygon fill="black" stroke="black" points="174.5,-119.62 171,-109.62 167.5,-119.62 174.5,-119.62" />
+</g>
+
+<g id="p3_node37" class="node">
+<title>n37</title>
+<polygon fill="none" stroke="black" points="126,-108 72,-108 72,-72 126,-72 126,-108" />
+<text xml:space="preserve" text-anchor="middle" x="99" y="-86.88" font-family="Times,serif" font-size="10.00">n37</text>
+</g>
+
+<g id="p3_edge19" class="edge">
+<title>n04-&gt;n37</title>
+<path fill="none" stroke="black" d="M153.2,-143.7C144.72,-135.45 134.41,-125.43 125.07,-116.35" />
+<polygon fill="black" stroke="black" points="127.54,-113.86 117.93,-109.4 122.66,-118.88 127.54,-113.86" />
+</g>
+
+
+<g id="p3_node11" class="node">
+<title>n10</title>
+<polygon fill="none" stroke="black" points="270,-108 216,-108 216,-72 270,-72 270,-108" />
+<text xml:space="preserve" text-anchor="middle" x="243" y="-86.88" font-family="Times,serif" font-size="10.00">n10</text>
+</g>
+
+<g id="p3_edge21" class="edge">
+<title>n05-&gt;n10</title>
+<path fill="none" stroke="black" d="M297.2,-143.7C288.72,-135.45 278.41,-125.43 269.07,-116.35" />
+<polygon fill="black" stroke="black" points="271.54,-113.86 261.93,-109.4 266.66,-118.88 271.54,-113.86" />
+</g>
+
+<g id="p3_node12" class="node">
+<title>n11</title>
+<polygon fill="none" stroke="black" points="342,-108 288,-108 288,-72 342,-72 342,-108" />
+<text xml:space="preserve" text-anchor="middle" x="315" y="-86.88" font-family="Times,serif" font-size="10.00">n11</text>
+</g>
+
+<g id="p3_edge22" class="edge">
+<title>n05-&gt;n11</title>
+<path fill="none" stroke="black" d="M315,-143.7C315,-136.41 315,-127.73 315,-119.54" />
+<polygon fill="black" stroke="black" points="318.5,-119.62 315,-109.62 311.5,-119.62 318.5,-119.62" />
+</g>
+
+
+<g id="p3_node13" class="node">
+<title>n12</title>
+<polygon fill="none" stroke="black" points="490,-108 436,-108 436,-72 490,-72 490,-108" />
+<text xml:space="preserve" text-anchor="middle" x="463" y="-86.88" font-family="Times,serif" font-size="10.00">n12</text>
+</g>
+
+<g id="p3_edge24" class="edge">
+<title>n06-&gt;n12</title>
+<path fill="none" stroke="black" d="M517.2,-143.7C508.72,-135.45 498.41,-125.43 489.07,-116.35" />
+<polygon fill="black" stroke="black" points="491.54,-113.86 481.93,-109.4 486.66,-118.88 491.54,-113.86" />
+</g>
+
+<g id="p3_node14" class="node">
+<title>n13</title>
+<polygon fill="none" stroke="black" points="562,-108 508,-108 508,-72 562,-72 562,-108" />
+<text xml:space="preserve" text-anchor="middle" x="535" y="-86.88" font-family="Times,serif" font-size="10.00">n13</text>
+</g>
+
+<g id="p3_edge25" class="edge">
+<title>n06-&gt;n13</title>
+<path fill="none" stroke="black" d="M535,-143.7C535,-136.41 535,-127.73 535,-119.54" />
+<polygon fill="black" stroke="black" points="538.5,-119.62 535,-109.62 531.5,-119.62 538.5,-119.62" />
+</g>
+
+<g id="p3_node15" class="node">
+<title>n14</title>
+<polygon fill="none" stroke="black" points="672,-108 618,-108 618,-72 672,-72 672,-108" />
+<text xml:space="preserve" text-anchor="middle" x="645" y="-86.88" font-family="Times,serif" font-size="10.00">n14</text>
+</g>
+
+<g id="p3_edge26" class="edge">
+<title>n07-&gt;n14</title>
+<path fill="none" stroke="black" d="M645,-143.7C645,-136.41 645,-127.73 645,-119.54" />
+<polygon fill="black" stroke="black" points="648.5,-119.62 645,-109.62 641.5,-119.62 648.5,-119.62" />
+</g>
+
+<g id="p3_node16" class="node">
+<title>n15</title>
+<polygon fill="none" stroke="black" points="744,-108 690,-108 690,-72 744,-72 744,-108" />
+<text xml:space="preserve" text-anchor="middle" x="717" y="-86.88" font-family="Times,serif" font-size="10.00">n15</text>
+</g>
+
+<g id="p3_edge27" class="edge">
+<title>n07-&gt;n15</title>
+<path fill="none" stroke="black" d="M662.8,-143.7C671.28,-135.45 681.59,-125.43 690.93,-116.35" />
+<polygon fill="black" stroke="black" points="693.34,-118.88 698.07,-109.4 688.46,-113.86 693.34,-118.88" />
+</g>
+
+<g id="p3_node22" class="node">
+<title>n21</title>
+<polygon fill="none" stroke="black" points="888,-180 834,-180 834,-144 888,-144 888,-180" />
+<text xml:space="preserve" text-anchor="middle" x="861" y="-158.88" font-family="Times,serif" font-size="10.00">n21</text>
+</g>
+
+
+
+<g id="p3_node17" class="node">
+<title>n16</title>
+<polygon fill="none" stroke="black" points="173,-36 119,-36 119,0 173,0 173,-36" />
+<text xml:space="preserve" text-anchor="middle" x="146" y="-14.88" font-family="Times,serif" font-size="10.00">n16</text>
+</g>
+
+<g id="p3_edge30" class="edge">
+<title>n08-&gt;n16</title>
+<path fill="none" stroke="black" d="M54.3,-72.94C70.63,-63.34 91.58,-51.01 109.34,-40.56" />
+<polygon fill="black" stroke="black" points="110.68,-43.84 117.52,-35.75 107.13,-37.81 110.68,-43.84" />
+</g>
+
+<g id="p3_edge31" class="edge">
+<title>n08-&gt;n17</title>
+<path fill="none" stroke="black" d="M54.22,-75.25C57.14,-74.04 60.1,-72.93 63,-72 150.57,-43.86 258.11,-29.11 314.42,-22.82" />
+<polygon fill="black" stroke="black" points="314.57,-26.32 324.13,-21.76 313.81,-19.36 314.57,-26.32" />
+</g>
+
+
+
+
+
+
+
+<g id="p3_node26" class="node">
+<title>n25</title>
+<polygon fill="none" stroke="black" points="816,-108 762,-108 762,-72 816,-72 816,-108" />
+<text xml:space="preserve" text-anchor="middle" x="789" y="-86.88" font-family="Times,serif" font-size="10.00">n25</text>
+</g>
+
+
+
+<g id="p3_node34" class="node">
+<title>n33</title>
+<polygon fill="none" stroke="black" points="816,-36 762,-36 762,0 816,0 816,-36" />
+<text xml:space="preserve" text-anchor="middle" x="789" y="-14.88" font-family="Times,serif" font-size="10.00">n33</text>
+</g>
+
+
+<g id="p3_edge41" class="edge">
+<title>n18-&gt;n19</title>
+<path fill="none" stroke="black" d="M969,-287.7C969,-280.41 969,-271.73 969,-263.54" />
+<polygon fill="black" stroke="black" points="972.5,-263.62 969,-253.62 965.5,-263.62 972.5,-263.62" />
+</g>
+
+<g id="p3_node21" class="node">
+<title>n20</title>
+<polygon fill="none" stroke="black" points="1125,-252 1071,-252 1071,-216 1125,-216 1125,-252" />
+<text xml:space="preserve" text-anchor="middle" x="1098" y="-230.88" font-family="Times,serif" font-size="10.00">n20</text>
+</g>
+
+<g id="p3_edge42" class="edge">
+<title>n18-&gt;n20</title>
+<path fill="none" stroke="black" d="M996.36,-290.15C1015.09,-279.99 1040.15,-266.39 1060.7,-255.24" />
+<polygon fill="black" stroke="black" points="1062.23,-258.39 1069.35,-250.55 1058.89,-252.24 1062.23,-258.39" />
+</g>
+
+
+<g id="p3_edge44" class="edge">
+<title>n19-&gt;n21</title>
+<path fill="none" stroke="black" d="M942.03,-215.52C928.39,-206.68 911.66,-195.84 896.95,-186.3" />
+<polygon fill="black" stroke="black" points="899.2,-183.59 888.9,-181.08 895.39,-189.46 899.2,-183.59" />
+</g>
+
+<g id="p3_node23" class="node">
+<title>n22</title>
+<polygon fill="none" stroke="black" points="996,-180 942,-180 942,-144 996,-144 996,-180" />
+<text xml:space="preserve" text-anchor="middle" x="969" y="-158.88" font-family="Times,serif" font-size="10.00">n22</text>
+</g>
+
+<g id="p3_edge45" class="edge">
+<title>n19-&gt;n22</title>
+<path fill="none" stroke="black" d="M969,-215.7C969,-208.41 969,-199.73 969,-191.54" />
+<polygon fill="black" stroke="black" points="972.5,-191.62 969,-181.62 965.5,-191.62 972.5,-191.62" />
+</g>
+
+<g id="p3_node35" class="node">
+<title>n34</title>
+<polygon fill="none" stroke="black" points="987,-36 933,-36 933,0 987,0 987,-36" />
+<text xml:space="preserve" text-anchor="middle" x="960" y="-14.88" font-family="Times,serif" font-size="10.00">n34</text>
+</g>
+
+<g id="p3_edge46" class="edge">
+<title>n19-&gt;n34</title>
+<path fill="none" stroke="black" d="M987.34,-215.67C1016.72,-185.73 1068.38,-122.64 1041,-72 1031.6,-54.62 1013.74,-42.02 997.19,-33.48" />
+<polygon fill="black" stroke="black" points="999.03,-30.48 988.5,-29.33 996.01,-36.8 999.03,-30.48" />
+</g>
+
+<g id="p3_node24" class="node">
+<title>n23</title>
+<polygon fill="none" stroke="black" points="1180,-180 1126,-180 1126,-144 1180,-144 1180,-180" />
+<text xml:space="preserve" text-anchor="middle" x="1153" y="-158.88" font-family="Times,serif" font-size="10.00">n23</text>
+</g>
+
+<g id="p3_edge47" class="edge">
+<title>n20-&gt;n23</title>
+<path fill="none" stroke="black" d="M1111.6,-215.7C1117.92,-207.64 1125.58,-197.89 1132.59,-188.98" />
+<polygon fill="black" stroke="black" points="1135.2,-191.32 1138.63,-181.29 1129.7,-187 1135.2,-191.32" />
+</g>
+
+<g id="p3_node25" class="node">
+<title>n24</title>
+<polygon fill="none" stroke="black" points="1302,-180 1248,-180 1248,-144 1302,-144 1302,-180" />
+<text xml:space="preserve" text-anchor="middle" x="1275" y="-158.88" font-family="Times,serif" font-size="10.00">n24</text>
+</g>
+
+<g id="p3_edge48" class="edge">
+<title>n20-&gt;n24</title>
+<path fill="none" stroke="black" d="M1125.27,-222.22C1155.28,-210.35 1203.72,-191.19 1237.35,-177.89" />
+<polygon fill="black" stroke="black" points="1238.28,-181.29 1246.29,-174.35 1235.71,-174.78 1238.28,-181.29" />
+</g>
+
+<g id="p3_edge49" class="edge">
+<title>n20-&gt;n34</title>
+<path fill="none" stroke="black" d="M1098.23,-215.54C1097.78,-183.68 1092.61,-115.45 1059,-72 1043.66,-52.17 1018.75,-38.89 997.76,-30.58" />
+<polygon fill="black" stroke="black" points="999.22,-27.39 988.63,-27.21 996.8,-33.96 999.22,-27.39" />
+</g>
+
+
+<g id="p3_edge51" class="edge">
+<title>n21-&gt;n25</title>
+<path fill="none" stroke="black" d="M843.2,-143.7C834.72,-135.45 824.41,-125.43 815.07,-116.35" />
+<polygon fill="black" stroke="black" points="817.54,-113.86 807.93,-109.4 812.66,-118.88 817.54,-113.86" />
+</g>
+
+<g id="p3_node27" class="node">
+<title>n26</title>
+<polygon fill="none" stroke="black" points="888,-108 834,-108 834,-72 888,-72 888,-108" />
+<text xml:space="preserve" text-anchor="middle" x="861" y="-86.88" font-family="Times,serif" font-size="10.00">n26</text>
+</g>
+
+<g id="p3_edge52" class="edge">
+<title>n21-&gt;n26</title>
+<path fill="none" stroke="black" d="M861,-143.7C861,-136.41 861,-127.73 861,-119.54" />
+<polygon fill="black" stroke="black" points="864.5,-119.62 861,-109.62 857.5,-119.62 864.5,-119.62" />
+</g>
+
+
+<g id="p3_node28" class="node">
+<title>n27</title>
+<polygon fill="none" stroke="black" points="960,-108 906,-108 906,-72 960,-72 960,-108" />
+<text xml:space="preserve" text-anchor="middle" x="933" y="-86.88" font-family="Times,serif" font-size="10.00">n27</text>
+</g>
+
+<g id="p3_edge54" class="edge">
+<title>n22-&gt;n27</title>
+<path fill="none" stroke="black" d="M960.1,-143.7C956.13,-135.98 951.37,-126.71 946.94,-118.11" />
+<polygon fill="black" stroke="black" points="950.17,-116.74 942.49,-109.45 943.95,-119.94 950.17,-116.74" />
+</g>
+
+<g id="p3_node29" class="node">
+<title>n28</title>
+<polygon fill="none" stroke="black" points="1032,-108 978,-108 978,-72 1032,-72 1032,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1005" y="-86.88" font-family="Times,serif" font-size="10.00">n28</text>
+</g>
+
+<g id="p3_edge55" class="edge">
+<title>n22-&gt;n28</title>
+<path fill="none" stroke="black" d="M977.9,-143.7C981.87,-135.98 986.63,-126.71 991.06,-118.11" />
+<polygon fill="black" stroke="black" points="994.05,-119.94 995.51,-109.45 987.83,-116.74 994.05,-119.94" />
+</g>
+
+
+<g id="p3_node30" class="node">
+<title>n29</title>
+<polygon fill="none" stroke="black" points="1180,-108 1126,-108 1126,-72 1180,-72 1180,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1153" y="-86.88" font-family="Times,serif" font-size="10.00">n29</text>
+</g>
+
+<g id="p3_edge57" class="edge">
+<title>n23-&gt;n29</title>
+<path fill="none" stroke="black" d="M1153,-143.7C1153,-136.41 1153,-127.73 1153,-119.54" />
+<polygon fill="black" stroke="black" points="1156.5,-119.62 1153,-109.62 1149.5,-119.62 1156.5,-119.62" />
+</g>
+
+<g id="p3_edge58" class="edge">
+<title>n23-&gt;n30</title>
+<path fill="none" stroke="black" d="M1170.8,-143.7C1179.28,-135.45 1189.59,-125.43 1198.93,-116.35" />
+<polygon fill="black" stroke="black" points="1201.34,-118.88 1206.07,-109.4 1196.46,-113.86 1201.34,-118.88" />
+</g>
+
+<g id="p3_node32" class="node">
+<title>n31</title>
+<polygon fill="none" stroke="black" points="1362,-108 1308,-108 1308,-72 1362,-72 1362,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1335" y="-86.88" font-family="Times,serif" font-size="10.00">n31</text>
+</g>
+
+<g id="p3_edge59" class="edge">
+<title>n24-&gt;n31</title>
+<path fill="none" stroke="black" d="M1289.83,-143.7C1296.81,-135.56 1305.27,-125.69 1312.97,-116.7" />
+<polygon fill="black" stroke="black" points="1315.5,-119.12 1319.35,-109.25 1310.19,-114.57 1315.5,-119.12" />
+</g>
+
+<g id="p3_node33" class="node">
+<title>n32</title>
+<polygon fill="none" stroke="black" points="452,-36 398,-36 398,0 452,0 452,-36" />
+<text xml:space="preserve" text-anchor="middle" x="425" y="-14.88" font-family="Times,serif" font-size="10.00">n32</text>
+</g>
+
+<g id="p3_edge60" class="edge">
+<title>n24-&gt;n32</title>
+<path fill="none" stroke="black" d="M1277.98,-143.68C1280.38,-123.28 1280.65,-89.91 1261,-72 1253.52,-65.18 626.53,-30.13 463.43,-21.11" />
+<polygon fill="black" stroke="black" points="463.76,-17.63 453.58,-20.57 463.37,-24.62 463.76,-17.63" />
+</g>
+
+
+<g id="p3_edge62" class="edge">
+<title>n25-&gt;n33</title>
+<path fill="none" stroke="black" d="M789,-71.7C789,-64.41 789,-55.73 789,-47.54" />
+<polygon fill="black" stroke="black" points="792.5,-47.62 789,-37.62 785.5,-47.62 792.5,-47.62" />
+</g>
+
+<g id="p3_edge63" class="edge">
+<title>n25-&gt;n34</title>
+<path fill="none" stroke="black" d="M816.43,-75.81C819.31,-74.5 822.21,-73.21 825,-72 857.4,-58.01 894.8,-43.45 922.01,-33.14" />
+<polygon fill="black" stroke="black" points="923.09,-36.47 931.21,-29.66 920.62,-29.92 923.09,-36.47" />
+</g>
+
+
+
+
+
+
+
+<g id="p3_edge70" class="edge">
+<title>n36-&gt;n32</title>
+<path fill="none" stroke="black" d="M425,-143.59C425,-119.61 425,-76.14 425,-47.42" />
+<polygon fill="black" stroke="black" points="428.5,-47.62 425,-37.62 421.5,-47.62 428.5,-47.62" />
+</g>
+
+<g id="p3_edge71" class="edge">
+<title>n37-&gt;n32</title>
+<path fill="none" stroke="black" d="M126.18,-75.13C129.11,-73.95 132.09,-72.87 135,-72 240.81,-40.31 277.48,-66.93 386.99,-36.04" />
+<polygon fill="black" stroke="black" points="387.75,-39.47 396.37,-33.3 385.79,-32.75 387.75,-39.47" />
+</g>
+</g>
+</g><rect x="1530.0" y="54.0" width="360.0" height="294.0" fill="#fafafa" stroke="#cccccc" stroke-width="1" rx="4" /><text x="1710.0" y="70.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222">B6c_guard</text><text x="1710.0" y="84.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#444444">D=0.134, Ro=0.88, c=7, ad=0.04, len=1.43</text><g transform="translate(1538.00,168.65) scale(0.24432)"><g id="p4_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 400)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-400 1404.03,-400 1404.03,4 -4,4" />
+
+<g id="p4_node1" class="node">
+<title>n00</title>
+<polygon fill="none" stroke="black" points="1184.03,-396 1130.03,-396 1130.03,-360 1184.03,-360 1184.03,-396" />
+<text xml:space="preserve" text-anchor="middle" x="1157.03" y="-374.88" font-family="Times,serif" font-size="10.00">n00</text>
+</g>
+
+<g id="p4_node2" class="node">
+<title>n01</title>
+<polygon fill="none" stroke="black" points="647.03,-324 593.03,-324 593.03,-288 647.03,-288 647.03,-324" />
+<text xml:space="preserve" text-anchor="middle" x="620.03" y="-302.88" font-family="Times,serif" font-size="10.00">n01</text>
+</g>
+
+<g id="p4_edge1" class="edge">
+<title>n00-&gt;n01</title>
+<path fill="none" stroke="black" d="M1129.66,-373.43C1041.05,-361.88 761.79,-325.48 658.73,-312.05" />
+<polygon fill="black" stroke="black" points="659.21,-308.58 648.84,-310.76 658.3,-315.52 659.21,-308.58" />
+</g>
+
+<g id="p4_node19" class="node">
+<title>n18</title>
+<polygon fill="none" stroke="black" points="1184.03,-324 1130.03,-324 1130.03,-288 1184.03,-288 1184.03,-324" />
+<text xml:space="preserve" text-anchor="middle" x="1157.03" y="-302.88" font-family="Times,serif" font-size="10.00">n18</text>
+</g>
+
+<g id="p4_edge2" class="edge">
+<title>n00-&gt;n18</title>
+<path fill="none" stroke="black" d="M1157.03,-359.7C1157.03,-352.41 1157.03,-343.73 1157.03,-335.54" />
+<polygon fill="black" stroke="black" points="1160.53,-335.62 1157.03,-325.62 1153.53,-335.62 1160.53,-335.62" />
+</g>
+
+<g id="p4_node31" class="node">
+<title>n30</title>
+<polygon fill="none" stroke="black" points="1400.03,-108 1346.03,-108 1346.03,-72 1400.03,-72 1400.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1373.03" y="-86.88" font-family="Times,serif" font-size="10.00">n30</text>
+</g>
+
+<g id="p4_edge3" class="edge">
+<title>n00-&gt;n30</title>
+<path fill="none" stroke="black" d="M1184.19,-361.44C1231.49,-332.63 1327.76,-266.01 1368.03,-180 1376.81,-161.23 1377.78,-137.75 1376.7,-119.62" />
+<polygon fill="black" stroke="black" points="1380.2,-119.49 1375.85,-109.82 1373.22,-120.09 1380.2,-119.49" />
+</g>
+
+<g id="p4_node3" class="node">
+<title>n02</title>
+<polygon fill="none" stroke="black" points="323.03,-252 269.03,-252 269.03,-216 323.03,-216 323.03,-252" />
+<text xml:space="preserve" text-anchor="middle" x="296.03" y="-230.88" font-family="Times,serif" font-size="10.00">n02</text>
+</g>
+
+<g id="p4_edge4" class="edge">
+<title>n01-&gt;n02</title>
+<path fill="none" stroke="black" d="M592.68,-299.09C534.97,-286.62 400.6,-257.59 334.35,-243.28" />
+<polygon fill="black" stroke="black" points="335.18,-239.88 324.66,-241.19 333.7,-246.72 335.18,-239.88" />
+</g>
+
+<g id="p4_node4" class="node">
+<title>n03</title>
+<polygon fill="none" stroke="black" points="647.03,-252 593.03,-252 593.03,-216 647.03,-216 647.03,-252" />
+<text xml:space="preserve" text-anchor="middle" x="620.03" y="-230.88" font-family="Times,serif" font-size="10.00">n03</text>
+</g>
+
+<g id="p4_edge5" class="edge">
+<title>n01-&gt;n03</title>
+<path fill="none" stroke="black" d="M620.03,-287.7C620.03,-280.41 620.03,-271.73 620.03,-263.54" />
+<polygon fill="black" stroke="black" points="623.53,-263.62 620.03,-253.62 616.53,-263.62 623.53,-263.62" />
+</g>
+
+<g id="p4_node5" class="node">
+<title>n04</title>
+<polygon fill="none" stroke="black" points="323.03,-180 269.03,-180 269.03,-144 323.03,-144 323.03,-180" />
+<text xml:space="preserve" text-anchor="middle" x="296.03" y="-158.88" font-family="Times,serif" font-size="10.00">n04</text>
+</g>
+
+<g id="p4_edge6" class="edge">
+<title>n02-&gt;n04</title>
+<path fill="none" stroke="black" d="M296.03,-215.7C296.03,-208.41 296.03,-199.73 296.03,-191.54" />
+<polygon fill="black" stroke="black" points="299.53,-191.62 296.03,-181.62 292.53,-191.62 299.53,-191.62" />
+</g>
+
+<g id="p4_node6" class="node">
+<title>n05</title>
+<polygon fill="none" stroke="black" points="141.03,-180 87.03,-180 87.03,-144 141.03,-144 141.03,-180" />
+<text xml:space="preserve" text-anchor="middle" x="114.03" y="-158.88" font-family="Times,serif" font-size="10.00">n05</text>
+</g>
+
+<g id="p4_edge7" class="edge">
+<title>n02-&gt;n05</title>
+<path fill="none" stroke="black" d="M268.63,-223.01C240.14,-212.55 194.31,-195.52 155.03,-180 153.92,-179.56 152.79,-179.11 151.65,-178.66" />
+<polygon fill="black" stroke="black" points="153.31,-175.55 142.73,-175.04 150.68,-182.04 153.31,-175.55" />
+</g>
+
+<g id="p4_node18" class="node">
+<title>n17</title>
+<polygon fill="none" stroke="black" points="196.03,-36 142.03,-36 142.03,0 196.03,0 196.03,-36" />
+<text xml:space="preserve" text-anchor="middle" x="169.03" y="-14.88" font-family="Times,serif" font-size="10.00">n17</text>
+</g>
+
+<g id="p4_edge8" class="edge">
+<title>n02-&gt;n17</title>
+<path fill="none" stroke="black" d="M268.89,-232.34C205.24,-229.08 48.51,-210.57 6.03,-108 -0.1,-93.22 -3.38,-84.95 6.03,-72 34.32,-33.05 91.94,-22.16 130.53,-19.43" />
+<polygon fill="black" stroke="black" points="130.53,-22.93 140.33,-18.9 130.15,-15.94 130.53,-22.93" />
+</g>
+
+<g id="p4_node36" class="node">
+<title>n36</title>
+<polygon fill="none" stroke="black" points="467.03,-108 413.03,-108 413.03,-72 467.03,-72 467.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="440.03" y="-86.88" font-family="Times,serif" font-size="10.00">n36</text>
+</g>
+
+<g id="p4_edge9" class="edge">
+<title>n02-&gt;n36</title>
+<path fill="none" stroke="black" d="M313.68,-215.59C338.98,-190.65 385.65,-144.62 414.64,-116.03" />
+<polygon fill="black" stroke="black" points="416.93,-118.69 421.6,-109.17 412.02,-113.7 416.93,-118.69" />
+</g>
+
+<g id="p4_node7" class="node">
+<title>n06</title>
+<polygon fill="none" stroke="black" points="611.03,-180 557.03,-180 557.03,-144 611.03,-144 611.03,-180" />
+<text xml:space="preserve" text-anchor="middle" x="584.03" y="-158.88" font-family="Times,serif" font-size="10.00">n06</text>
+</g>
+
+<g id="p4_edge10" class="edge">
+<title>n03-&gt;n06</title>
+<path fill="none" stroke="black" d="M611.13,-215.7C607.16,-207.98 602.39,-198.71 597.97,-190.11" />
+<polygon fill="black" stroke="black" points="601.2,-188.74 593.52,-181.45 594.98,-191.94 601.2,-188.74" />
+</g>
+
+<g id="p4_node8" class="node">
+<title>n07</title>
+<polygon fill="none" stroke="black" points="683.03,-180 629.03,-180 629.03,-144 683.03,-144 683.03,-180" />
+<text xml:space="preserve" text-anchor="middle" x="656.03" y="-158.88" font-family="Times,serif" font-size="10.00">n07</text>
+</g>
+
+<g id="p4_edge11" class="edge">
+<title>n03-&gt;n07</title>
+<path fill="none" stroke="black" d="M628.93,-215.7C632.89,-207.98 637.66,-198.71 642.08,-190.11" />
+<polygon fill="black" stroke="black" points="645.08,-191.94 646.54,-181.45 638.85,-188.74 645.08,-191.94" />
+</g>
+
+<g id="p4_edge12" class="edge">
+<title>n03-&gt;n17</title>
+<path fill="none" stroke="black" d="M592.73,-231.2C519.21,-226.01 318.66,-209.47 260.03,-180 219.59,-159.67 209.64,-147.76 188.03,-108 177.93,-89.41 173.19,-65.92 170.98,-47.74" />
+<polygon fill="black" stroke="black" points="174.47,-47.5 169.98,-37.91 167.51,-48.21 174.47,-47.5" />
+</g>
+
+<g id="p4_node20" class="node">
+<title>n19</title>
+<polygon fill="none" stroke="black" points="1066.03,-252 1012.03,-252 1012.03,-216 1066.03,-216 1066.03,-252" />
+<text xml:space="preserve" text-anchor="middle" x="1039.03" y="-230.88" font-family="Times,serif" font-size="10.00">n19</text>
+</g>
+
+
+<g id="p4_node9" class="node">
+<title>n08</title>
+<polygon fill="none" stroke="black" points="251.03,-108 197.03,-108 197.03,-72 251.03,-72 251.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="224.03" y="-86.88" font-family="Times,serif" font-size="10.00">n08</text>
+</g>
+
+<g id="p4_edge14" class="edge">
+<title>n04-&gt;n08</title>
+<path fill="none" stroke="black" d="M278.23,-143.7C269.75,-135.45 259.44,-125.43 250.1,-116.35" />
+<polygon fill="black" stroke="black" points="252.56,-113.86 242.96,-109.4 247.69,-118.88 252.56,-113.86" />
+</g>
+
+<g id="p4_node10" class="node">
+<title>n09</title>
+<polygon fill="none" stroke="black" points="323.03,-108 269.03,-108 269.03,-72 323.03,-72 323.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="296.03" y="-86.88" font-family="Times,serif" font-size="10.00">n09</text>
+</g>
+
+<g id="p4_edge15" class="edge">
+<title>n04-&gt;n09</title>
+<path fill="none" stroke="black" d="M296.03,-143.7C296.03,-136.41 296.03,-127.73 296.03,-119.54" />
+<polygon fill="black" stroke="black" points="299.53,-119.62 296.03,-109.62 292.53,-119.62 299.53,-119.62" />
+</g>
+
+<g id="p4_node37" class="node">
+<title>n37</title>
+<polygon fill="none" stroke="black" points="395.03,-108 341.03,-108 341.03,-72 395.03,-72 395.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="368.03" y="-86.88" font-family="Times,serif" font-size="10.00">n37</text>
+</g>
+
+<g id="p4_edge16" class="edge">
+<title>n04-&gt;n37</title>
+<path fill="none" stroke="black" d="M313.83,-143.7C322.31,-135.45 332.62,-125.43 341.96,-116.35" />
+<polygon fill="black" stroke="black" points="344.37,-118.88 349.1,-109.4 339.49,-113.86 344.37,-118.88" />
+</g>
+
+<g id="p4_node11" class="node">
+<title>n10</title>
+<polygon fill="none" stroke="black" points="69.03,-108 15.03,-108 15.03,-72 69.03,-72 69.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="42.03" y="-86.88" font-family="Times,serif" font-size="10.00">n10</text>
+</g>
+
+<g id="p4_edge17" class="edge">
+<title>n05-&gt;n10</title>
+<path fill="none" stroke="black" d="M96.23,-143.7C87.75,-135.45 77.44,-125.43 68.1,-116.35" />
+<polygon fill="black" stroke="black" points="70.56,-113.86 60.96,-109.4 65.69,-118.88 70.56,-113.86" />
+</g>
+
+<g id="p4_node12" class="node">
+<title>n11</title>
+<polygon fill="none" stroke="black" points="141.03,-108 87.03,-108 87.03,-72 141.03,-72 141.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="114.03" y="-86.88" font-family="Times,serif" font-size="10.00">n11</text>
+</g>
+
+<g id="p4_edge18" class="edge">
+<title>n05-&gt;n11</title>
+<path fill="none" stroke="black" d="M114.03,-143.7C114.03,-136.41 114.03,-127.73 114.03,-119.54" />
+<polygon fill="black" stroke="black" points="117.53,-119.62 114.03,-109.62 110.53,-119.62 117.53,-119.62" />
+</g>
+
+
+<g id="p4_node13" class="node">
+<title>n12</title>
+<polygon fill="none" stroke="black" points="539.03,-108 485.03,-108 485.03,-72 539.03,-72 539.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="512.03" y="-86.88" font-family="Times,serif" font-size="10.00">n12</text>
+</g>
+
+<g id="p4_edge20" class="edge">
+<title>n06-&gt;n12</title>
+<path fill="none" stroke="black" d="M566.23,-143.7C557.75,-135.45 547.44,-125.43 538.1,-116.35" />
+<polygon fill="black" stroke="black" points="540.56,-113.86 530.96,-109.4 535.69,-118.88 540.56,-113.86" />
+</g>
+
+<g id="p4_node14" class="node">
+<title>n13</title>
+<polygon fill="none" stroke="black" points="611.03,-108 557.03,-108 557.03,-72 611.03,-72 611.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="584.03" y="-86.88" font-family="Times,serif" font-size="10.00">n13</text>
+</g>
+
+<g id="p4_edge21" class="edge">
+<title>n06-&gt;n13</title>
+<path fill="none" stroke="black" d="M584.03,-143.7C584.03,-136.41 584.03,-127.73 584.03,-119.54" />
+<polygon fill="black" stroke="black" points="587.53,-119.62 584.03,-109.62 580.53,-119.62 587.53,-119.62" />
+</g>
+
+<g id="p4_node15" class="node">
+<title>n14</title>
+<polygon fill="none" stroke="black" points="683.03,-108 629.03,-108 629.03,-72 683.03,-72 683.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="656.03" y="-86.88" font-family="Times,serif" font-size="10.00">n14</text>
+</g>
+
+<g id="p4_edge22" class="edge">
+<title>n07-&gt;n14</title>
+<path fill="none" stroke="black" d="M656.03,-143.7C656.03,-136.41 656.03,-127.73 656.03,-119.54" />
+<polygon fill="black" stroke="black" points="659.53,-119.62 656.03,-109.62 652.53,-119.62 659.53,-119.62" />
+</g>
+
+<g id="p4_node16" class="node">
+<title>n15</title>
+<polygon fill="none" stroke="black" points="755.03,-108 701.03,-108 701.03,-72 755.03,-72 755.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="728.03" y="-86.88" font-family="Times,serif" font-size="10.00">n15</text>
+</g>
+
+<g id="p4_edge23" class="edge">
+<title>n07-&gt;n15</title>
+<path fill="none" stroke="black" d="M673.83,-143.7C682.31,-135.45 692.62,-125.43 701.96,-116.35" />
+<polygon fill="black" stroke="black" points="704.37,-118.88 709.1,-109.4 699.49,-113.86 704.37,-118.88" />
+</g>
+
+<g id="p4_node22" class="node">
+<title>n21</title>
+<polygon fill="none" stroke="black" points="899.03,-180 845.03,-180 845.03,-144 899.03,-144 899.03,-180" />
+<text xml:space="preserve" text-anchor="middle" x="872.03" y="-158.88" font-family="Times,serif" font-size="10.00">n21</text>
+</g>
+
+
+<g id="p4_node17" class="node">
+<title>n16</title>
+<polygon fill="none" stroke="black" points="332.03,-36 278.03,-36 278.03,0 332.03,0 332.03,-36" />
+<text xml:space="preserve" text-anchor="middle" x="305.03" y="-14.88" font-family="Times,serif" font-size="10.00">n16</text>
+</g>
+
+<g id="p4_edge25" class="edge">
+<title>n08-&gt;n16</title>
+<path fill="none" stroke="black" d="M244.05,-71.7C253.79,-63.28 265.66,-53.02 276.34,-43.79" />
+<polygon fill="black" stroke="black" points="278.53,-46.52 283.81,-37.34 273.95,-41.23 278.53,-46.52" />
+</g>
+
+<g id="p4_edge26" class="edge">
+<title>n08-&gt;n17</title>
+<path fill="none" stroke="black" d="M210.43,-71.7C204.1,-63.64 196.44,-53.89 189.44,-44.98" />
+<polygon fill="black" stroke="black" points="192.33,-43 183.4,-37.29 186.83,-47.32 192.33,-43" />
+</g>
+
+
+
+
+
+
+<g id="p4_node26" class="node">
+<title>n25</title>
+<polygon fill="none" stroke="black" points="827.03,-108 773.03,-108 773.03,-72 827.03,-72 827.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="800.03" y="-86.88" font-family="Times,serif" font-size="10.00">n25</text>
+</g>
+
+
+<g id="p4_node34" class="node">
+<title>n33</title>
+<polygon fill="none" stroke="black" points="827.03,-36 773.03,-36 773.03,0 827.03,0 827.03,-36" />
+<text xml:space="preserve" text-anchor="middle" x="800.03" y="-14.88" font-family="Times,serif" font-size="10.00">n33</text>
+</g>
+
+
+<g id="p4_edge34" class="edge">
+<title>n18-&gt;n19</title>
+<path fill="none" stroke="black" d="M1129.66,-288.76C1113.72,-279.31 1093.42,-267.26 1076.07,-256.97" />
+<polygon fill="black" stroke="black" points="1077.94,-254.01 1067.55,-251.92 1074.36,-260.03 1077.94,-254.01" />
+</g>
+
+<g id="p4_node21" class="node">
+<title>n20</title>
+<polygon fill="none" stroke="black" points="1227.03,-252 1173.03,-252 1173.03,-216 1227.03,-216 1227.03,-252" />
+<text xml:space="preserve" text-anchor="middle" x="1200.03" y="-230.88" font-family="Times,serif" font-size="10.00">n20</text>
+</g>
+
+<g id="p4_edge35" class="edge">
+<title>n18-&gt;n20</title>
+<path fill="none" stroke="black" d="M1167.66,-287.7C1172.45,-279.9 1178.21,-270.51 1183.55,-261.83" />
+<polygon fill="black" stroke="black" points="1186.48,-263.75 1188.73,-253.39 1180.51,-260.08 1186.48,-263.75" />
+</g>
+
+
+<g id="p4_edge37" class="edge">
+<title>n19-&gt;n21</title>
+<path fill="none" stroke="black" d="M1011.82,-221.6C984.13,-209.99 940.96,-191.9 909.92,-178.88" />
+<polygon fill="black" stroke="black" points="911.47,-175.74 900.89,-175.1 908.76,-182.19 911.47,-175.74" />
+</g>
+
+<g id="p4_node23" class="node">
+<title>n22</title>
+<polygon fill="none" stroke="black" points="1007.03,-180 953.03,-180 953.03,-144 1007.03,-144 1007.03,-180" />
+<text xml:space="preserve" text-anchor="middle" x="980.03" y="-158.88" font-family="Times,serif" font-size="10.00">n22</text>
+</g>
+
+<g id="p4_edge38" class="edge">
+<title>n19-&gt;n22</title>
+<path fill="none" stroke="black" d="M1024.44,-215.7C1017.58,-207.56 1009.27,-197.69 1001.69,-188.7" />
+<polygon fill="black" stroke="black" points="1004.54,-186.65 995.42,-181.26 999.19,-191.16 1004.54,-186.65" />
+</g>
+
+<g id="p4_node35" class="node">
+<title>n34</title>
+<polygon fill="none" stroke="black" points="1017.03,-36 963.03,-36 963.03,0 1017.03,0 1017.03,-36" />
+<text xml:space="preserve" text-anchor="middle" x="990.03" y="-14.88" font-family="Times,serif" font-size="10.00">n34</text>
+</g>
+
+<g id="p4_edge39" class="edge">
+<title>n19-&gt;n34</title>
+<path fill="none" stroke="black" d="M1045.79,-215.58C1056.55,-184.95 1074.21,-120.14 1052.03,-72 1046.44,-59.86 1036.54,-49.47 1026.28,-41.19" />
+<polygon fill="black" stroke="black" points="1028.58,-38.54 1018.48,-35.37 1024.4,-44.16 1028.58,-38.54" />
+</g>
+
+<g id="p4_node24" class="node">
+<title>n23</title>
+<polygon fill="none" stroke="black" points="1359.03,-180 1305.03,-180 1305.03,-144 1359.03,-144 1359.03,-180" />
+<text xml:space="preserve" text-anchor="middle" x="1332.03" y="-158.88" font-family="Times,serif" font-size="10.00">n23</text>
+</g>
+
+<g id="p4_edge40" class="edge">
+<title>n20-&gt;n23</title>
+<path fill="none" stroke="black" d="M1227.38,-218.5C1246.85,-208.17 1273.24,-194.17 1294.65,-182.82" />
+<polygon fill="black" stroke="black" points="1296.18,-185.97 1303.37,-178.19 1292.9,-179.79 1296.18,-185.97" />
+</g>
+
+<g id="p4_node25" class="node">
+<title>n24</title>
+<polygon fill="none" stroke="black" points="1227.03,-180 1173.03,-180 1173.03,-144 1227.03,-144 1227.03,-180" />
+<text xml:space="preserve" text-anchor="middle" x="1200.03" y="-158.88" font-family="Times,serif" font-size="10.00">n24</text>
+</g>
+
+<g id="p4_edge41" class="edge">
+<title>n20-&gt;n24</title>
+<path fill="none" stroke="black" d="M1200.03,-215.7C1200.03,-208.41 1200.03,-199.73 1200.03,-191.54" />
+<polygon fill="black" stroke="black" points="1203.53,-191.62 1200.03,-181.62 1196.53,-191.62 1203.53,-191.62" />
+</g>
+
+<g id="p4_edge42" class="edge">
+<title>n20-&gt;n34</title>
+<path fill="none" stroke="black" d="M1219.07,-215.59C1251.21,-184.13 1309.27,-116.89 1272.03,-72 1241.51,-35.21 1098.29,-23.8 1028.48,-20.39" />
+<polygon fill="black" stroke="black" points="1028.79,-16.9 1018.64,-19.94 1028.48,-23.89 1028.79,-16.9" />
+</g>
+
+
+<g id="p4_edge44" class="edge">
+<title>n21-&gt;n25</title>
+<path fill="none" stroke="black" d="M854.23,-143.7C845.75,-135.45 835.44,-125.43 826.1,-116.35" />
+<polygon fill="black" stroke="black" points="828.56,-113.86 818.96,-109.4 823.69,-118.88 828.56,-113.86" />
+</g>
+
+<g id="p4_node27" class="node">
+<title>n26</title>
+<polygon fill="none" stroke="black" points="899.03,-108 845.03,-108 845.03,-72 899.03,-72 899.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="872.03" y="-86.88" font-family="Times,serif" font-size="10.00">n26</text>
+</g>
+
+<g id="p4_edge45" class="edge">
+<title>n21-&gt;n26</title>
+<path fill="none" stroke="black" d="M872.03,-143.7C872.03,-136.41 872.03,-127.73 872.03,-119.54" />
+<polygon fill="black" stroke="black" points="875.53,-119.62 872.03,-109.62 868.53,-119.62 875.53,-119.62" />
+</g>
+
+<g id="p4_node28" class="node">
+<title>n27</title>
+<polygon fill="none" stroke="black" points="971.03,-108 917.03,-108 917.03,-72 971.03,-72 971.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="944.03" y="-86.88" font-family="Times,serif" font-size="10.00">n27</text>
+</g>
+
+<g id="p4_edge46" class="edge">
+<title>n22-&gt;n27</title>
+<path fill="none" stroke="black" d="M971.13,-143.7C967.16,-135.98 962.39,-126.71 957.97,-118.11" />
+<polygon fill="black" stroke="black" points="961.2,-116.74 953.52,-109.45 954.98,-119.94 961.2,-116.74" />
+</g>
+
+<g id="p4_node29" class="node">
+<title>n28</title>
+<polygon fill="none" stroke="black" points="1043.03,-108 989.03,-108 989.03,-72 1043.03,-72 1043.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1016.03" y="-86.88" font-family="Times,serif" font-size="10.00">n28</text>
+</g>
+
+<g id="p4_edge47" class="edge">
+<title>n22-&gt;n28</title>
+<path fill="none" stroke="black" d="M988.93,-143.7C992.89,-135.98 997.66,-126.71 1002.08,-118.11" />
+<polygon fill="black" stroke="black" points="1005.08,-119.94 1006.54,-109.45 998.85,-116.74 1005.08,-119.94" />
+</g>
+
+<g id="p4_node30" class="node">
+<title>n29</title>
+<polygon fill="none" stroke="black" points="1191.03,-108 1137.03,-108 1137.03,-72 1191.03,-72 1191.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1164.03" y="-86.88" font-family="Times,serif" font-size="10.00">n29</text>
+</g>
+
+<g id="p4_edge48" class="edge">
+<title>n23-&gt;n29</title>
+<path fill="none" stroke="black" d="M1304.53,-150.51C1279.79,-140.95 1242.24,-126.15 1201.81,-108.67" />
+<polygon fill="black" stroke="black" points="1203.42,-105.55 1192.86,-104.77 1200.63,-111.97 1203.42,-105.55" />
+</g>
+
+<g id="p4_edge49" class="edge">
+<title>n23-&gt;n30</title>
+<path fill="none" stroke="black" d="M1342.16,-143.7C1346.73,-135.9 1352.23,-126.51 1357.31,-117.83" />
+<polygon fill="black" stroke="black" points="1360.21,-119.81 1362.24,-109.41 1354.17,-116.27 1360.21,-119.81" />
+</g>
+
+<g id="p4_node32" class="node">
+<title>n31</title>
+<polygon fill="none" stroke="black" points="1263.03,-108 1209.03,-108 1209.03,-72 1263.03,-72 1263.03,-108" />
+<text xml:space="preserve" text-anchor="middle" x="1236.03" y="-86.88" font-family="Times,serif" font-size="10.00">n31</text>
+</g>
+
+<g id="p4_edge50" class="edge">
+<title>n24-&gt;n31</title>
+<path fill="none" stroke="black" d="M1208.93,-143.7C1212.89,-135.98 1217.66,-126.71 1222.08,-118.11" />
+<polygon fill="black" stroke="black" points="1225.08,-119.94 1226.54,-109.45 1218.85,-116.74 1225.08,-119.94" />
+</g>
+
+<g id="p4_node33" class="node">
+<title>n32</title>
+<polygon fill="none" stroke="black" points="467.03,-36 413.03,-36 413.03,0 467.03,0 467.03,-36" />
+<text xml:space="preserve" text-anchor="middle" x="440.03" y="-14.88" font-family="Times,serif" font-size="10.00">n32</text>
+</g>
+
+<g id="p4_edge51" class="edge">
+<title>n24-&gt;n32</title>
+<path fill="none" stroke="black" d="M1178.52,-143.68C1151.03,-122.63 1101.08,-87.92 1052.03,-72 997.61,-54.34 604.44,-29.05 478.64,-21.33" />
+<polygon fill="black" stroke="black" points="479.02,-17.84 468.83,-20.73 478.59,-24.83 479.02,-17.84" />
+</g>
+
+
+<g id="p4_edge53" class="edge">
+<title>n25-&gt;n33</title>
+<path fill="none" stroke="black" d="M800.03,-71.7C800.03,-64.41 800.03,-55.73 800.03,-47.54" />
+<polygon fill="black" stroke="black" points="803.53,-47.62 800.03,-37.62 796.53,-47.62 803.53,-47.62" />
+</g>
+
+<g id="p4_edge54" class="edge">
+<title>n25-&gt;n34</title>
+<path fill="none" stroke="black" d="M827.41,-75.69C830.3,-74.4 833.21,-73.15 836.03,-72 874.87,-56.2 920.38,-40.92 951.81,-30.86" />
+<polygon fill="black" stroke="black" points="952.8,-34.22 961.27,-27.86 950.68,-27.55 952.8,-34.22" />
+</g>
+
+
+
+
+
+
+<g id="p4_edge60" class="edge">
+<title>n36-&gt;n32</title>
+<path fill="none" stroke="black" d="M440.03,-71.7C440.03,-64.41 440.03,-55.73 440.03,-47.54" />
+<polygon fill="black" stroke="black" points="443.53,-47.62 440.03,-37.62 436.53,-47.62 443.53,-47.62" />
+</g>
+
+<g id="p4_edge61" class="edge">
+<title>n37-&gt;n32</title>
+<path fill="none" stroke="black" d="M385.83,-71.7C394.31,-63.45 404.62,-53.43 413.96,-44.35" />
+<polygon fill="black" stroke="black" points="416.37,-46.88 421.1,-37.4 411.49,-41.86 416.37,-46.88" />
+</g>
+</g>
+</g></svg>

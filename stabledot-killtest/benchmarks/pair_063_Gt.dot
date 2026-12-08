@@ -1,0 +1,76 @@
+digraph G {
+  node [shape=box, fontsize=10];
+  subgraph cluster_0 {
+    label="Module 0";
+    style=rounded;
+    n09 [label=n09];
+    n11 [label=n11];
+    n10 [label=n10];
+    n08 [label=n08];
+    n06 [label=n06];
+    n12 [label=n12];
+    n00 [label=n00];
+    n01 [label=n01];
+    n03 [label=n03];
+    n07 [label=n07];
+    n02 [label=n02];
+    n05 [label=n05];
+    n04 [label=n04];
+    n11 -> n10;
+    n01 -> n07;
+    n04 -> n09;
+    n05 -> n03;
+    n00 -> n02;
+    n00 -> n01;
+    n01 -> n08;
+    n04 -> n10;
+    n04 -> n06;
+    n04 -> n03;
+    n09 -> n07;
+    n01 -> n02;
+    n08 -> n12;
+    n06 -> n10;
+    n08 -> n10;
+    n01 -> n11;
+    n08 -> n03;
+    n01 -> n06;
+    n02 -> n03;
+    n02 -> n07;
+    n00 -> n04;
+    n04 -> n05;
+  }
+  subgraph cluster_1 {
+    label="Module 1";
+    style=rounded;
+    n18 [label=n18];
+    n21 [label=n21];
+    n13 [label=n13];
+    n22 [label=n22];
+    n20 [label=n20];
+    n19 [label=n19];
+    n17 [label=n17];
+    n15 [label=n15];
+    n16 [label=n16];
+    n14 [label=n14];
+    n21 -> n22;
+    n21 -> n19;
+    n13 -> n22;
+    n19 -> n20;
+    n13 -> n16;
+    n21 -> n14;
+    n22 -> n15;
+    n13 -> n19;
+    n14 -> n15;
+    n17 -> n20;
+    n16 -> n15;
+    n21 -> n18;
+    n13 -> n17;
+    n14 -> n20;
+    n21 -> n17;
+    n18 -> n20;
+    n18 -> n15;
+  }
+  n07 -> n16;
+  n05 -> n16;
+  n06 -> n20;
+}

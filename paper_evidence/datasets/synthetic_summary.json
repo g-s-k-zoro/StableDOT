@@ -1,0 +1,44 @@
+{
+  "total_pairs": 120,
+  "seed": 20261207,
+  "topologies": [
+    "dag",
+    "cyclic",
+    "compound",
+    "symmetric"
+  ],
+  "edit_classes": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+  ],
+  "stratification_counts": {
+    "dag_E1": 8,
+    "dag_E2": 7,
+    "dag_E3": 8,
+    "dag_E4": 7,
+    "cyclic_E1": 7,
+    "cyclic_E2": 8,
+    "cyclic_E3": 7,
+    "cyclic_E4": 8,
+    "compound_E1": 8,
+    "compound_E2": 7,
+    "compound_E3": 8,
+    "compound_E4": 7,
+    "symmetric_E1": 7,
+    "symmetric_E2": 8,
+    "symmetric_E3": 7,
+    "symmetric_E4": 8
+  },
+  "node_count_stats": {
+    "min": 15,
+    "median": 30,
+    "max": 43
+  },
+  "edge_count_stats": {
+    "min": 14,
+    "median": 56,
+    "max": 101
+  }
+}

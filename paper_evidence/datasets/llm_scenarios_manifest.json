@@ -1,0 +1,1138 @@
+{
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "thinking_level": "LOW",
+  "system_prompt": "You are a software architect editing a Graphviz digraph (.dot) diagram. Apply the user's requested architectural change while preserving existing node IDs for unchanged components. Output ONLY valid Graphviz DOT code inside a ```dot ... ``` fenced block, with no extra commentary.",
+  "graphviz_version": "dot - graphviz version 14.1.2 (20260126.1125)",
+  "n_scenarios": 30,
+  "n_transitions": 150,
+  "total_syntax_retries": 2,
+  "usage_totals": {
+    "prompt_tokens": 93456,
+    "candidates_tokens": 84535,
+    "thoughts_tokens": 0,
+    "total_tokens": 177991
+  },
+  "edit_class_counts": {
+    "E4": 105,
+    "E1": 39,
+    "E2": 6
+  },
+  "turn2_total": 30,
+  "turn2_isomorphic_e1_count": 30,
+  "turn2_e1_b0_drift_over_0_01": 4,
+  "all_e1_b0_drift_over_0_01": 6,
+  "scenarios": [
+    {
+      "scenario_id": "llm_seq_00",
+      "domain": "cloud_microservices",
+      "seed_nodes": 13,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_01",
+      "domain": "cloud_microservices",
+      "seed_nodes": 12,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 1
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_02",
+      "domain": "cloud_microservices",
+      "seed_nodes": 13,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_03",
+      "domain": "cloud_microservices",
+      "seed_nodes": 12,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_04",
+      "domain": "cloud_microservices",
+      "seed_nodes": 14,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_05",
+      "domain": "cloud_microservices",
+      "seed_nodes": 13,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_06",
+      "domain": "cloud_microservices",
+      "seed_nodes": 15,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_07",
+      "domain": "cloud_microservices",
+      "seed_nodes": 14,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_08",
+      "domain": "cloud_microservices",
+      "seed_nodes": 15,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_09",
+      "domain": "cloud_microservices",
+      "seed_nodes": 14,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_10",
+      "domain": "ml_data_pipeline",
+      "seed_nodes": 14,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E2",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_11",
+      "domain": "ml_data_pipeline",
+      "seed_nodes": 15,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_12",
+      "domain": "ml_data_pipeline",
+      "seed_nodes": 16,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_13",
+      "domain": "ml_data_pipeline",
+      "seed_nodes": 17,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E2",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_14",
+      "domain": "ml_data_pipeline",
+      "seed_nodes": 18,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 1
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_15",
+      "domain": "ml_data_pipeline",
+      "seed_nodes": 14,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E2",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_16",
+      "domain": "ml_data_pipeline",
+      "seed_nodes": 15,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_17",
+      "domain": "ml_data_pipeline",
+      "seed_nodes": 16,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E2",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_18",
+      "domain": "ml_data_pipeline",
+      "seed_nodes": 17,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E2",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_19",
+      "domain": "ml_data_pipeline",
+      "seed_nodes": 18,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E2",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_20",
+      "domain": "os_state_machine",
+      "seed_nodes": 14,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_21",
+      "domain": "os_state_machine",
+      "seed_nodes": 15,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_22",
+      "domain": "os_state_machine",
+      "seed_nodes": 16,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_23",
+      "domain": "os_state_machine",
+      "seed_nodes": 17,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_24",
+      "domain": "os_state_machine",
+      "seed_nodes": 18,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_25",
+      "domain": "os_state_machine",
+      "seed_nodes": 19,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_26",
+      "domain": "os_state_machine",
+      "seed_nodes": 14,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_27",
+      "domain": "os_state_machine",
+      "seed_nodes": 15,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_28",
+      "domain": "os_state_machine",
+      "seed_nodes": 16,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": "llm_seq_29",
+      "domain": "os_state_machine",
+      "seed_nodes": 17,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "T1_add",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 2,
+          "type": "T2_refactor",
+          "edit_class": "E1",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 3,
+          "type": "T3_feedback",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 4,
+          "type": "T4_cluster_move",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        },
+        {
+          "turn": 5,
+          "type": "T5_deprecate",
+          "edit_class": "E4",
+          "syntax_retries": 0
+        }
+      ]
+    }
+  ]
+}

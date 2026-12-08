@@ -1,0 +1,69 @@
+scope,category,comparison_or_metric,value_or_wtl,med_diff,rank_biserial,p_value
+HardConflicts,anti_collapse,hard_conflict_count,46/123,,,
+HardConflicts,anti_collapse,b6a_collapse_to_B0,26/46 (56.5%),,,
+HardConflicts,anti_collapse,b6c_best_collapse_to_B0,30/46 (65.2%),,,
+HardConflicts,anti_collapse,b6c_guard_collapse_to_B0,24/46 (52.2%),,,
+HardConflicts,anti_collapse,b4_prefilt_inter_win,0/46 (0.0%),,,
+HardConflicts,anti_collapse,b6a_inter_win,1/46 (2.2%),,,
+HardConflicts,anti_collapse,b6c_best_inter_win,1/46 (2.2%),,,
+HardConflicts,anti_collapse,b6c_guard_inter_win,3/46 (6.5%),,,
+HardConflicts,anti_collapse,b6c_guard_beats_prefilt,2/46 (4.3%),,,
+HardConflicts,anti_collapse,b6c_arch_inter_win,3/46 (6.5%),,,
+HardConflicts,anti_collapse,b6c_arch_beats_prefilt,2/46 (4.3%),,,
+ALL,latency_ms,total_pipeline_per_pair,med=428.3,p90=1692.9,,
+E2-E4,hv_mean,B0,0.5751,0.5920,,
+E2-E4,hv_mean,B1,0.4572,0.4733,,
+E2-E4,hv_mean,B4,0.4392,0.4275,,
+E2-E4,hv_mean,B4_prefilt,0.4807,0.4630,,
+E2-E4,hv_mean,"Static3_{B0,B4,PF}",0.6625,0.7123,,
+E2-E4,hv_mean,B6a,0.6014,0.6285,,
+E2-E4,hv_mean,B6c_best,0.6387,0.6742,,
+E2-E4,hv_mean,B6c_guard,0.6067,0.6525,,
+E2-E4,hv_mean,B6a_arch,0.6264,0.6724,,
+E2-E4,hv_mean,B6c_arch,0.6724,0.7249,,
+E2-E4,wilcoxon_hv,B4_prefilt_vs_B4,54/34/35,+0.0000,+0.213,0.06773
+E2-E4,wilcoxon_hv,B6c_guard_vs_B0,26/79/18,+0.0000,+0.182,0.1023
+E2-E4,wilcoxon_hv,B6c_guard_vs_B4,75/43/5,+0.0480,+0.875,7.742e-13
+E2-E4,wilcoxon_hv,B6c_guard_vs_B4_prefilt,72/38/13,+0.0249,+0.694,4.95e-08
+E2-E4,wilcoxon_hv,B6c_arch_vs_Static3,32/91/0,+0.0000,+1.000,2.93e-07
+E2-E4,wilcoxon_hv,B6c_arch_vs_B6a_arch,63/39/21,+0.0009,+0.500,1.271e-06
+E2-E4,wilcoxon_B6c_guard_vs_B0,d_pos,44/79/0,+0.0000,+1.000,7.616e-09
+E2-E4,wilcoxon_B6c_guard_vs_B0,delta_cross,15/92/16,+0.0000,-0.032,0.2882
+E2-E4,wilcoxon_B6c_guard_vs_B0,q_area_dist,0/82/41,+0.0000,-1.000,2.425e-08
+E2-E4,wilcoxon_B6c_guard_vs_B0,q_len,24/79/20,+0.0000,+0.091,0.544
+E2-E4,wilcoxon_B6c_guard_vs_B4,d_pos,49/44/23,+0.0000,+0.361,2.324e-05
+E2-E4,wilcoxon_B6c_guard_vs_B4,delta_cross,36/74/6,+0.0000,+0.714,0.0001839
+E2-E4,wilcoxon_B6c_guard_vs_B4,q_area_dist,63/50/3,-0.0072,+0.909,6.226e-11
+E2-E4,wilcoxon_B6c_guard_vs_B4,q_len,49/43/24,+0.0000,+0.342,0.0003072
+E2-E4,wilcoxon_B6c_guard_vs_B4_prefilt,d_pos,77/38/8,-0.0055,+0.812,2.11e-13
+E2-E4,wilcoxon_B6c_guard_vs_B4_prefilt,delta_cross,27/81/15,+0.0000,+0.286,0.2391
+E2-E4,wilcoxon_B6c_guard_vs_B4_prefilt,q_area_dist,52/46/25,+0.0000,+0.351,0.0181
+E2-E4,wilcoxon_B6c_guard_vs_B4_prefilt,q_len,49/38/36,+0.0000,+0.153,0.08952
+HardConflicts,hv_mean,B0,0.3837,0.3900,,
+HardConflicts,hv_mean,B1,0.3055,0.3052,,
+HardConflicts,hv_mean,B4,0.2029,0.1359,,
+HardConflicts,hv_mean,B4_prefilt,0.3235,0.3130,,
+HardConflicts,hv_mean,"Static3_{B0,B4,PF}",0.4610,0.4612,,
+HardConflicts,hv_mean,B6a,0.3925,0.3738,,
+HardConflicts,hv_mean,B6c_best,0.4218,0.4208,,
+HardConflicts,hv_mean,B6c_guard,0.3554,0.3410,,
+HardConflicts,hv_mean,B6a_arch,0.4525,0.4833,,
+HardConflicts,hv_mean,B6c_arch,0.4838,0.5042,,
+HardConflicts,wilcoxon_hv,B4_prefilt_vs_B4,32/2/12,+0.0893,+0.455,0.0002368
+HardConflicts,wilcoxon_hv,B6c_guard_vs_B0,8/23/15,+0.0000,-0.304,0.09436
+HardConflicts,wilcoxon_hv,B6c_guard_vs_B4,27/16/3,+0.0635,+0.800,9.316e-06
+HardConflicts,wilcoxon_hv,B6c_guard_vs_B4_prefilt,21/16/9,+0.0000,+0.400,0.1915
+HardConflicts,wilcoxon_hv,B6c_arch_vs_Static3,20/26/0,+0.0000,+1.000,6.899e-05
+HardConflicts,wilcoxon_hv,B6c_arch_vs_B6a_arch,23/7/16,+0.0005,+0.179,0.1428
+HardConflicts,wilcoxon_B6c_guard_vs_B0,d_pos,23/23/0,-0.0007,+1.000,2.702e-05
+HardConflicts,wilcoxon_B6c_guard_vs_B0,delta_cross,4/27/15,+0.0000,-0.579,0.004741
+HardConflicts,wilcoxon_B6c_guard_vs_B0,q_area_dist,0/23/23,+0.0052,-1.000,2.702e-05
+HardConflicts,wilcoxon_B6c_guard_vs_B0,q_len,7/23/16,+0.0000,-0.391,0.006194
+HardConflicts,wilcoxon_B6c_guard_vs_B4,d_pos,13/17/11,+0.0000,+0.083,0.07649
+HardConflicts,wilcoxon_B6c_guard_vs_B4,delta_cross,16/23/2,+0.0000,+0.778,0.003038
+HardConflicts,wilcoxon_B6c_guard_vs_B4,q_area_dist,21/17/3,-0.0011,+0.750,0.0004908
+HardConflicts,wilcoxon_B6c_guard_vs_B4,q_len,19/16/6,+0.0000,+0.520,0.005816
+HardConflicts,wilcoxon_B6c_guard_vs_B4_prefilt,d_pos,27/16/3,-0.0015,+0.800,2.597e-05
+HardConflicts,wilcoxon_B6c_guard_vs_B4_prefilt,delta_cross,11/24/11,+0.0000,+0.000,0.7452
+HardConflicts,wilcoxon_B6c_guard_vs_B4_prefilt,q_area_dist,16/16/14,+0.0000,+0.067,0.8936
+HardConflicts,wilcoxon_B6c_guard_vs_B4_prefilt,q_len,14/16/16,+0.0000,-0.067,0.9754
