@@ -183,9 +183,9 @@ We cluster the $y$-coordinates of $L_t$ into ranks $R_0,\dots,R_{K-1}$ and sort 
 
 The key design choice is that constraints are released in \emph{coupled units}, never one pair at a time. A \texttt{rank=same} pin and an order edge on the same node interact, so releasing one without the other can leave a contradictory graph. The units are: $U_{\mathrm{rank}}(r)$, release \texttt{rank=same} on rank $r$ but keep its order chain; $U_{\mathrm{node}}(v)$, release $v$ from both sets and stitch its neighbors; $U_{\mathrm{cross}}(e_1,e_2)$, release the endpoints of the two visible edges with the most crossings; $U_{\mathrm{order}}(r)$, release the order chain on rank $r$ but keep \texttt{rank=same}; $U_{\mathrm{edit}}(N_1)$, release every node in the one-hop neighborhood of the edit $\Delta G$; and early-escape moves that release \texttt{rank=same} on cycle-involved ranks, or on all ranks, while keeping the order chains. The escape moves are tried only in the first four calls, and $U_{\mathrm{edit}}$ only in the first six.
 
-Each step scores ranks and nodes by crossing incidence, rank stretch or inversion, membership in $N_1(\Delta G)$, and cycle participation. It then probes a capped set of candidate units: the top two ranks ($U_{\mathrm{rank}}$), the top two nodes ($U_{\mathrm{node}}$), the first crossing pair ($U_{\mathrm{cross}}$), the most conflicted rank ($U_{\mathrm{order}}$), and, while the call limits above allow, $U_{\mathrm{edit}}$ and the escape moves. Configurations already evaluated are skipped by their constraint signature, so no configuration is rendered twice.
+Each step ranks the units to probe with a fixed formula, computed on the current layout. For a node $v$ let $c(v)$ be the number of visible crossings on its edges; $\sigma(v)$ the sum over its visible edges of 2 if the edge points against the rank order and 1 if it spans two or more ranks; $\epsilon(v)=1$ if $v\in N_1(\Delta G)$; and $\kappa(v)=1$ if $v$ lies on a cycle of $G_{t+1}$. Only nodes that still carry a rank or order constraint are scored. The node score is $2\,c(v)+1.5\,\sigma(v)+2\,\epsilon(v)+1.5\,\kappa(v)$, and nodes with score zero are dropped. The score of rank $r$ is the sum over its constrained nodes of $c(v)+1.5\,\sigma(v)+2\,\epsilon(v)+1.5\,\kappa(v)$, plus 2 if the current layout is distorted (area distortion $Q_{\mathrm{area}}^{\mathrm{d}}\ge0.20$, aspect distortion $\ge0.25$, edge-length ratio $Q_{\mathrm{len}}\ge1.12$, or a failed render). Ties go to the lower rank index and to the node name in alphabetical order. The step then probes a capped set of candidate units: the top two ranks ($U_{\mathrm{rank}}$), the top two nodes ($U_{\mathrm{node}}$), the pair of visible edges with the most mutual crossings ($U_{\mathrm{cross}}$; ties by edge names), the top-scored rank again ($U_{\mathrm{order}}$), and, while the call limits above allow, $U_{\mathrm{edit}}$ and the escape moves. Configurations already evaluated are skipped by their constraint signature, so no configuration is rendered twice.
 
-The scoring is exact. Let $S=0.65\,s_{\mathrm{pos}}+0.35\,s_{\mathrm{ord}}$ be a stability score and $R=0.55\,q_{\mathrm{cr}}+0.45\,q_{\mathrm{geom}}$ a readability score, with the four scores defined in Sec.~\ref{sec:metrics}. A candidate is \emph{eligible} if it raises $R$ by more than 0.005, keeps $S$ at 60\% or more of its current value, and raises $\Dpos$ by at most 0.10. If no candidate is eligible, a \emph{fallback} candidate keeps 45\% of $S$ and gains at least 0.03 in $R$. The step moves to the eligible candidate with the largest ratio of $R$ gain to $S$ loss, with the loss floored at 0.02. The comparison is strict, so the first candidate probed wins a tie. The loop stops when $q_{\mathrm{cr}}\ge0.96$ and $q_{\mathrm{geom}}\ge0.92$, when no constraint is left, when no candidate is eligible or a fallback, or at 20 calls. Algorithm~\ref{alg:b6c} summarizes it.
+The acceptance rule is exact too. Let $S=0.65\,s_{\mathrm{pos}}+0.35\,s_{\mathrm{ord}}$ be a stability score and $R=0.55\,q_{\mathrm{cr}}+0.45\,q_{\mathrm{geom}}$ a readability score, with the four scores defined in Sec.~\ref{sec:metrics}. A candidate is \emph{eligible} if it raises $R$ by more than 0.005, keeps $S$ at 60\% or more of its current value, and raises $\Dpos$ by at most 0.10. If no candidate is eligible, a \emph{fallback} candidate keeps 45\% of $S$ and gains at least 0.03 in $R$. The step moves to the eligible candidate with the largest ratio of $R$ gain to $S$ loss, with the loss floored at 0.02. The comparison is strict, so the first candidate probed wins a tie. The loop stops when $q_{\mathrm{cr}}\ge0.96$ and $q_{\mathrm{geom}}\ge0.92$, when no constraint is left, when no candidate is eligible or a fallback, or at 20 calls. Algorithm~\ref{alg:b6c} summarizes it.
 
 \begin{algorithm}[t]
 \caption{\m{B6c} (coupled conflict-unit relaxation)}
@@ -431,9 +431,9 @@ We report this gap as an empirical finding and do not attribute it to a single c
 
 \subsection{Multi-turn LLM edits}
 \label{sec:llm}
-Table~\ref{tab:llm} summarizes the 150 transitions. Even at temperature 0, raw model output (\m{B0}) shifted nodes by more than 0.01 on 4 of the 30 formatting refactors, and on 6 of 39 isomorphic turns overall. Across all turns, cumulative drift from the first diagram has a median of 0.0641 for \m{B6c_guard}, against 0.1239 for \m{B0}, 0.0868 for \m{B1}, and 0.1346 for \m{B4}. Cumulative HV is 0.5336 for \m{B6c_guard}, against 0.5047 for \m{B0}, 0.4774 for \m{B1}, and 0.4142 for \m{B4}.
+Table~\ref{tab:llm} summarizes the 150 transitions. Even at temperature 0, raw model output (\m{B0}) shifted nodes by more than 0.01 on 4 of the 30 formatting refactors, and on 6 of 39 isomorphic turns overall. Across all turns, cumulative drift from the first diagram has a median of 0.0612 for \m{B6c_best} and 0.0641 for \m{B6c_guard}, against 0.1239 for \m{B0}, 0.0868 for \m{B1}, and 0.1346 for \m{B4}. Cumulative HV is 0.5507 for \m{B6c_best} and 0.5336 for \m{B6c_guard}, against 0.5047 for \m{B0}, 0.4774 for \m{B1}, and 0.4142 for \m{B4}.
 
-Two methods do better on one measure. \m{B2}, which pins order unconditionally, has the lowest cumulative drift (0.0556), but its step-wise area distortion is 0.1116 against 0.0283 for \m{B6c_guard}. The other operating point, \m{B6c_best}, has a higher cumulative HV (0.5507) and slightly lower drift (0.0612) than the guard. The guard is thus not the best method on every LLM measure. It is the only one that is near the best on drift and also keeps distortion low.
+On this workload \m{B6c_best} is the stronger operating point. It beats the guard on cumulative drift (0.0612 against 0.0641), on p90 drift (0.1974 against 0.2069), and on cumulative HV. It also keeps order one turn longer: its cumulative order retention first falls to 0.80 at turn 2, the guard's at turn 1 (see below), and both end near 0.8 at turn 5 (0.7889 and 0.8063). The guard's advantages are smaller: lower step-wise area distortion (0.0283 against 0.0373) and fewer active constraints in the final layout (3.5 against 6.0 at the median). \m{B2}, which pins order unconditionally, has the lowest cumulative drift (0.0556), but its step-wise area distortion is 0.1116. Neither operating point is the best method on every LLM measure; we recommend \m{B6c_best} here and the guard when area distortion or constraint count matters more than drift.
 
 \begin{table}[t]
 \caption{Multi-turn LLM benchmark, all $150$ transitions (30 scenarios $\times$ 5 turns). Step: change from turn $t{-}1$ to $t$. Cumulative: change from the first diagram to turn $t$. Medians except HV (mean).}
@@ -459,7 +459,7 @@ Method & $D_{\mathrm{pos}}$ & $Q_{\mathrm{area}}^{\mathrm{d}}$ & $D_{\mathrm{pos
 \par\smallskip\footnotesize active: median number of active constraints in the final layout.
 \end{table}
 
-Static pinning degrades over turns. At turn 5, \m{B4} has a cumulative drift of 0.1609 and a median cumulative HV of 0.0973, while \m{B6c_guard} holds 0.1120 and 0.3935, with 5.0 active constraints at the median against 10. Constraint sets therefore do not accumulate over a session in our runs (Fig.~\ref{fig:llm}). Only one LLM was used, which limits how far this result generalizes (Sec.~\ref{sec:limits}).
+Static pinning degrades over turns. At turn 5, \m{B4} has a cumulative drift of 0.1609 and a median cumulative HV of 0.0973, while both \m{B6c} points hold 0.1120 and 0.3935, with 6.5 (\m{B6c_best}) and 5.0 (\m{B6c_guard}) active constraints at the median against 10. Constraint sets therefore do not accumulate over a session in our runs (Fig.~\ref{fig:llm}). Only one LLM was used, which limits how far this result generalizes (Sec.~\ref{sec:limits}).
 
 \textbf{Turn 3 in Fig.~\ref{fig:llm}.} The cumulative drift of \m{B0} falls at turn 3 (median 0.1368 at turn 2, 0.0461 at turn 3), and its cumulative order retention returns to 1.0. This is not a stability gain. Turn 3 is the first turn that adds a labelled edge; no seed or turn-2 graph has one. Graphviz doubles the rank separation and re-runs the layout globally when any edge carries a label. The dip sits in the ten cloud-microservice scenarios (0.1368 to 0.0461, and 9 of the 10 fall by more than 0.05). The other two domains barely move (ML pipelines 0.0247 to 0.0238, state machines 0.2508 to 0.2407). When we re-render the turn-3 output of each scenario with only that one label removed, the median cumulative drift of \m{B0} is 0.1281 over all 30 scenarios and 0.1384 in the cloud domain, back at the turn-2 level. We did not repeat this test for the other methods, and we do not know why label mode lands closer to the first layout in this domain. We read the dip as a layout-mode artifact and not as evidence for any method.
 
@@ -468,7 +468,7 @@ Static pinning degrades over turns. At turn 5, \m{B4} has a cumulative drift of 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.96\textwidth]{figures/fig7_llm_drift_curve.pdf}
-\caption{Cumulative median drift and order retention over turns T1--T5 (\texttt{gemini-3.5-flash-lite}, 30 scenarios; shaded bands are interquartile ranges for \m{B0} and \m{B6c_guard}). Turn 3 adds the first labelled edge, which changes Graphviz's layout mode and moves the raw (\m{B0}) curve.}
+\caption{Cumulative median drift and order retention over turns T1--T5 (\texttt{gemini-3.5-flash-lite}, 30 scenarios; shaded bands are interquartile ranges for \m{B0} and the two \m{B6c} operating points). Turn 3 adds the first labelled edge, which changes Graphviz's layout mode and moves the raw (\m{B0}) curve.}
 \label{fig:llm}
 \end{figure*}
 
@@ -487,6 +487,7 @@ Method & $D_{\mathrm{pos}}$ & $R_{\mathrm{ord}}$ & $Q_{\mathrm{cr}}$ & $\Delta Q
 \multicolumn{7}{@{}l}{\emph{Synthetic ($n=90$)}} \\
 \m{B0} & 0.2018 & 0.6231 & 40.5 & 0.0 & 0.0 & 0.3381 \\
 \m{B4} & 0.0541 & 1.0 & 44.0 & 3.0 & 0.1455 & 0.4671 \\
+\m{B6c_best} & 0.0594 & 0.9878 & 40.0 & 0.0 & 0.0287 & 0.592 \\
 \m{B6c_guard} & 0.0645 & 0.982 & 40.5 & 0.0 & 0.0522 & 0.549 \\
 \m{ELK_stateless} & 0.1764 & 0.7321 & 38.5 & 0.0 & 0.0 & 0.3899 \\
 \m{ELK_model_order} & 0.164 & 0.7722 & 39.0 & 0.0 & 0.0863 & 0.3486 \\
@@ -495,6 +496,7 @@ Method & $D_{\mathrm{pos}}$ & $R_{\mathrm{ord}}$ & $Q_{\mathrm{cr}}$ & $\Delta Q
 \multicolumn{7}{@{}l}{\emph{GitHub ($n=123$)}} \\
 \m{B0} & 0.108 & 0.9045 & 1.0 & 0.0 & 0.0 & 0.5751 \\
 \m{B4} & 0.0848 & 1.0 & 2.0 & 0.0 & 0.0882 & 0.4392 \\
+\m{B6c_best} & 0.0843 & 1.0 & 1.0 & 0.0 & 0.0 & 0.6387 \\
 \m{B6c_guard} & 0.074 & 1.0 & 1.0 & 0.0 & 0.0 & 0.6067 \\
 \m{ELK_stateless} & 0.1998 & 0.6333 & 1.0 & 0.0 & 0.0 & 0.3847 \\
 \m{ELK_model_order} & 0.153 & 0.9722 & 1.0 & 0.0 & 0.0877 & 0.4129 \\
@@ -506,7 +508,7 @@ Method & $D_{\mathrm{pos}}$ & $R_{\mathrm{ord}}$ & $Q_{\mathrm{cr}}$ & $\Delta Q
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.96\textwidth]{figures/fig8_elk_vs_stabledot.pdf}
-\caption{Black-box StableDOT versus white-box ELK variants on E2--E4 (\texttt{elkjs} 0.12.2): median stability against median absolute crossings. Where markers coincide, their labels are merged (\m{B0} and \m{B1} on GitHub; \m{B6c_best} and \m{B6c_guard} on synthetic). Leader lines join labels to markers.}
+\caption{Black-box StableDOT versus white-box ELK variants on E2--E4 (\texttt{elkjs} 0.12.2): median stability against median absolute crossings. Where markers coincide, their labels are merged (\m{B0} and \m{B1} on GitHub; \m{B6c_best} and \m{B6c_guard} on synthetic).}
 \label{fig:elk}
 \end{figure*}
 
@@ -612,7 +614,7 @@ Situation & Use & Evidence and caveat \\
 \midrule
 Pure formatting or reordering edit (E1) & \m{B0} or \m{B6c_guard} & On GitHub E1, \m{B0} 0.9625 and \m{B6c_guard} 0.9644 mean HV. Alphabetical \m{B1} drops to 0.7530. \\
 Hand-edited DOT in Git, small structural change & \m{B6c_best} for quality; \m{B6c_guard} for fewer collapses; \m{B0} if latency matters & On E2--E4, \m{B6c_best} 0.6387 against \m{B0} 0.5751 (34W/85T/4L, $p=2.95\times10^{-7}$); the guard 0.6067, not significant ($p=0.1023$). Neither fails to render (0.0\% against 5.69\% for \m{B4}). Deployed cost is 96.3\,ms against 36.8\,ms for \m{B0}. \\
-Generated or LLM-edited DOT, several turns & \m{B6c_guard} & Cumulative drift 0.0641 against 0.1239 for \m{B0}; constraint count stays near 5. \m{B2} drifts less (0.0556) but distorts area more. \\
+Generated or LLM-edited DOT, several turns & \m{B6c_best}; \m{B6c_guard} if area distortion or constraint count matters most & Cumulative drift 0.0612 for \m{B6c_best} and 0.0641 for the guard, against 0.1239 for \m{B0}; cumulative HV 0.5507 and 0.5336 against 0.5047. The guard's cumulative order retention drops to 0.80 at turn 1 and \m{B6c_best}'s at turn 2. The guard has lower step-wise area distortion (0.0283 against 0.0373) and fewer active constraints (3.5 against 6.0). \m{B2} drifts less (0.0556) but distorts area more (0.1116). \\
 Graph with clusters & \m{B4} or \m{B6c_guard}, check the result & Clusters can still swap (\texttt{pair\_072}). Avoid \m{B4_prefilt} alone. \\
 Cannot tolerate any extra crossings & \m{B6c_guard} tier 1 & Selects the candidate with fewest excess crossings within a distortion limit of 0.35. \\
 Engine can be changed or patched & Consider ELK interactive mode & Same stability on synthetic E2--E4 but +18.5 median crossings; DOT constraints are not available. \\

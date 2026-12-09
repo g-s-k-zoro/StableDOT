@@ -29,6 +29,11 @@ Given canonicalized historical graph $G_t$, its rendered `dot` layout $L_t$, and
 6. Early escape units (allowed while calls <= 4): release `{rank=same}` on cycle-involved ranks, or on all ranks, and keep the ordering chains.
 A proposal whose constraint signature was already rendered is skipped.
 
+**Candidate ranking** (computed on the current layout; only nodes that still carry an active rank or order constraint are scored). For node `v`: `c(v)` = visible crossings on its edges; `sigma(v)` = sum over its visible edges of 2 if the edge points against rank order (`rank(dst) < rank(src)`) and 1 if it spans >= 2 ranks; `eps(v) = 1` if `v` in `N1(dG)`; `kappa(v) = 1` if `v` is on a cycle of `G_{t+1}` (Tarjan).
+- Node score: `2 c(v) + 1.5 sigma(v) + 2 eps(v) + 1.5 kappa(v)`; nodes with score 0 are dropped; sorted by (-score, name).
+- Rank score of `r`: sum over its constrained nodes of `c(v) + 1.5 sigma(v) + 2 eps(v) + 1.5 kappa(v)`, plus 2 if the current layout is distorted (`Q_area_dist >= 0.20` or `Q_ar_dist >= 0.25` or `Q_len >= 1.12` or render failed); a rank is kept if its score is > 0 or the layout is distorted; sorted by (-score, rank index).
+- `U_cross` uses the visible edge pair with the most mutual crossings (ties by edge names).
+
 **Scores** (all in [0,1]; `D_cap = 0.35`; `b0_cross` = crossings of the `B0` reference):
 - `s_pos = clip(1 - D_pos/0.35, 0, 1)`; `s_ord = R_order`; `S = 0.65 s_pos + 0.35 s_ord`.
 - `q_cross = 1/(1 + max(0, dQ_cross)/max(5, b0_cross))`; `q_geom = exp(-(Q_area_dist) - 0.5 Q_ar_dist - max(0, Q_len - 1))`; `R = 0.55 q_cross + 0.45 q_geom`.

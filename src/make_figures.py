@@ -335,7 +335,7 @@ def case_figure(key: str, pid: str, ev_name: str, pdf_dirs: Sequence[Path]) -> D
         for i, (cl, col) in enumerate(cl_colors.items()):
             axl.add_patch(Rectangle((0.02, 0.76 - 0.14 * i), 0.10, 0.09, facecolor=col, alpha=0.9, edgecolor="#111111", lw=0.6))
             axl.text(0.17, 0.805 - 0.14 * i, f"C{i + 1}", fontsize=7.4, va="center")
-        axl.text(0.0, 0.12, "In (a) the clusters run left to right.\nWatch their order in (b)–(e).", fontsize=6.9, va="center", color="#333333")
+        axl.text(0.0, 0.12, "In (a) clusters {C1, C2} lie left of\n{C3, C4}. Watch that order in (b)–(e).", fontsize=6.9, va="center", color="#333333")
     else:
         axl.text(0.0, 0.93, "Fill = position in $L_t$", fontsize=7.6, fontweight="bold", va="top")
         grad = np.linspace(0.04, 0.96, 256).reshape(1, -1)
@@ -494,21 +494,23 @@ def fig_llm(pdf_dirs: Sequence[Path]) -> None:
     turns = [0, 1, 2, 3, 4, 5]
     plot = [("B0", "B0 raw LLM", C["grey"], "--", "o", 1.3, 3.8), ("B1", "B1", C["sky"], ":", "v", 1.3, 3.8),
             ("B4", "B4", C["verm"], "-.", "D", 1.3, 3.4), ("B4_prefilt", "B4_prefilt", C["blue"], "-", "s", 1.3, 3.6),
-            ("B6a", "B6a", C["purple"], "--", "^", 1.3, 4.0), ("B6c_guard", "B6c_guard", C["green"], "-", "*", 2.0, 7.0)]
+            ("B6a", "B6a", C["purple"], "--", "^", 1.3, 4.0), ("B6c_best", "B6c_best", C["orange"], "-", "P", 2.0, 5.0),
+            ("B6c_guard", "B6c_guard", C["green"], "-", "*", 2.0, 7.0)]
     fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(7.16, 2.95), gridspec_kw={"wspace": 0.28})
     for m, lbl, col, ls, mk, lw, ms in plot:
         for ax, key, start in ((ax0, "d_pos", 0.0), (ax1, "r_order", 1.0)):
             meds, q25, q75 = [start], [start], [start]
+            raw = "B6c" if m == "B6c_best" else m  # the raw LLM records store B6c_best under "B6c" (T7 relabels it)
             for t in range(1, 6):
-                vals = [float(sc["turns"][t - 1]["methods"][m]["cum_metrics"][key]) for sc in recs
-                        if sc["turns"][t - 1]["methods"][m]["cum_metrics"].get("ok", 0.0) > 0.5
-                        and sc["turns"][t - 1]["methods"][m]["cum_metrics"].get(key) is not None]
+                vals = [float(sc["turns"][t - 1]["methods"][raw]["cum_metrics"][key]) for sc in recs
+                        if sc["turns"][t - 1]["methods"][raw]["cum_metrics"].get("ok", 0.0) > 0.5
+                        and sc["turns"][t - 1]["methods"][raw]["cum_metrics"].get(key) is not None]
                 meds.append(float(np.median(vals)))
                 q25.append(float(np.percentile(vals, 25)))
                 q75.append(float(np.percentile(vals, 75)))
-            ax.plot(turns, meds, label=lbl, color=col, linestyle=ls, marker=mk, linewidth=lw, markersize=ms, zorder=3 if m == "B6c_guard" else 2)
-            if key == "d_pos" and m in ("B0", "B6c_guard"):
-                ax.fill_between(turns, q25, q75, color=col, alpha=0.12, lw=0)
+            ax.plot(turns, meds, label=lbl, color=col, linestyle=ls, marker=mk, linewidth=lw, markersize=ms, zorder=3 if m.startswith("B6c") else 2)
+            if key == "d_pos" and m in ("B0", "B6c_best", "B6c_guard"):
+                ax.fill_between(turns, q25, q75, color=col, alpha=0.10, lw=0)
     for ax in (ax0, ax1):
         ax.axvline(3.0, color="#777777", ls=":", lw=0.9)
         ax.set_xticks(turns)
@@ -521,9 +523,9 @@ def fig_llm(pdf_dirs: Sequence[Path]) -> None:
     ax1.set_title("Cumulative order retention (higher = better)", fontsize=8.2)
     ax1.set_ylim(0.5, 1.03)
     h, l = ax0.get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=6, frameon=False, fontsize=7, handlelength=1.8, columnspacing=1.0,
+    fig.legend(h, l, loc="lower center", ncol=7, frameon=False, fontsize=7, handlelength=1.6, columnspacing=0.8,
                bbox_to_anchor=(0.5, -0.13))
-    save_fig(fig, "fig7_llm_drift_curve", None, pdf_dirs)
+    save_fig(fig, "fig7_llm_drift_curve", "fig7_llm_drift_curve.svg", pdf_dirs)
 
 
 # ------------------------------------------------------------------------------------------------
