@@ -1,0 +1,73 @@
+% Figure 2: StableDOT pipeline overview (standalone TikZ; compiled to figures/fig2_pipeline.pdf)
+% Natural width is about 6.5 in so that it is placed at text width without scaling (text stays at its set size).
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ours}{HTML}{0072B2}
+\definecolor{oursfill}{HTML}{E3F0F9}
+\definecolor{docfill}{HTML}{FBEFD5}
+\definecolor{docline}{HTML}{B07A00}
+\definecolor{bbfill}{HTML}{E6E6E6}
+\definecolor{bbline}{HTML}{555555}
+\definecolor{outfill}{HTML}{DDF1EA}
+\definecolor{outline}{HTML}{007A5A}
+\newcommand{\m}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sz}[1]{{\fontsize{6.8}{7.8}\selectfont #1}}
+\tikzset{
+  >={Stealth[length=3.4pt,width=3.2pt]},
+  blk/.style={draw=ours,fill=oursfill,rounded corners=3pt,line width=0.75pt,align=center,
+              font=\fontsize{7.6}{8.8}\selectfont,inner sep=3pt,minimum height=2.75cm,minimum width=2.15cm,text width=1.95cm},
+  doc/.style={draw=docline,fill=docfill,rounded corners=2pt,line width=0.65pt,align=center,
+              font=\fontsize{7.6}{8.8}\selectfont,inner sep=3pt,text width=2.05cm,minimum height=0.8cm},
+  arr/.style={->,line width=0.75pt,draw=black!70},
+}
+\begin{document}
+\begin{tikzpicture}
+  % inputs
+  \node[doc] (gt)  at (0, 1.0) {previous DOT\\$G_t$};
+  \node[doc] (lt)  at (0, 0.0) {its layout $L_t$\\\sz{from \m{dot -Tjson}}};
+  \node[doc] (gt1) at (0,-1.0) {edited DOT\\$G_{t+1}$};
+  % pipeline blocks
+  \node[blk] (ext) at (3.45,0) {\textbf{1~Extract}\\[3pt]\m{rank=same} groups and \m{minlen=0} order chains, read off $L_t$};
+  \node[blk] (pre) at (6.15,0) {\textbf{2~Filter}\\[1pt]\m{B4_prefilt}\\[3pt]drop nodes the edit contradicts\\[1pt]\sz{1 render}};
+  \node[blk] (rel) at (8.85,0) {\textbf{3~Relax}\\[1pt]\m{B6c}\\[3pt]release coupled constraint units\\[1pt]\sz{up to 20 renders}};
+  \node[blk] (arc) at (11.55,0) {\textbf{4~Archive}\\[1pt]\m{B6c_arch}\\[36pt]nondominated layouts};
+  \node[blk,fill=outfill,draw=outline,minimum width=2.4cm,text width=2.2cm] (sel) at (14.35,0)
+    {\textbf{5~Pick one}\\[4pt]\m{B6c_best}\\\sz{balanced}\\[5pt]\m{B6c_guard}\\\sz{avoids the\\default re-render}};
+  % pareto icon in the archive block
+  \begin{scope}[shift={(10.95,-0.55)},scale=0.78]
+    \draw[black!55,line width=0.45pt,->] (0,0) -- (1.3,0);
+    \draw[black!55,line width=0.45pt,->] (0,0) -- (0,1.0);
+    \foreach \x/\y in {0.18/0.80,0.40/0.58,0.70/0.40,1.05/0.25}{\fill[ours] (\x,\y) circle (1.6pt);}
+    \foreach \x/\y in {0.30/0.30,0.62/0.22,0.80/0.68,0.50/0.50,0.95/0.55}{\fill[black!35] (\x,\y) circle (1.1pt);}
+    \draw[ours,line width=0.45pt] (0.18,0.80) -- (0.40,0.58) -- (0.70,0.40) -- (1.05,0.25);
+  \end{scope}
+  % black-box dot
+  \node[draw=bbline,fill=bbfill,rounded corners=2.5pt,line width=0.9pt,align=center,font=\fontsize{7.6}{8.8}\selectfont,
+        minimum width=5.0cm,minimum height=0.85cm] (dotbox) at (7.5,-2.95)
+        {\m{dot}~~\sz{(black box, unchanged)}};
+  % arrows between blocks
+  \draw[arr] (gt.east)  -- ++(0.45,0) |- ([yshift=0.25cm]ext.west);
+  \draw[arr] (lt.east)  -- (ext.west);
+  \draw[arr] (gt1.east) -- ++(0.45,0) |- ([yshift=-0.25cm]ext.west);
+  \draw[arr] (ext) -- (pre);
+  \draw[arr] (pre) -- (rel);
+  \draw[arr] (rel) -- (arc);
+  \draw[arr] (arc) -- (sel);
+  % render calls
+  \draw[<->,line width=0.75pt,draw=bbline] ([xshift=0cm]pre.south) -- (pre.south |- dotbox.north);
+  \draw[->,line width=0.75pt,draw=bbline]  ([xshift=-0.35cm]rel.south) -- ([xshift=-0.35cm]rel.south |- dotbox.north);
+  \draw[->,line width=0.75pt,draw=bbline]  ([xshift=0.35cm]rel.south |- dotbox.north) -- ([xshift=0.35cm]rel.south);
+  \node[font=\fontsize{6.8}{7.8}\selectfont,text=bbline,anchor=east] at ([xshift=-0.45cm]rel.south |- 0,-2.15) {DOT text};
+  \node[font=\fontsize{6.8}{7.8}\selectfont,text=bbline,anchor=west] at ([xshift=0.45cm]rel.south |- 0,-2.15) {layout};
+  % output
+  \node[font=\fontsize{7.2}{8.4}\selectfont\bfseries,text=outline,align=center] at (14.35,-2.45) {DOT with constraints\\and its layout};
+  \draw[arr,draw=outline] (sel.south) -- ++(0,-0.38);
+  % bracket: our code
+  \draw[ours,line width=0.8pt] ([yshift=0.3cm]ext.north west) -- ++(0,0.14) -- ([yshift=0.44cm]sel.north east) -- ++(0,-0.14);
+  \node[font=\fontsize{8}{9.4}\selectfont\bfseries,text=ours,anchor=south] at ($([yshift=0.44cm]ext.north west)!0.5!([yshift=0.44cm]sel.north east)$)
+    {StableDOT: every step writes only DOT text};
+\end{tikzpicture}
+\end{document}

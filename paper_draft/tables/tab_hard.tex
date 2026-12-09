@@ -1,5 +1,5 @@
-\begin{table*}[t]
-\caption{Hard-conflict scorecard with three stability-retention cutoffs $\rho$ (50\%, 60\%, 70\% of the gain $g$ between the baseline and \m{B4}). A \emph{collapse} means the selected layout has $\Dpos$ within 0.01 and crossings within 1 of the stateless baseline (\m{B1} on synthetic, \m{B0} on GitHub). A \emph{genuine intermediate win} is a non-collapsed layout with $\Dpos\le\Dpos(\mathrm{baseline})-\rho\,g$, $\Rord\ge0.85$, and at least 40\% recovery of \m{B4}'s readability excess (criteria in Sec.~\ref{sec:setup}). The 60\% column equals the guard's internal floor and so favors \m{B6c_guard} by construction. \m{B4_prefilt} and \m{B6c_arch} are scored on the same criteria; for \m{B6c_arch} any archive point may qualify.}
+\begin{table}[tbp]
+\caption{Hard conflicts (47 synthetic pairs, 46 GitHub pairs), counts of pairs. \emph{Collapse}: the pick falls back to the stateless baseline (\m{B1} on synthetic, \m{B0} on GitHub). \emph{Win@$\rho$}: a genuine intermediate win at stability cutoff $\rho=50$, 60, or 70\% (Section~\ref{sec:setup}); for \m{B6c_arch}, any archive point may qualify. The 60\% column equals the guard's own floor, so it favors \m{B6c_guard} by construction.}
 \label{tab:hard}
 \centering\footnotesize\setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lccccccccc@{}}
@@ -9,11 +9,9 @@
 Method & collapse & win@50 & win@60 & win@70 & & collapse & win@50 & win@60 & win@70 \\
 \midrule
 \m{B4_prefilt} & -- & 12 & 12 & 9 & & -- & 0 & 0 & 0 \\
-\m{B6a} & 7 & 9 & 9 & 9 & & 26 & 1 & 1 & 1 \\
 \m{B6c_best} & 5 & 15 & 14 & 12 & & 30 & 1 & 1 & 1 \\
 \m{B6c_guard} & 4 & 18 & 18 & 13 & & 24 & 3 & 3 & 3 \\
 \m{B6c_arch} & -- & 21 & 20 & 18 & & -- & 3 & 3 & 3 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\footnotesize Counts of pairs out of 47 (synthetic) and 46 (GitHub). At 60\%: guard 18/47 (38.3\%), \m{B6c_best} 14/47 (29.8\%), \m{B4_prefilt} 12/47 (25.5\%) on synthetic; guard 3/46 (6.5\%) on GitHub.
-\end{table*}
+\end{table}

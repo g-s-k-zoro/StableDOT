@@ -1,21 +1,22 @@
-\begin{table*}[t]
-\caption{Graphviz constraint probes (from \texttt{T1\_graphviz\_semantics.csv}). Outcomes are identical on both versions except where two values are shown. rc: process exit code. For P5a and P5c, stderr also carries the warning \texttt{flat edge between adjacent nodes one of which has a record shape}.}
+\begin{table}[tbp]
+\caption{What Graphviz does with the constraint idioms. Each row is a probe graph (data: table T1 of the evidence bundle). Where one entry spans both columns, the two versions behave the same. ``rc'' is the exit code of \dotbin, and failures are in bold. With ordinary (ellipse) nodes, P5c runs without error (rc~0) on both versions. Exact error messages are in Appendix~C.1.}
 \label{tab:probes}
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l@{\hspace{6pt}}p{0.31\textwidth}p{0.26\textwidth}p{0.26\textwidth}@{}}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\newcommand{\pc}[1]{\raggedright\arraybackslash #1}
+\begin{tabular}{@{}l >{\pc}p{0.36\linewidth} >{\pc}p{0.26\linewidth} >{\pc}p{0.27\linewidth}@{}}
 \toprule
-Probe & DOT idiom & Graphviz 2.43.0 & Graphviz 14.1.2 \\
+Probe & Idiom & Graphviz 2.43.0 & Graphviz 14.1.2 \\
 \midrule
-P1 & invisible edge with \texttt{constraint=false} inside \texttt{rank=same} & ignored & ignored \\
-P2 & bare invisible edge, no \texttt{minlen} & forces vertical rank & forces vertical rank \\
-P3 & invisible edge with \texttt{minlen=0} & enforced & enforced \\
-P4a & cross-cluster \texttt{rank=same}, \texttt{newrank=false} & inverts cluster rank & crash, rc $-$11 \\
-P4b & cross-cluster \texttt{rank=same}, \texttt{newrank=true} & enforced, clean & enforced, clean \\
-P4c & inter-cluster \texttt{minlen=0} edge & ignored (nr=true); OK (nr=false) & ignored (nr=true); crash $-$11 (nr=false) \\
-P4d & intra-cluster \texttt{minlen=0} edge, \texttt{newrank=true} & enforced & enforced \\
-P5a & invisible \texttt{minlen=0} edge on unconnected record/Mrecord nodes & rc 1 (\texttt{lost a b edge}) & rc 1 (\texttt{lost a b edge}) \\
-P5b & \texttt{rank=same} on unconnected record/Mrecord nodes & rc 0 & rc 0 \\
-P5c & \texttt{rank=same} on record/Mrecord nodes joined by an edge & rc 1 (\texttt{lost a b edge}); ellipse control rc 0 & rc 1 (\texttt{lost a b edge}); ellipse control rc 0 \\
+P1 & invisible edge with \m{constraint=false} inside a \m{rank=same} group & \multicolumn{2}{l}{ignored} \\
+P2 & invisible edge without \m{minlen=0} & \multicolumn{2}{l}{endpoints forced onto different ranks} \\
+P3 & invisible edge with \m{minlen=0} & \multicolumn{2}{l}{orders the two nodes left to right} \\
+P4a & \m{rank=same} across clusters, no \m{newrank} & inverts cluster rank order & \textbf{crash (rc $-11$)} \\
+P4b & \m{rank=same} across clusters, \m{newrank=true} & \multicolumn{2}{l}{works} \\
+P4c & \m{minlen=0} edge between clusters & works without \m{newrank}; ignored with \m{newrank=true} & \textbf{crash (rc $-11$)} without \m{newrank}; ignored with \m{newrank=true} \\
+P4d & \m{minlen=0} edge inside a cluster, \m{newrank=true} & \multicolumn{2}{l}{works} \\
+P5a & \m{minlen=0} edge on record or Mrecord nodes & \multicolumn{2}{l}{\textbf{error (rc 1)}} \\
+P5b & \m{rank=same} on unconnected record nodes & \multicolumn{2}{l}{works} \\
+P5c & \m{rank=same} on record nodes joined by an edge & \multicolumn{2}{l}{\textbf{error (rc 1)}} \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}

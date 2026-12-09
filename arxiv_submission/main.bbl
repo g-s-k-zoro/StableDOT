@@ -1,102 +1,9 @@
-\begin{thebibliography}{22}
+\begin{thebibliography}{29}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
-
-\bibitem[Sugiyama et~al.(1981)Sugiyama, Tagawa, and Toda]{sugiyama1981}
-Kozo Sugiyama, Shojiro Tagawa, and Mitsuhiko Toda.
-\newblock Methods for visual understanding of hierarchical system structures.
-\newblock \emph{IEEE Transactions on Systems, Man, and Cybernetics},
-  11\penalty0 (2):\penalty0 109--125, 1981.
-\newblock \doi{10.1109/TSMC.1981.4308636}.
-
-\bibitem[Gansner et~al.(1993)Gansner, Koutsofios, North, and Vo]{gansner1993}
-Emden~R. Gansner, Eleftherios Koutsofios, Stephen~C. North, and Kiem-Phong Vo.
-\newblock A technique for drawing directed graphs.
-\newblock \emph{IEEE Transactions on Software Engineering}, 19\penalty0
-  (3):\penalty0 214--230, 1993.
-\newblock \doi{10.1109/32.221135}.
-
-\bibitem[Misue et~al.(1995)Misue, Eades, Lai, and Sugiyama]{misue1995}
-Kazuo Misue, Peter Eades, Wei Lai, and Kozo Sugiyama.
-\newblock Layout adjustment and the mental map.
-\newblock \emph{Journal of Visual Languages and Computing}, 6\penalty0
-  (2):\penalty0 183--210, 1995.
-\newblock \doi{10.1006/jvlc.1995.1010}.
-
-\bibitem[{Graphviz Authors}(2026)]{graphviznewrank}
-{Graphviz Authors}.
-\newblock Graphviz attribute documentation: \texttt{newrank}.
-\newblock \url{https://graphviz.org/docs/attrs/newrank/}, 2026.
-\newblock Accessed 2026-12.
-
-\bibitem[Zitzler and Thiele(1999)]{zitzler1999}
-Eckart Zitzler and Lothar Thiele.
-\newblock Multiobjective evolutionary algorithms: A comparative case study and
-  the strength {Pareto} approach.
-\newblock \emph{IEEE Transactions on Evolutionary Computation}, 3\penalty0
-  (4):\penalty0 257--271, 1999.
-\newblock \doi{10.1109/4235.797969}.
-
-\bibitem[Domr{\"o}s et~al.(2023{\natexlab{a}})Domr{\"o}s, von Hanxleden,
-  Sp{\"o}nemann, R{\"u}egg, and Schulze]{domros2023elk}
-S{\"o}ren Domr{\"o}s, Reinhard von Hanxleden, Miro Sp{\"o}nemann, Ulf
-  R{\"u}egg, and Christoph~Daniel Schulze.
-\newblock The {Eclipse} layout kernel, 2023{\natexlab{a}}.
-\newblock arXiv:2311.00533.
-
-\bibitem[Wilcoxon(1945)]{wilcoxon1945}
-Frank Wilcoxon.
-\newblock Individual comparisons by ranking methods.
-\newblock \emph{Biometrics Bulletin}, 1\penalty0 (6):\penalty0 80--83, 1945.
-
-\bibitem[Kerby(2014)]{kerby2014}
-Dave~S. Kerby.
-\newblock The simple difference formula: An approach to teaching nonparametric
-  correlation.
-\newblock \emph{Comprehensive Psychology}, 3\penalty0 (1), 2014.
-\newblock \doi{10.2466/11.IT.3.1}.
-
-\bibitem[Archambault and Purchase(2013)]{archambault2013}
-Daniel Archambault and Helen~C. Purchase.
-\newblock The ``map'' in the mental map: Experimental results in dynamic graph
-  drawing.
-\newblock \emph{International Journal of Human-Computer Studies}, 71\penalty0
-  (11):\penalty0 1044--1055, 2013.
-\newblock \doi{10.1016/j.ijhcs.2013.08.004}.
-
-\bibitem[Cohen et~al.(1992)Cohen, Di~Battista, Tamassia, Tollis, and
-  Bertolazzi]{cohen1992}
-Robert~F. Cohen, Giuseppe Di~Battista, Roberto Tamassia, Ioannis~G. Tollis, and
-  Paola Bertolazzi.
-\newblock A framework for dynamic graph drawing.
-\newblock In \emph{Proceedings of the 8th Annual Symposium on Computational
-  Geometry (SoCG)}, pages 261--270, 1992.
-\newblock URL
-  \url{https://cs.brown.edu/research/pubs/techreports/reports/CS-92-34.html}.
-
-\bibitem[North and Woodhull(2002)]{north2002}
-Stephen~C. North and Gordon Woodhull.
-\newblock Online hierarchical graph drawing.
-\newblock In \emph{Graph Drawing (GD 2001)}, volume 2265 of \emph{Lecture Notes
-  in Computer Science}, pages 232--246. Springer, 2002.
-\newblock \doi{10.1007/3-540-45848-4_19}.
-
-\bibitem[Diehl et~al.(2001)Diehl, G{\"o}rg, and Kerren]{diehl2001}
-Stephan Diehl, Carsten G{\"o}rg, and Andreas Kerren.
-\newblock Preserving the mental map using foresighted layout.
-\newblock In \emph{Eurographics / IEEE VGTC Symposium on Visualization
-  (VisSym)}, pages 175--184. Eurographics Association, 2001.
-\newblock \doi{10.2312/VisSym/VisSym01/175-184}.
-
-\bibitem[Beck et~al.(2014)Beck, Burch, Diehl, and Weiskopf]{beck2014}
-Fabian Beck, Michael Burch, Stephan Diehl, and Daniel Weiskopf.
-\newblock The state of the art in visualizing dynamic graphs.
-\newblock In \emph{EuroVis -- State of the Art Reports}, pages 83--103.
-  Eurographics Association, 2014.
-\newblock \doi{10.2312/eurovisstar.20141174}.
 
 \bibitem[Ellson et~al.(2002)Ellson, Gansner, Koutsofios, North, and
   Woodhull]{ellson2002}
@@ -107,12 +14,86 @@ John Ellson, Emden Gansner, Lefteris Koutsofios, Stephen~C. North, and Gordon
   in Computer Science}. Springer, 2002.
 \newblock \doi{10.1007/3-540-45848-4_57}.
 
-\bibitem[Schulze et~al.(2014)Schulze, Sp{\"o}nemann, and von
-  Hanxleden]{schulze2014}
-Christoph~Daniel Schulze, Miro Sp{\"o}nemann, and Reinhard von Hanxleden.
-\newblock Drawing layered graphs with port constraints.
-\newblock \emph{Journal of Visual Languages and Computing}, 2014.
-\newblock \doi{10.1016/j.jvlc.2013.11.005}.
+\bibitem[Gansner et~al.(1993)Gansner, Koutsofios, North, and Vo]{gansner1993}
+Emden~R. Gansner, Eleftherios Koutsofios, Stephen~C. North, and Kiem-Phong Vo.
+\newblock A technique for drawing directed graphs.
+\newblock \emph{IEEE Transactions on Software Engineering}, 19\penalty0
+  (3):\penalty0 214--230, 1993.
+\newblock \doi{10.1109/32.221135}.
+
+\bibitem[Sugiyama et~al.(1981)Sugiyama, Tagawa, and Toda]{sugiyama1981}
+Kozo Sugiyama, Shojiro Tagawa, and Mitsuhiko Toda.
+\newblock Methods for visual understanding of hierarchical system structures.
+\newblock \emph{IEEE Transactions on Systems, Man, and Cybernetics},
+  11\penalty0 (2):\penalty0 109--125, 1981.
+\newblock \doi{10.1109/TSMC.1981.4308636}.
+
+\bibitem[Misue et~al.(1995)Misue, Eades, Lai, and Sugiyama]{misue1995}
+Kazuo Misue, Peter Eades, Wei Lai, and Kozo Sugiyama.
+\newblock Layout adjustment and the mental map.
+\newblock \emph{Journal of Visual Languages and Computing}, 6\penalty0
+  (2):\penalty0 183--210, 1995.
+\newblock \doi{10.1006/jvlc.1995.1010}.
+
+\bibitem[Purchase et~al.(2007)Purchase, Hoggan, and G{\"o}rg]{purchase2007}
+Helen~C. Purchase, Eve Hoggan, and Carsten G{\"o}rg.
+\newblock How important is the ``mental map''? {A}n empirical investigation of
+  a dynamic graph layout algorithm.
+\newblock In \emph{Graph Drawing (GD 2006)}, volume 4372 of \emph{Lecture Notes
+  in Computer Science}, pages 184--195. Springer, 2007.
+\newblock \doi{10.1007/978-3-540-70904-6_19}.
+
+\bibitem[Archambault and Purchase(2013)]{archambault2013}
+Daniel Archambault and Helen~C. Purchase.
+\newblock The ``map'' in the mental map: Experimental results in dynamic graph
+  drawing.
+\newblock \emph{International Journal of Human-Computer Studies}, 71\penalty0
+  (11):\penalty0 1044--1055, 2013.
+\newblock \doi{10.1016/j.ijhcs.2013.08.004}.
+
+\bibitem[North(1996)]{north1996}
+Stephen~C. North.
+\newblock Incremental layout in {DynaDAG}.
+\newblock In \emph{Graph Drawing (GD 1995)}, volume 1027 of \emph{Lecture Notes
+  in Computer Science}, pages 409--418. Springer, 1996.
+\newblock \doi{10.1007/BFb0021824}.
+
+\bibitem[Frishman and Tal(2008)]{frishman2008}
+Yaniv Frishman and Ayellet Tal.
+\newblock Online dynamic graph drawing.
+\newblock \emph{IEEE Transactions on Visualization and Computer Graphics},
+  14\penalty0 (4):\penalty0 727--740, 2008.
+\newblock \doi{10.1109/TVCG.2008.11}.
+
+\bibitem[Bridgeman and Tamassia(2000)]{bridgeman2000}
+Stina Bridgeman and Roberto Tamassia.
+\newblock Difference metrics for interactive orthogonal graph drawing
+  algorithms.
+\newblock \emph{Journal of Graph Algorithms and Applications}, 4\penalty0
+  (3):\penalty0 47--74, 2000.
+\newblock \doi{10.7155/jgaa.00025}.
+
+\bibitem[Beck et~al.(2014)Beck, Burch, Diehl, and Weiskopf]{beck2014}
+Fabian Beck, Michael Burch, Stephan Diehl, and Daniel Weiskopf.
+\newblock The state of the art in visualizing dynamic graphs.
+\newblock In \emph{EuroVis -- State of the Art Reports}, pages 83--103.
+  Eurographics Association, 2014.
+\newblock \doi{10.2312/eurovisstar.20141174}.
+
+\bibitem[Zaman et~al.(2011)Zaman, Kalra, and St{\"u}rzlinger]{zaman2011}
+Loutfouz Zaman, Ashish Kalra, and Wolfgang St{\"u}rzlinger.
+\newblock The effect of animation, dual view, difference layers, and relative
+  re-layout in hierarchical diagram differencing.
+\newblock In \emph{Proceedings of Graphics Interface 2011}, pages 183--190.
+  Canadian Human-Computer Communications Society, 2011.
+\newblock URL \url{https://graphicsinterface.org/proceedings/gi2011/gi2011-24}.
+
+\bibitem[Domr{\"o}s et~al.(2023{\natexlab{a}})Domr{\"o}s, von Hanxleden,
+  Sp{\"o}nemann, R{\"u}egg, and Schulze]{domros2023elk}
+S{\"o}ren Domr{\"o}s, Reinhard von Hanxleden, Miro Sp{\"o}nemann, Ulf
+  R{\"u}egg, and Christoph~Daniel Schulze.
+\newblock The {Eclipse} layout kernel, 2023{\natexlab{a}}.
+\newblock arXiv:2311.00533.
 
 \bibitem[Domr{\"o}s and von Hanxleden(2022)]{domros2022}
 S{\"o}ren Domr{\"o}s and Reinhard von Hanxleden.
@@ -131,13 +112,6 @@ S{\"o}ren Domr{\"o}s, Max Riepe, and Reinhard von Hanxleden.
   (VISIGRAPP), Volume 3: IVAPP}, pages 77--88. SciTePress, 2023{\natexlab{b}}.
 \newblock \doi{10.5220/0011656700003417}.
 
-\bibitem[Domr{\"o}s and von Hanxleden(2024)]{domros2024}
-S{\"o}ren Domr{\"o}s and Reinhard von Hanxleden.
-\newblock Diagram control and model order for sugiyama layouts.
-\newblock In \emph{Diagrammatic Representation and Inference (Diagrams 2024)},
-  Lecture Notes in Computer Science, pages 76--83. Springer, 2024.
-\newblock \doi{10.1007/978-3-031-71291-3_6}.
-
 \bibitem[Zala et~al.(2024)Zala, Lin, Cho, and Bansal]{zala2023}
 Abhay Zala, Han Lin, Jaemin Cho, and Mohit Bansal.
 \newblock {DiagrammerGPT}: Generating open-domain, open-platform diagrams via
@@ -153,6 +127,21 @@ Jingxuan Wei, Cheng Tan, Qi~Chen, Gaowei Wu, Siyuan Li, Zhangyang Gao,
   text-to-diagram generation and editing.
 \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
   and Pattern Recognition (CVPR)}, pages 13315--13325, 2025.
+\newblock \doi{10.1109/CVPR52734.2025.01243}.
+
+\bibitem[Zou et~al.(2024)Zou, Cai, Zhang, and Lee]{zou2024}
+Bocheng Zou, Mu~Cai, Jianrui Zhang, and Yong~Jae Lee.
+\newblock {VGBench}: Evaluating large language models on vector graphics
+  understanding and generation.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 3647--3659, 2024.
+\newblock \doi{10.18653/v1/2024.emnlp-main.213}.
+
+\bibitem[Garg et~al.(2026)Garg, Mittal, and Gupta]{garg2026}
+Shivank Garg, Sankalp Mittal, and Manish Gupta.
+\newblock {Text2Arch}: A dataset for generating scientific architecture
+  diagrams from natural language descriptions, 2026.
+\newblock arXiv:2604.14941.
 
 \bibitem[Shbita et~al.(2025)Shbita, Ahmed, and DeLuca]{shbita2025}
 Basel Shbita, Farhan Ahmed, and Chad DeLuca.
@@ -170,5 +159,69 @@ Xiaoyan Su, Peijie Dong, Zhenheng Tang, Song Tang, Yuyao Zhai, Kaitao Lin,
   Learning (ICML)}, volume 306 of \emph{Proceedings of Machine Learning
   Research}, pages 115957--115994. PMLR, 2026.
 \newblock arXiv:2605.15677.
+
+\bibitem[{Graphviz Authors}(2026)]{graphviznewrank}
+{Graphviz Authors}.
+\newblock Graphviz attribute documentation: \texttt{newrank}.
+\newblock \url{https://graphviz.org/docs/attrs/newrank/}, 2026.
+\newblock Accessed 2026-12.
+
+\bibitem[Zitzler and Thiele(1999)]{zitzler1999}
+Eckart Zitzler and Lothar Thiele.
+\newblock Multiobjective evolutionary algorithms: A comparative case study and
+  the strength {Pareto} approach.
+\newblock \emph{IEEE Transactions on Evolutionary Computation}, 3\penalty0
+  (4):\penalty0 257--271, 1999.
+\newblock \doi{10.1109/4235.797969}.
+
+\bibitem[Wilcoxon(1945)]{wilcoxon1945}
+Frank Wilcoxon.
+\newblock Individual comparisons by ranking methods.
+\newblock \emph{Biometrics Bulletin}, 1\penalty0 (6):\penalty0 80--83, 1945.
+\newblock \doi{10.2307/3001968}.
+
+\bibitem[Kerby(2014)]{kerby2014}
+Dave~S. Kerby.
+\newblock The simple difference formula: An approach to teaching nonparametric
+  correlation.
+\newblock \emph{Comprehensive Psychology}, 3\penalty0 (1), 2014.
+\newblock \doi{10.2466/11.IT.3.1}.
+
+\bibitem[Cohen et~al.(1992)Cohen, Di~Battista, Tamassia, Tollis, and
+  Bertolazzi]{cohen1992}
+Robert~F. Cohen, Giuseppe Di~Battista, Roberto Tamassia, Ioannis~G. Tollis, and
+  Paola Bertolazzi.
+\newblock A framework for dynamic graph drawing.
+\newblock In \emph{Proceedings of the 8th Annual Symposium on Computational
+  Geometry (SoCG)}, pages 261--270, 1992.
+\newblock \doi{10.1145/142675.142728}.
+
+\bibitem[Diehl et~al.(2001)Diehl, G{\"o}rg, and Kerren]{diehl2001}
+Stephan Diehl, Carsten G{\"o}rg, and Andreas Kerren.
+\newblock Preserving the mental map using foresighted layout.
+\newblock In \emph{Eurographics / IEEE VGTC Symposium on Visualization
+  (VisSym)}, pages 175--184. Eurographics Association, 2001.
+\newblock \doi{10.2312/VisSym/VisSym01/175-184}.
+
+\bibitem[North and Woodhull(2002)]{north2002}
+Stephen~C. North and Gordon Woodhull.
+\newblock Online hierarchical graph drawing.
+\newblock In \emph{Graph Drawing (GD 2001)}, volume 2265 of \emph{Lecture Notes
+  in Computer Science}, pages 232--246. Springer, 2002.
+\newblock \doi{10.1007/3-540-45848-4_19}.
+
+\bibitem[Schulze et~al.(2014)Schulze, Sp{\"o}nemann, and von
+  Hanxleden]{schulze2014}
+Christoph~Daniel Schulze, Miro Sp{\"o}nemann, and Reinhard von Hanxleden.
+\newblock Drawing layered graphs with port constraints.
+\newblock \emph{Journal of Visual Languages and Computing}, 2014.
+\newblock \doi{10.1016/j.jvlc.2013.11.005}.
+
+\bibitem[Domr{\"o}s and von Hanxleden(2024)]{domros2024}
+S{\"o}ren Domr{\"o}s and Reinhard von Hanxleden.
+\newblock Diagram control and model order for sugiyama layouts.
+\newblock In \emph{Diagrammatic Representation and Inference (Diagrams 2024)},
+  Lecture Notes in Computer Science, pages 76--83. Springer, 2024.
+\newblock \doi{10.1007/978-3-031-71291-3_6}.
 
 \end{thebibliography}

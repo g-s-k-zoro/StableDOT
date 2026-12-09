@@ -1,0 +1,103 @@
+\section{LLM Benchmark Details}
+\label{app:llm}
+\setcounter{table}{0}\renewcommand{\thetable}{D.\arabic{table}}
+
+\subsection{Scenarios}
+There are 30 scenarios in three domains, ten per domain, and each runs five edit turns, which gives 150 transitions. The seed graphs have 12--19 nodes (median 15). The ten seeds of a domain differ in a few optional nodes.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=3pt]
+\item \emph{Cloud microservices} (12--15 nodes): three clusters (edge and auth, core services, data and messaging) with an API gateway, an order service, databases, a cache, and a message bus.
+\item \emph{ML data pipelines} (14--18 nodes): three clusters (ingestion, training, serving) from raw events to a serving API and a drift monitor.
+\item \emph{OS state machines} (14--19 nodes): a process-state graph with cycles and no clusters, plus a varying number of interrupt states.
+\end{itemize}
+
+\subsection{Model and prompts}
+The model is \m{gemini-3.5-flash-lite} at temperature 0 with thinking level \m{LOW}. The whole run used 93,456 prompt tokens and 84,535 output tokens (177,991 in total), and 2 syntax retries were needed in the whole run, over the 150 calls. The system prompt is
+{\footnotesize\begin{verbatim}
+You are a software architect editing a Graphviz digraph (.dot) diagram. Apply the user's requested
+architectural change while preserving existing node IDs for unchanged components. Output ONLY valid
+Graphviz DOT code inside a ```dot ... ``` fenced block, with no extra commentary.
+\end{verbatim}}
+In every turn the model receives its own previous output (the seed in turn 1) and the instruction in the form
+{\footnotesize\begin{verbatim}
+Current Graphviz DOT file:
+```dot
+<current DOT>
+```
+
+Requested edit:
+<instruction>
+\end{verbatim}}
+If the answer has no \DOT block, does not parse, or does not render, the same message is sent again with a note that gives the error and asks for a fix, at most twice. The model's chain of outputs is shared by all methods: each method reads constraints off its own previous layout and applies them to the new graph, and \m{B0} is the model's output as written.
+
+\subsection{Turn types and instructions}
+\begin{table}[t]
+\caption{The five turn types and their instructions. Placeholders are filled per domain as shown. Edit classes over the 150 transitions: E4 105, E1 39, E2 6.}
+\label{tab:llmprompts}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\newcommand{\pc}[1]{\raggedright\arraybackslash #1}
+\begin{tabular}{@{}>{\pc}p{0.1\linewidth} >{\pc}p{0.27\linewidth} >{\pc}p{0.27\linewidth} >{\pc}p{0.27\linewidth}@{}}
+\toprule
+Turn & Cloud microservices & ML data pipelines & OS state machines \\
+\midrule
+1 & Add a new component 'rate\_limiter' connected between 'api\_gw' and 'order\_svc' (and add a monitoring edge from 'rate\_limiter' to 'metrics\_db'). & Add a new component 'feature\_store' connected between 'feat\_extract' and 'trainer' (and add a monitoring edge from 'feature\_store' to 'drift\_mon'). & Add a new component 'THROTTLED' connected between 'READY' and 'RUNNABLE' (and add a monitoring edge from 'THROTTLED' to 'CLEANUP'). \\
+2 & Clean up and standardize the formatting, indentation, and styling of the DOT file for readability without changing the logical nodes or edges. & Clean up and standardize the formatting, indentation, and styling of the DOT file for readability without changing the logical nodes or edges. & Clean up and standardize the formatting, indentation, and styling of the DOT file for readability without changing the logical nodes or edges. \\
+3 & Add a feedback/retry edge from 'notify\_svc' back to 'order\_svc' to handle transient failures. & Add a feedback/retry edge from 'drift\_mon' back to 'train\_split' to handle transient failures. & Add a feedback/retry edge from 'CLEANUP' back to 'IDLE' to handle transient failures. \\
+4 & Move component 'notify\_svc' into 'cluster\_data' (or reorganize grouping if unclustered) to reflect updated service ownership. & Move component 'model\_reg' into 'cluster\_serve' (or reorganize grouping if unclustered) to reflect updated service ownership. & Move component 'WAIT\_LOCK' into 'cluster\_wait' (or reorganize grouping if unclustered) to reflect updated service ownership. \\
+5 & Remove deprecated component 'cdn' and reroute any incoming/outgoing dependencies directly around it. & Remove deprecated component 'dedup' and reroute any incoming/outgoing dependencies directly around it. & Remove deprecated component 'BOOT' and reroute any incoming/outgoing dependencies directly around it. \\
+\bottomrule
+\end{tabular}
+\end{table}
+The turn types are, in order, \m{T1_add}, \m{T2_refactor}, \m{T3_feedback}, \m{T4_cluster_move}, \m{T5_deprecate}. Turn 2 asks for formatting only, so the graph stays isomorphic (E1), and turn 3 is the first to add a labelled edge.
+
+\subsection{Example transcripts}
+We chose three examples by fixed rules. Each shows the instruction, the lines the model changed, and the measures of five methods for that turn (step: from the previous turn; cumulative: from the first diagram).
+\paragraph{A formatting request that moves the raw layout.} Scenario \m{llm_seq_21} (os state machine), turn 2 (\m{T2_refactor}). The instruction was: ``Clean up and standardize the formatting, indentation, and styling of the DOT file for readability without changing the logical nodes or edges.''. Rule: the formatting turn with the largest step drift of \m{B0}. The nodes and edges are unchanged (edit class E1), but the model rewrote the node lines and dropped the default node attributes, as the first lines of the diff show. \m{B1} renders a canonical ordering of the same nodes and edges, so its drift here comes from the changed attributes and not from the topology. No method keeps the layout in this turn. The model's output differs from its input in 56 lines; the first 8 are:
+{\footnotesize\begin{verbatim}
+-  node [shape=box, fontsize=10];
+-  INIT [label=INIT];
+-  BOOT [label=BOOT];
+-  IDLE [label=IDLE];
+-  READY [label=READY];
+-  THROTTLED [label=THROTTLED];
+-  RUNNABLE [label=RUNNABLE];
+-  RUNNING [label=RUNNING];
+\end{verbatim}}
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lrrrr@{}}\toprule
+ & step $\Dpos$ & step $\Rord$ & cumulative $\Dpos$ & cumulative $\Rord$ \\\midrule
+\m{B0} & 0.267 & 0.308 & 0.277 & 0.385 \\
+\m{B1} & 0.284 & 0.692 & 0.263 & 0.385 \\
+\m{B4} & 0.285 & 1.000 & 0.263 & 1.000 \\
+\m{B6c_best} & 0.284 & 0.769 & 0.263 & 0.462 \\
+\m{B6c_guard} & 0.284 & 0.692 & 0.263 & 0.385 \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{The label effect at turn 3.} Scenario \m{llm_seq_01} (cloud microservices), turn 3 (\m{T3_feedback}). The instruction was: ``Add a feedback/retry edge from 'notify\_svc' back to 'order\_svc' to handle transient failures.''. Rule: the cloud scenario in which the cumulative drift of \m{B0} falls most from turn 2 to turn 3. The new edge carries a label, which switches Graphviz to a different layout mode (Section~\ref{sec:llm}). The model's output differs from its input in 1 lines:
+{\footnotesize\begin{verbatim}
++    notify_svc -> order_svc [constraint=false, style=dashed, label="retry"];
+\end{verbatim}}
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lrrrr@{}}\toprule
+ & step $\Dpos$ & step $\Rord$ & cumulative $\Dpos$ & cumulative $\Rord$ \\\midrule
+\m{B0} & 0.166 & 0.500 & 0.069 & 0.750 \\
+\m{B1} & 0.030 & 1.000 & 0.211 & 0.750 \\
+\m{B4} & 0.072 & 1.000 & 0.210 & 0.750 \\
+\m{B6c_best} & 0.030 & 1.000 & 0.211 & 0.750 \\
+\m{B6c_guard} & 0.030 & 1.000 & 0.211 & 0.750 \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{The guard's order loss at turn 1.} Scenario \m{llm_seq_25} (os state machine), turn 1 (\m{T1_add}). The instruction was: ``Add a new component 'THROTTLED' connected between 'READY' and 'RUNNABLE' (and add a monitoring edge from 'THROTTLED' to 'CLEANUP').''. Rule: among the scenarios where \m{B6c_guard} keeps less than all order at turn 1 and \m{B6c_best} keeps all of it, the one with the most same-rank pairs. The model's output differs from its input in 8 lines:
+{\footnotesize\begin{verbatim}
++  THROTTLED [label=THROTTLED];
+-  CLEANUP [label=CLEANUP];
++  CLEANUP [label=
++CLEANUP];
+-  READY -> RUNNABLE;
++  READY -> THROTTLED;
++  THROTTLED -> RUNNABLE;
++  THROTTLED -> CLEANUP;
+\end{verbatim}}
+\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lrrrr@{}}\toprule
+ & step $\Dpos$ & step $\Rord$ & cumulative $\Dpos$ & cumulative $\Rord$ \\\midrule
+\m{B0} & 0.254 & 0.538 & 0.254 & 0.538 \\
+\m{B1} & 0.199 & 0.590 & 0.199 & 0.590 \\
+\m{B4} & 0.122 & 1.000 & 0.122 & 1.000 \\
+\m{B6c_best} & 0.028 & 1.000 & 0.028 & 1.000 \\
+\m{B6c_guard} & 0.045 & 0.974 & 0.045 & 0.974 \\
+\bottomrule\end{tabular}\end{center}

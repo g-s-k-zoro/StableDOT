@@ -1,26 +1,27 @@
 \begin{table}[t]
-\caption{Synthetic suite, edit classes E2--E4 ($n=90$ pairs, Graphviz 14.1.2). Upper block: single operating points (median over pairs unless noted). Lower block: nondominated archives, scored by the mean normalized 4D hypervolume of the archive.}
+\caption{Synthetic suite, edit classes E2--E4 ($n=90$, Graphviz 14.1.2; data: T2 and T3). Upper block: single layouts, medians over pairs. Lower block: nondominated archives. HV is the mean normalized hypervolume over the 90 pairs and HV$_{\mathrm{hc}}$ over the 47 hard conflicts; ``--'' means not computed.}
 \label{tab:synth}
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrrrr@{}}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-Method & $D_{\mathrm{pos}}$ & $R_{\mathrm{ord}}$ & $\Delta Q_{\mathrm{cr}}$ & $Q_{\mathrm{area}}^{\mathrm{d}}$ & HV & HV$_{\mathrm{hc}}$ \\
+Method & $\Dpos$ & $\Rrank$ & $\Rord$ & $\dQcr$ & $\Qad$ & calls & HV & HV$_{\mathrm{hc}}$ \\
 \midrule
-\m{B0} & 0.2018 & 0.6231 & 0.0 & 0.0 & 0.3381 & -- \\
-\m{B1} & 0.1707 & 0.7247 & 0.0 & 0.0352 & 0.3196 & 0.1878 \\
-\m{B2} & 0.0689 & 1.0 & 2.0 & 0.0721 & 0.4884 & -- \\
-\m{B3} & 0.1414 & 0.816 & 1.0 & 0.1466 & 0.3224 & -- \\
-\m{B4} & 0.0541 & 1.0 & 3.0 & 0.1455 & 0.4671 & 0.3503 \\
-\m{B4_prefilt} & 0.0905 & 0.9606 & 1.0 & 0.0732 & 0.4339 & 0.3673 \\
-\m{B6a} & 0.0598 & 0.9921 & 0.0 & 0.0708 & 0.5334 & -- \\
-\m{B6b} & 0.1157 & 0.8639 & 0.0 & 0.0688 & 0.4082 & -- \\
-\m{B6c_best} & 0.0594 & 0.9878 & 0.0 & 0.0287 & 0.592 & 0.4922 \\
-\m{B6c_guard} & 0.0645 & 0.982 & 0.0 & 0.0522 & 0.549 & 0.4574 \\
+\m{B0} & 0.2018 & 0.9652 & 0.6231 & 0.0 & 0.0 & 1.0 & 0.3381 & 0.2930 \\
+\m{B1} & 0.1707 & 0.9759 & 0.7247 & 0.0 & 0.0352 & 1.0 & 0.3196 & 0.1878 \\
+\m{B2} & 0.0689 & 0.9985 & 1.0 & 2.0 & 0.0721 & 1.0 & 0.4884 & -- \\
+\m{B3} & 0.1414 & 1.0 & 0.816 & 1.0 & 0.1466 & 1.0 & 0.3224 & -- \\
+\m{B4} & 0.0541 & 1.0 & 1.0 & 3.0 & 0.1455 & 1.0 & 0.4671 & 0.3503 \\
+\m{B4_prefilt} & 0.0905 & 0.972 & 0.9606 & 1.0 & 0.0732 & 1.0 & 0.4339 & 0.3673 \\
+\m{B6a} & 0.0598 & 1.0 & 0.9921 & 0.0 & 0.0708 & 7.0 & 0.5334 & -- \\
+\m{B6b} & 0.1157 & 0.9985 & 0.8639 & 0.0 & 0.0688 & 12.0 & 0.4082 & -- \\
+\m{B6c_best} & 0.0594 & 1.0 & 0.9878 & 0.0 & 0.0287 & 12.0 & 0.592 & 0.4922 \\
+\m{B6c_guard} & 0.0645 & 1.0 & 0.982 & 0.0 & 0.0522 & 12.0 & 0.549 & 0.4574 \\
 \midrule
-\m{Static3} & -- & -- & -- & -- & 0.5980 & 0.4911 \\
-\m{B6a_arch} & -- & -- & -- & -- & 0.585 & 0.4867 \\
-\m{B6c_arch} & -- & -- & -- & -- & 0.6445 & 0.5543 \\
+\m{Static3} & -- & -- & -- & -- & -- & -- & 0.5980 & 0.4911 \\
+\m{B6a_arch} & -- & -- & -- & -- & -- & 7.0 & 0.5850 & 0.4867 \\
+\m{B6c_arch} & -- & -- & -- & -- & -- & 12.0 & 0.6445 & 0.5543 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\footnotesize $R_{\mathrm{ord}}$: same-rank order retention. $\Delta Q_{\mathrm{cr}}$: extra visible crossings vs.\ \m{B0}. $Q_{\mathrm{area}}^{\mathrm{d}}=|\log_2 Q_{\mathrm{area}}|$. HV: mean over the 90 pairs; HV$_{\mathrm{hc}}$: mean over the 47 hard-conflict pairs. \m{Static3} is the archive of \m{B1}, \m{B4}, \m{B4_prefilt}. Call counts are in Table~\ref{tab:runtime}.
+\par\smallskip\footnotesize $\Rrank$: rank retention; $\Rord$: order retention. $\dQcr$: extra visible crossings relative to \m{B0}. $\Qad=|\log_2\Qarea|$. Calls: median \dotbin renders of the search. \m{Static3} is the archive of \m{B1}, \m{B4}, and \m{B4_prefilt}.
+
 \end{table}

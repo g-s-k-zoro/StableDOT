@@ -1,30 +1,51 @@
 \begin{table}[t]
-\caption{Sensitivity of the synthetic E2--E4 results ($n=90$) to the fixed constants, from deterministic re-scoring of saved archives. Upper block: mean HV under four drift mappings; archive values are lower bounds under non-default mappings. Lower block: the guard's floor and distortion limit, on the 47 hard conflicts (collapse count, and wins at cutoffs 50/60/70\%).}
+\caption{Sensitivity of the synthetic E2--E4 results ($n=90$) to the drift mapping, by deterministic re-scoring of the saved archives (data: T10). Mean HV under four mappings; archive values are lower bounds under non-default mappings.}
 \label{tab:sens}
-\centering\footnotesize\setlength{\tabcolsep}{2pt}
-{\scriptsize
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Drift mapping & \m{B1} & \m{B4} & \m{B6c_best} & \m{B6c_guard} & \m{Static3} & \m{B6c_arch} \\
 \midrule
 scale 0.25 & 0.2417 & 0.4254 & 0.5317 & 0.4916 & 0.5345 & 0.5806 \\
-scale 0.35 (default) & 0.3196 & 0.4671 & 0.5920 & 0.5490 & 0.5980 & 0.6445 \\
-scale 0.50 & 0.3803 & 0.4990 & 0.6374 & 0.5923 & 0.6467 & 0.6932 \\
-$\exp(-D_{\mathrm{pos}}/0.20)$ & 0.2816 & 0.4223 & 0.5322 & 0.4907 & 0.5406 & 0.5834 \\
-\bottomrule
-\end{tabular}}
-
-\medskip
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-\m{B6c_guard} setting & mean HV & collapse & wins@50/60/70 \\
-\midrule
-floor $0.50\,g$ & 0.5483 & 4/47 & 19 / 17 / 12 \\
-floor $0.60\,g$ (default) & 0.5490 & 4/47 & 18 / 18 / 13 \\
-floor $0.70\,g$ & 0.5497 & 4/47 & 16 / 16 / 16 \\
-limit $0.25$ & 0.5489 & 4/47 & 18 / 18 / 13 \\
-limit $0.35$ (default) & 0.5490 & 4/47 & 18 / 18 / 13 \\
-limit $0.45$ & 0.5493 & 4/47 & 18 / 18 / 13 \\
+scale 0.35 (default) & 0.3196 & 0.4671 & 0.592 & 0.549 & 0.598 & 0.6445 \\
+scale 0.50 & 0.3803 & 0.499 & 0.6374 & 0.5923 & 0.6467 & 0.6932 \\
+$\exp(-\Dpos/0.20)$ & 0.2816 & 0.4223 & 0.5322 & 0.4907 & 0.5406 & 0.5834 \\
 \bottomrule
 \end{tabular}
+
+\end{table}
+
+\begin{table}[t]
+\caption{Sensitivity of \m{B6c_guard} to its stability floor and distortion limit on the 47 synthetic hard conflicts (data: T10). Collapse: pairs where the pick falls back to \m{B1}. Wins@50/60/70: genuine intermediate wins at the three cutoffs.}
+\label{tab:sens2}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Setting & mean HV (all 90) & collapse & wins@50/60/70 \\
+\midrule
+floor $0.50\,g$ & 0.5483 & 4/47 & 19 / 17 / 12 \\
+floor $0.60\,g$ (default) & 0.549 & 4/47 & 18 / 18 / 13 \\
+floor $0.70\,g$ & 0.5497 & 4/47 & 16 / 16 / 16 \\
+limit 0.25 & 0.5489 & 4/47 & 18 / 18 / 13 \\
+limit 0.35 (default) & 0.549 & 4/47 & 18 / 18 / 13 \\
+limit 0.45 & 0.5493 & 4/47 & 18 / 18 / 13 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[t]
+\caption{Percentage of the 90 synthetic E2--E4 pairs on which a method's hypervolume is zero, because $\spos=0$ (drift at or above the scale), by drift scale (data: T10).}
+\label{tab:cliff}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Scale & \m{B0} & \m{B1} & \m{B2} & \m{B3} & \m{B4} & \m{B4_prefilt} & \m{B6a} & \m{B6c_best} & \m{B6c_guard} \\
+\midrule
+scale 0.25 & 20.0 & 23.3 & 3.3 & 15.6 & 1.1 & 11.1 & 2.2 & 2.2 & 2.2 \\
+scale 0.35 (default) & 0.0 & 2.2 & 0.0 & 2.2 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+scale 0.50 & 0.0 & 2.2 & 0.0 & 2.2 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+
 \end{table}

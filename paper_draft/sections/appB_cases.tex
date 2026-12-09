@@ -1,0 +1,39 @@
+\section{Case Studies}
+\label{app:cases}
+\setcounter{figure}{0}\renewcommand{\thefigure}{B.\arabic{figure}}
+Four synthetic pairs show how the picks behave on larger graphs, and the last subsection describes how the example of Figure~\ref{fig:teaser} was found. In each case figure, panels (a)--(e) are the previous layout $L_t$, \m{B1}, \m{B4}, \m{B4_prefilt}, and \m{B6c_guard}. A node keeps one fill color in every panel, set by its left-to-right position in $L_t$, and nodes that are new in $G_{t+1}$ are grey with a dashed outline. Node labels are omitted.
+
+\subsection{A cyclic graph: \m{pair_052}}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/case052.pdf}
+\caption{\m{pair_052} (cyclic, E4; 30 nodes, 52 edges). Canonical rendering (b) shifts nodes substantially and keeps only part of the old order; static pinning (c) restores the order but adds many crossings; \m{B6c_guard} (e) lies between the two.}
+\label{fig:case052}
+\end{figure}
+
+\subsection{A non-collapsed pick: \m{pair_102}}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/case102.pdf}
+\caption{\m{pair_102} (symmetric, E2). \m{B6c_guard} (e) finds a layout that is neither the canonical rendering (b) nor full pinning (c).}
+\label{fig:case102}
+\end{figure}
+
+\subsection{Pinning flattens the drawing: \m{pair_024}}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/case024.pdf}
+\caption{\m{pair_024} (DAG, E4). Full pinning (c) flattens the drawing (area distortion above 1), and releasing \m{rank=same} on selected ranks removes the flattening in \m{B6c_guard} (e).}
+\label{fig:case024}
+\end{figure}
+
+\subsection{A failure: \m{pair_072}}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/case072.pdf}
+\caption{Failure case \m{pair_072} (compound, E2: the edit adds nodes). The layout of \m{B6c_guard} (e) equals the canonical one (b), and the clusters swap sides under every method that cannot constrain the order between clusters. Compare the horizontal order of the clusters in (a) with that in (b)--(e). Each cluster has one fill and box color in every panel.}
+\label{fig:case072}
+\end{figure}
+
+\subsection{How the example of Figure~\ref{fig:teaser} was found}
+We enumerated one-line edits of two small service graphs of 7 and 8 nodes: one added edge between any two of the 8 nodes (40 edits), or one new node attached by one edge (11 edits), which gives 51 edits. For each edit we wrote the old file with 13 declaration orders (the written order and 12 shuffles) and inserted the new line at the start, the middle, or the end, which gives $51\times13\times3=1{,}989$ variants. We rendered \m{B0}, \m{B1}, \m{B4}, and \m{B6c_guard} for each with Graphviz 14.1.2. The selection rule was: \m{B0} keeps at most 60\% of the same-row pairs in order and drifts by at least 0.10; \m{B4} adds at least one crossing; and \m{B6c_guard} keeps at least 99\% of the pairs in order, adds no crossing, and drifts by less than 0.6 times the drift of \m{B0}. In 407 variants default \dotbin flipped the order and moved nodes (first two conditions on \m{B0}). Static pinning fixed it cleanly in 196 of these (order kept, no extra crossing, area distortion below 0.1) and added at least one crossing in 145. Exactly one variant met the whole rule, and it is the one in Figure~\ref{fig:teaser}. The figure therefore shows that the problem exists, and it does not show how often pinning fails.

@@ -1,10 +1,10 @@
 \begin{table}[t]
-\caption{Black-box Graphviz 14.1.2 versus white-box \texttt{elkjs} 0.12.2, E2--E4 (medians; HV is a mean). $Q_{\mathrm{cr}}$ is the absolute number of visible crossings. $\Delta Q_{\mathrm{cr}}$ and $Q_{\mathrm{area}}^{\mathrm{d}}$ are relative to each engine's own stateless run (\m{B0} or \m{ELK_stateless}).}
+\caption{Black-box Graphviz 14.1.2 against white-box \m{elkjs} 0.12.2, E2--E4 (data: T8; medians, HV is a mean). $\Qcr$ is the absolute number of visible crossings. $\dQcr$ and $\Qad$ are relative to each engine's own stateless run (\m{B0} or \m{ELK_stateless}), as is the drift to each engine's own previous layout. ELK runs without the \DOT constraint attributes (Appendix~E).}
 \label{tab:elk}
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Method & $D_{\mathrm{pos}}$ & $R_{\mathrm{ord}}$ & $Q_{\mathrm{cr}}$ & $\Delta Q_{\mathrm{cr}}$ & $Q_{\mathrm{area}}^{\mathrm{d}}$ & HV \\
+Method & $\Dpos$ & $\Rord$ & $\Qcr$ & $\dQcr$ & $\Qad$ & HV \\
 \midrule
 \multicolumn{7}{@{}l}{\emph{Synthetic ($n=90$)}} \\
 \m{B0} & 0.2018 & 0.6231 & 40.5 & 0.0 & 0.0 & 0.3381 \\
@@ -25,4 +25,5 @@ Method & $D_{\mathrm{pos}}$ & $R_{\mathrm{ord}}$ & $Q_{\mathrm{cr}}$ & $\Delta Q
 \m{ELK_interactive} & 0.1087 & 1.0 & 13.0 & 8.0 & 0.4386 & 0.1364 \\
 \bottomrule
 \end{tabular}
+
 \end{table}
