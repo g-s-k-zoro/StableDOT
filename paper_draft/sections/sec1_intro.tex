@@ -1,0 +1,23 @@
+\section{Introduction}
+\label{sec:intro}
+Teams increasingly keep architecture and dependency diagrams as text, usually Graphviz DOT, and review them as ordinary diffs in Git. Large language models now edit these files too, often over several turns. A one-line edit is easy to read in the DOT diff. The re-rendered picture is another matter. The layered layout engine behind \texttt{dot} \citep{sugiyama1981,gansner1993} is stateless: it sees only the new graph. A small edit can therefore reorder nodes within ranks, swap whole subtrees, or stretch the drawing, even when most of the graph did not change. Readers lose the spatial memory they built from the previous version, which graph-drawing research calls the \emph{mental map} \citep{misue1995}.
+
+Figure~\ref{fig:flagship} shows the effect on a cyclic graph with 30 nodes. Canonical rendering (\m{B1}) shifts nodes substantially ($D_{\mathrm{pos}}=0.257$) and keeps only part of the old left-to-right order ($R_{\mathrm{ord}}=0.29$). Pinning every previous position with static constraints (\m{B4}) restores the order, but the drawing now has 74 visible crossings instead of 30. The selector we propose, \m{B6c_guard}, lands between the two: 28 crossings and $R_{\mathrm{ord}}=0.84$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/case052.pdf}
+\caption{Synthetic pair \texttt{pair\_052} (cyclic, edit class E4; 30 nodes, 52 edges). (a) Previous layout $L_t$. (b) Canonical rendering \m{B1}. (c) Static constraints \m{B4}. (d) One-shot pre-filtered constraints \m{B4_prefilt}. (e) \m{B6c_guard}. Each node keeps one fill color, set by its left-to-right position in $L_t$, in every panel; nodes that are new in $G_{t+1}$ are grey with a dashed outline. Node labels are omitted, and the metrics under each panel are defined in Sec.~\ref{sec:metrics}.}
+\label{fig:flagship}
+\end{figure*}
+
+We study this problem under a strict rule: the layout engine is a black box, and the only control we have is what DOT itself offers. That means \texttt{rank=same} groups, invisible zero-length edges that order nodes within a rank, and cluster scoping. No engine patch, no coordinates passed in. This is the realistic setting for CI pipelines, documentation generators, and LLM tool use, where the renderer is whatever binary is installed. The research question is: \emph{how much layout continuity can native DOT constraints recover, at what cost in readability, and when does extra search pay off?}
+
+\textbf{Contributions.}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}\setlength{\parsep}{0pt}
+\item \textbf{Constraint semantics.} We probe how Graphviz 2.43.0 and 14.1.2 treat the constraint idioms and find two hard failures: \texttt{shape=record} nodes make flat edges exit with code~1 (also when \texttt{rank=same} puts two connected record nodes on one rank), and cross-cluster \texttt{rank=same} without \texttt{newrank=true} crashes 14.1.2 with a segmentation fault (Sec.~\ref{sec:background}).
+\item \textbf{StableDOT.} We give safe constraint-emission rules, a one-call structural pre-filter (\m{B4_prefilt}), and a coupled conflict-unit relaxation (\m{B6c}) that uses at most 20 renderer calls and returns a nondominated archive. Two selectors read that archive and give two operating points: a balanced pick (\m{B6c_best}) and a three-tier guarded pick (\m{B6c_guard}) (Sec.~\ref{sec:method}).
+\item \textbf{Evidence on three workloads plus a reference engine.} We evaluate 120 synthetic edit pairs, 201 commit pairs from 43 GitHub repositories, 150 multi-turn LLM edits, and the white-box ELK Layered engine, using a normalized four-objective hypervolume with paired statistics, bootstrap intervals for nested comparisons, and a sensitivity check of the fixed thresholds (Sec.~\ref{sec:setup}--\ref{sec:results}).
+\item \textbf{Honest limits.} The benefit depends strongly on the workload and on the operating point. On synthetic and LLM edits, StableDOT helps. On real commits, where the stateless layout is already close to the previous one, \m{B6c_best} still gains in hypervolume, but \m{B6c_guard} mostly acts as risk control. We also report what failed and where the approach cannot work (Sec.~\ref{sec:limits}).
+\end{itemize}
+All claims concern geometric continuity and static readability proxies. We ran no user study and make no claim about human comprehension. Code and the corpus manifest: \url{https://github.com/g-s-k-zoro/StableDOT}.

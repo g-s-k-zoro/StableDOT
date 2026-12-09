@@ -28,6 +28,7 @@ import numpy as np
 from benchmark_gen import EDIT_CLASSES, TOPOLOGIES
 from dot_io import parse_dot, serialize_dot
 from evaluate import _stats_summary, _wilcoxon_paired, compute_hv_4d
+from extra_stats import CUTOFFS, METHOD_KEYS_INTER, intermediate_cutoff_counts, nested_summary
 from evaluate_v2 import (
     NORM_HV_REF,
     _beats_prefilt,
@@ -245,8 +246,15 @@ def analyze_results(results: List[Dict]) -> Dict:
         if arch_bpf:
             hc["b6c_arch_beats_pf"] += 1
 
+    cut = intermediate_cutoff_counts(hard_cases, "B1", "B6c", prefilt_collapse_check=False)
+    legacy = {"b4_prefilt": hc["prefilt_solved"], "b6a": hc["b6a_inter_win"], "b6c_best": hc["b6c_best_inter_win"],
+              "b6c_guard": hc["b6c_guard_inter_win"], "b6c_arch": hc["b6c_arch_inter_win"]}
+    assert cut[0.60] == legacy, ("0.60 cutoff does not reproduce legacy counts", cut[0.60], legacy)
+    hc["inter_cutoffs"] = {f"{k:.2f}": v for k, v in cut.items()}
+
     paired = {}
     for scope_name, subset in [("E2-E4", e24), ("HardConflicts", hard_cases)]:
+        hv_b0 = [float(r["methods"]["B0"]["hv_single"]) for r in subset]
         hv_b1 = [float(r["methods"]["B1"]["hv_single"]) for r in subset]
         hv_b4 = [float(r["methods"]["B4"]["hv_single"]) for r in subset]
         hv_pf = [float(r["methods"]["B4_prefilt"]["hv_single"]) for r in subset]
@@ -275,6 +283,7 @@ def analyze_results(results: List[Dict]) -> Dict:
 
         paired[scope_name] = {
             "hv_means": {
+                "B0": float(np.mean(hv_b0)),
                 "B1": float(np.mean(hv_b1)),
                 "B4": float(np.mean(hv_b4)),
                 "B4_prefilt": float(np.mean(hv_pf)),
@@ -285,6 +294,7 @@ def analyze_results(results: List[Dict]) -> Dict:
                 "B6c_arch": float(np.mean(hv_b6c_a)),
             },
             "hv_medians": {
+                "B0": float(np.median(hv_b0)),
                 "B1": float(np.median(hv_b1)),
                 "B4": float(np.median(hv_b4)),
                 "B4_prefilt": float(np.median(hv_pf)),
@@ -296,14 +306,24 @@ def analyze_results(results: List[Dict]) -> Dict:
             },
             "hv_tests": {
                 "B4_prefilt_vs_B4": _wilcoxon_paired(hv_pf, hv_b4, True),
+                "B6c_best_vs_B0": _wilcoxon_paired(hv_b6c_b, hv_b0, True),
+                "B6c_best_vs_B4": _wilcoxon_paired(hv_b6c_b, hv_b4, True),
+                "B6c_best_vs_B4_prefilt": _wilcoxon_paired(hv_b6c_b, hv_pf, True),
+                "B6c_guard_vs_B0": _wilcoxon_paired(hv_b6c_g, hv_b0, True),
                 "B6c_guard_vs_B4": _wilcoxon_paired(hv_b6c_g, hv_b4, True),
                 "B6c_guard_vs_B4_prefilt": _wilcoxon_paired(hv_b6c_g, hv_pf, True),
                 "B6c_guard_vs_B6c_best": _wilcoxon_paired(hv_b6c_g, hv_b6c_b, True),
-                "B6c_arch_vs_Static3": _wilcoxon_paired(hv_b6c_a, hv_s3, True),
                 "B6c_arch_vs_B6a_arch": _wilcoxon_paired(hv_b6c_a, hv_b6a_a, True),
+            },
+            "nested": {
+                "B6c_arch_vs_Static3": nested_summary(hv_b6c_a, hv_s3),
             },
             "metric_tests": {
                 "B4_prefilt_vs_B4": _pm("B4_prefilt", "B4"),
+                "B6c_best_vs_B0": _pm("B6c", "B0"),
+                "B6c_best_vs_B4": _pm("B6c", "B4"),
+                "B6c_best_vs_B4_prefilt": _pm("B6c", "B4_prefilt"),
+                "B6c_guard_vs_B0": _pm("B6c_guard", "B0"),
                 "B6c_guard_vs_B4": _pm("B6c_guard", "B4"),
                 "B6c_guard_vs_B4_prefilt": _pm("B6c_guard", "B4_prefilt"),
             },
@@ -504,6 +524,52 @@ def write_pareto_svg(summary_141: Dict, out_svg: Path) -> None:
     plt.close(fig)
 
 
+def _write_t3(tables_dir: Path, sum141: Dict, sum243: Dict) -> None:
+    """T3: HV means, Wilcoxon tests (non-nested comparisons only), nested-archive bootstrap, multi-cutoff wins."""
+    with (tables_dir / "T3_synthetic_stats_hv.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["gv_version", "scope", "category", "comparison_or_metric", "value_or_wtl", "med_diff", "rank_biserial", "p_value", "ci95_lo", "ci95_hi"])
+        for gv_lbl, sm in [("14.1.2", sum141), ("2.43.0", sum243)]:
+            hc = sm["hard_conflicts"]
+            nh = max(1, hc["total_hard"])
+            w.writerow([gv_lbl, "HardConflicts", "anti_collapse", "hard_conflict_count", f"{hc['total_hard']}/{hc['total_e24']}", "", "", "", "", ""])
+            for mk, cnt in [
+                ("b6a_collapse_to_B1", hc["b6a_collapse"]),
+                ("b6c_best_collapse_to_B1", hc["b6c_best_collapse"]),
+                ("b6c_guard_collapse_to_B1", hc["b6c_guard_collapse"]),
+                ("b4_prefilt_inter_win", hc["prefilt_solved"]),
+                ("b6a_inter_win", hc["b6a_inter_win"]),
+                ("b6c_best_inter_win", hc["b6c_best_inter_win"]),
+                ("b6c_guard_inter_win", hc["b6c_guard_inter_win"]),
+                ("b6c_guard_beats_prefilt", hc["b6c_guard_beats_pf"]),
+                ("b6c_arch_inter_win", hc["b6c_arch_inter_win"]),
+                ("b6c_arch_beats_prefilt", hc["b6c_arch_beats_pf"]),
+            ]:
+                w.writerow([gv_lbl, "HardConflicts", "anti_collapse", mk, f"{cnt}/{nh} ({100*cnt/nh:.1f}%)", "", "", "", "", ""])
+            w.writerow([gv_lbl, "HardConflicts", "guard_tiers", "tier1/tier2/tier3", f"{hc['guard_tiers'].get('tier1',0)}/{hc['guard_tiers'].get('tier2',0)}/{hc['guard_tiers'].get('tier3',0)}", "", "", "", "", ""])
+            for ret_lbl, cnts in hc["inter_cutoffs"].items():
+                for mk in METHOD_KEYS_INTER:
+                    c = cnts[mk]
+                    w.writerow([gv_lbl, "HardConflicts", "inter_win_cutoff", f"{mk}@{ret_lbl}", f"{c}/{nh} ({100*c/nh:.1f}%)", "", "", "", "", ""])
+            for sc in ["E2-E4", "HardConflicts"]:
+                ps = sm["paired"][sc]
+                for mk, hv_val in ps["hv_means"].items():
+                    w.writerow([gv_lbl, sc, "hv_mean", mk, f"{hv_val:.4f}", f"{ps['hv_medians'][mk]:.4f}", "", "", "", ""])
+                for tk, wt in ps["hv_tests"].items():
+                    w.writerow([gv_lbl, sc, "wilcoxon_hv", tk, f"{wt['wins']}/{wt['ties']}/{wt['losses']}", f"{wt['med_diff']:+.4f}", f"{wt['rbc']:+.3f}", f"{wt['p']:.4g}", "", ""])
+                for ck, md in ps["metric_tests"].items():
+                    for met, wt in md.items():
+                        w.writerow([gv_lbl, sc, f"wilcoxon_{ck}", met, f"{wt['wins']}/{wt['ties']}/{wt['losses']}", f"{wt['med_diff']:+.4f}", f"{wt['rbc']:+.3f}", f"{wt['p']:.4g}", "", ""])
+                for nk, ns in ps["nested"].items():
+                    n = ns["n"]
+                    for lbl, key in (("strict_gain_frac", "strict"), ("gain_ge_0.01", "ge_001"), ("gain_ge_0.05", "ge_005")):
+                        w.writerow([gv_lbl, sc, "nested_gain", f"{nk}_{lbl}", f"{ns[key]}/{n} ({100*ns[key]/max(1,n):.1f}%)", "", "", "", "", ""])
+                    w.writerow([gv_lbl, sc, "nested_gain", f"{nk}_negative_diffs", f"{ns['n_negative']}/{n}", "", "", "", "", ""])
+                    w.writerow([gv_lbl, sc, "nested_gain", f"{nk}_mean_dHV", f"{ns['mean']:.4f}", "", "", "", f"{ns['mean_ci'][0]:.4f}", f"{ns['mean_ci'][1]:.4f}"])
+                    w.writerow([gv_lbl, sc, "nested_gain", f"{nk}_median_dHV", f"{ns['median']:.4f}", "", "", "", f"{ns['median_ci'][0]:.4f}", f"{ns['median_ci'][1]:.4f}"])
+
+
+
 def populate_paper_evidence(
     base_dir: Path,
     ev_dir: Path,
@@ -598,37 +664,7 @@ def populate_paper_evidence(
                     ])
 
     # 4. T3_synthetic_stats_hv.csv
-    with (tables_dir / "T3_synthetic_stats_hv.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["gv_version", "scope", "category", "comparison_or_metric", "value_or_wtl", "med_diff", "rank_biserial", "p_value"])
-        for gv_lbl, sm in [("14.1.2", sum141), ("2.43.0", sum243)]:
-            hc = sm["hard_conflicts"]
-            nh = max(1, hc["total_hard"])
-            w.writerow([gv_lbl, "HardConflicts", "anti_collapse", "hard_conflict_count", f"{hc['total_hard']}/{hc['total_e24']}", "", "", ""])
-            for mk, cnt in [
-                ("b6a_collapse_to_B1", hc["b6a_collapse"]),
-                ("b6c_best_collapse_to_B1", hc["b6c_best_collapse"]),
-                ("b6c_guard_collapse_to_B1", hc["b6c_guard_collapse"]),
-                ("b4_prefilt_inter_win", hc["prefilt_solved"]),
-                ("b6a_inter_win", hc["b6a_inter_win"]),
-                ("b6c_best_inter_win", hc["b6c_best_inter_win"]),
-                ("b6c_guard_inter_win", hc["b6c_guard_inter_win"]),
-                ("b6c_guard_beats_prefilt", hc["b6c_guard_beats_pf"]),
-                ("b6c_arch_inter_win", hc["b6c_arch_inter_win"]),
-                ("b6c_arch_beats_prefilt", hc["b6c_arch_beats_pf"]),
-            ]:
-                w.writerow([gv_lbl, "HardConflicts", "anti_collapse", mk, f"{cnt}/{nh} ({100*cnt/nh:.1f}%)", "", "", ""])
-            w.writerow([gv_lbl, "HardConflicts", "guard_tiers", "tier1/tier2/tier3", f"{hc['guard_tiers'].get('tier1',0)}/{hc['guard_tiers'].get('tier2',0)}/{hc['guard_tiers'].get('tier3',0)}", "", "", ""])
-
-            for sc in ["E2-E4", "HardConflicts"]:
-                ps = sm["paired"][sc]
-                for mk, hv_val in ps["hv_means"].items():
-                    w.writerow([gv_lbl, sc, "hv_mean", mk, f"{hv_val:.4f}", f"{ps['hv_medians'][mk]:.4f}", "", ""])
-                for tk, wt in ps["hv_tests"].items():
-                    w.writerow([gv_lbl, sc, "wilcoxon_hv", tk, f"{wt['wins']}/{wt['ties']}/{wt['losses']}", f"{wt['med_diff']:+.4f}", f"{wt['rbc']:+.3f}", f"{wt['p']:.4g}"])
-                for ck, md in ps["metric_tests"].items():
-                    for met, wt in md.items():
-                        w.writerow([gv_lbl, sc, f"wilcoxon_{ck}", met, f"{wt['wins']}/{wt['ties']}/{wt['losses']}", f"{wt['med_diff']:+.4f}", f"{wt['rbc']:+.3f}", f"{wt['p']:.4g}"])
+    _write_t3(tables_dir, sum141, sum243)
 
     # 5. T4_cross_version_gv.csv
     with (tables_dir / "T4_cross_version_gv.csv").open("w", newline="", encoding="utf-8") as f:
@@ -910,36 +946,7 @@ def refresh_tables_only(base_dir: Path, ev_dir: Path) -> None:
                     ])
 
     # Refresh T3
-    with (tables_dir / "T3_synthetic_stats_hv.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["gv_version", "scope", "category", "comparison_or_metric", "value_or_wtl", "med_diff", "rank_biserial", "p_value"])
-        for gv_lbl, sm in [("14.1.2", sum141), ("2.43.0", sum243)]:
-            hc = sm["hard_conflicts"]
-            nh = max(1, hc["total_hard"])
-            w.writerow([gv_lbl, "HardConflicts", "anti_collapse", "hard_conflict_count", f"{hc['total_hard']}/{hc['total_e24']}", "", "", ""])
-            for mk, cnt in [
-                ("b6a_collapse_to_B1", hc["b6a_collapse"]),
-                ("b6c_best_collapse_to_B1", hc["b6c_best_collapse"]),
-                ("b6c_guard_collapse_to_B1", hc["b6c_guard_collapse"]),
-                ("b4_prefilt_inter_win", hc["prefilt_solved"]),
-                ("b6a_inter_win", hc["b6a_inter_win"]),
-                ("b6c_best_inter_win", hc["b6c_best_inter_win"]),
-                ("b6c_guard_inter_win", hc["b6c_guard_inter_win"]),
-                ("b6c_guard_beats_prefilt", hc["b6c_guard_beats_pf"]),
-                ("b6c_arch_inter_win", hc["b6c_arch_inter_win"]),
-                ("b6c_arch_beats_prefilt", hc["b6c_arch_beats_pf"]),
-            ]:
-                w.writerow([gv_lbl, "HardConflicts", "anti_collapse", mk, f"{cnt}/{nh} ({100*cnt/nh:.1f}%)", "", "", ""])
-            w.writerow([gv_lbl, "HardConflicts", "guard_tiers", "tier1/tier2/tier3", f"{hc['guard_tiers'].get('tier1',0)}/{hc['guard_tiers'].get('tier2',0)}/{hc['guard_tiers'].get('tier3',0)}", "", "", ""])
-            for sc in ["E2-E4", "HardConflicts"]:
-                ps = sm["paired"][sc]
-                for mk, hv_val in ps["hv_means"].items():
-                    w.writerow([gv_lbl, sc, "hv_mean", mk, f"{hv_val:.4f}", f"{ps['hv_medians'][mk]:.4f}", "", ""])
-                for tk, wt in ps["hv_tests"].items():
-                    w.writerow([gv_lbl, sc, "wilcoxon_hv", tk, f"{wt['wins']}/{wt['ties']}/{wt['losses']}", f"{wt['med_diff']:+.4f}", f"{wt['rbc']:+.3f}", f"{wt['p']:.4g}"])
-                for ck, md in ps["metric_tests"].items():
-                    for met, wt in md.items():
-                        w.writerow([gv_lbl, sc, f"wilcoxon_{ck}", met, f"{wt['wins']}/{wt['ties']}/{wt['losses']}", f"{wt['med_diff']:+.4f}", f"{wt['rbc']:+.3f}", f"{wt['p']:.4g}"])
+    _write_t3(tables_dir, sum141, sum243)
 
     # Refresh T4
     with (tables_dir / "T4_cross_version_gv.csv").open("w", newline="", encoding="utf-8") as f:
@@ -1029,9 +1036,11 @@ def main():
         ps = sm["paired"]["HardConflicts"]
         print(f"  HardConflict HV means: B1={ps['hv_means']['B1']:.4f}, B4={ps['hv_means']['B4']:.4f}, PF={ps['hv_means']['B4_prefilt']:.4f}, "
               f"Static3={ps['hv_means']['Static3_{B1,B4,PF}']:.4f}, B6c_guard={ps['hv_means']['B6c_guard']:.4f}, B6c_arch={ps['hv_means']['B6c_arch']:.4f}")
-        for tk in ["B6c_guard_vs_B4", "B6c_guard_vs_B4_prefilt", "B6c_arch_vs_Static3"]:
+        for tk in ["B6c_best_vs_B4", "B6c_guard_vs_B4", "B6c_guard_vs_B4_prefilt"]:
             w = ps["hv_tests"][tk]
             print(f"  Wilcoxon {tk}: W/T/L={w['wins']}/{w['ties']}/{w['losses']}, med_diff={w['med_diff']:+.4f}, p={w['p']:.4g}")
+        ns = ps["nested"]["B6c_arch_vs_Static3"]
+        print(f"  Nested B6c_arch vs Static3: strict {ns['strict']}/{ns['n']}, mean dHV={ns['mean']:+.4f} CI95 {ns['mean_ci'][0]:.4f}..{ns['mean_ci'][1]:.4f}")
 
     ev_dir = root_dir / "paper_evidence"
     populate_paper_evidence(base_dir, ev_dir, manifest, gv243_ver, gv141_ver, el243, el141, res243, res141, sum243, sum141)

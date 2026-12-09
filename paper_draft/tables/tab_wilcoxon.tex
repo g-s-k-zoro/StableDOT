@@ -1,0 +1,43 @@
+\begin{table*}[t]
+\caption{Paired comparisons on normalized hypervolume. Upper block: comparisons between methods that do not contain one another, by paired two-sided Wilcoxon signed-rank test. W/T/L counts pairs where the first-named method has higher HV, equal HV, or lower HV. $r_{\mathrm{rb}}=(W-L)/(W+L)$ is a count-based advantage ratio (positive favors the first-named method). $p$-values are unadjusted. Lower block: \m{B6c_arch} against \m{Static3}, which it contains, so no test is applied (Sec.~\ref{sec:setup}); CI: 95\% percentile bootstrap interval, 10,000 resamples.}
+\label{tab:wilcoxon}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccrcrcr@{}}
+\toprule
+Data & Comparison & \multicolumn{3}{c}{E2--E4} & \multicolumn{3}{c}{Hard conflicts} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+ & & W/T/L & $r_{\mathrm{rb}}$ & $p$ & W/T/L & $r_{\mathrm{rb}}$ & $p$ \\
+\midrule
+\multirow{7}{*}{Synthetic} & \m{B6c_best} vs.\ \m{B4} & 70/19/1 & $+$0.972 & $5.214{\times}10^{-13}$ & 40/6/1 & $+$0.951 & $5.448{\times}10^{-8}$ \\
+ & \m{B6c_best} vs.\ \m{B4_prefilt} & 76/13/1 & $+$0.974 & $2.997{\times}10^{-14}$ & 40/6/1 & $+$0.951 & $3.262{\times}10^{-8}$ \\
+ & \m{B6c_guard} vs.\ \m{B4} & 57/24/9 & $+$0.727 & $7.559{\times}10^{-9}$ & 35/7/5 & $+$0.750 & $3.531{\times}10^{-6}$ \\
+ & \m{B6c_guard} vs.\ \m{B4_prefilt} & 59/10/21 & $+$0.475 & $4.407{\times}10^{-7}$ & 30/5/12 & $+$0.429 & 0.0002676 \\
+ & \m{B6c_guard} vs.\ \m{B6c_best} & 6/46/38 & $-$0.727 & $1.415{\times}10^{-7}$ & 4/22/21 & $-$0.680 & 0.0001129 \\
+ & \m{B6c_arch} vs.\ \m{B6a_arch} & 71/2/17 & $+$0.614 & $6.301{\times}10^{-9}$ & 36/0/11 & $+$0.532 & $5.161{\times}10^{-5}$ \\
+ & \m{B4_prefilt} vs.\ \m{B4} & 43/5/42 & $+$0.012 & 0.4846 & 25/3/19 & $+$0.136 & 0.3566 \\
+\midrule
+\multirow{8}{*}{GitHub} & \m{B6c_best} vs.\ \m{B0} & 34/85/4 & $+$0.789 & $2.951{\times}10^{-7}$ & 15/29/2 & $+$0.765 & 0.0008459 \\
+ & \m{B6c_guard} vs.\ \m{B0} & 26/79/18 & $+$0.182 & 0.1023 & 8/23/15 & $-$0.304 & 0.09436 \\
+ & \m{B6c_best} vs.\ \m{B4} & 89/34/0 & $+$1.000 & $2.551{\times}10^{-16}$ & 40/6/0 & $+$1.000 & $3.569{\times}10^{-8}$ \\
+ & \m{B6c_best} vs.\ \m{B4_prefilt} & 80/43/0 & $+$1.000 & $7.85{\times}10^{-15}$ & 30/16/0 & $+$1.000 & $1.734{\times}10^{-6}$ \\
+ & \m{B6c_guard} vs.\ \m{B4} & 75/43/5 & $+$0.875 & $7.742{\times}10^{-13}$ & 27/16/3 & $+$0.800 & $9.316{\times}10^{-6}$ \\
+ & \m{B6c_guard} vs.\ \m{B4_prefilt} & 72/38/13 & $+$0.694 & $4.95{\times}10^{-8}$ & 21/16/9 & $+$0.400 & 0.1915 \\
+ & \m{B6c_arch} vs.\ \m{B6a_arch} & 63/39/21 & $+$0.500 & $1.271{\times}10^{-6}$ & 23/7/16 & $+$0.179 & 0.1428 \\
+ & \m{B4_prefilt} vs.\ \m{B4} & 54/34/35 & $+$0.213 & 0.06773 & 32/2/12 & $+$0.455 & 0.0002368 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}llrcccll@{}}
+\toprule
+Data & Scope ($n$) & strict gain & gain $\ge0.01$ & gain $\ge0.05$ & mean $\Delta$HV [CI] & median $\Delta$HV [CI] \\
+\midrule
+\multirow{2}{*}{Synthetic} & E2--E4 (90) & 68 (75.6\%) & 51 (56.7\%) & 30 (33.3\%) & 0.0465 [0.0344, 0.0597] & 0.0266 [0.0048, 0.0395] \\
+ & Hard conflicts (47) & 43 (91.5\%) & 32 (68.1\%) & 22 (46.8\%) & 0.0633 [0.0446, 0.0834] & 0.0404 [0.0260, 0.0600] \\
+\midrule
+\multirow{2}{*}{GitHub} & E2--E4 (123) & 32 (26.0\%) & 20 (16.3\%) & 9 (7.3\%) & 0.0099 [0.0052, 0.0158] & 0.0000 [0.0000, 0.0000] \\
+ & Hard conflicts (46) & 20 (43.5\%) & 16 (34.8\%) & 8 (17.4\%) & 0.0228 [0.0112, 0.0377] & 0.0000 [0.0000, 0.0087] \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Strict gain: $\Delta\mathrm{HV}=\mathrm{HV}(\mathtt{B6c\_arch})-\mathrm{HV}(\mathtt{Static3})>10^{-6}$. No pair has a negative difference, by construction.
+\end{table*}

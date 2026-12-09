@@ -396,146 +396,6 @@ def evaluate_elk_on_dataset(dataset_name: str, pairs: List[Dict], is_real_dot: b
     return records
 
 
-def _measure_dot_wall_times(
-    pairs: List[Dict],
-    is_real_dot: bool,
-    preserve_raw_order: bool,
-) -> Dict[str, Dict[str, float]]:
-    """Measure real end-to-end single-process wall-clock ms (med/p90) per method via time.perf_counter."""
-    from methods import (
-        _build_prefilt_config,
-        _edit_neighborhood,
-        _reachability_and_edges,
-        _run_b6a_backward,
-        _run_b6c_coupled,
-        apply_constraints,
-        extract_candidate_constraints,
-        serialize_config,
-    )
-
-    os.environ["STABLEDOT_DOT_BIN"] = GV_141
-    parse_fn = parse_real_dot if is_real_dot else parse_dot
-    methods_all = ["B0", "B1", "B2", "B3", "B4", "B4_prefilt", "B6a", "B6c_best", "B6c_guard"]
-    timings: Dict[str, List[float]] = {m: [] for m in methods_all}
-    by_pair: Dict[str, Dict[str, float]] = {}
-
-    # Discard 3 warm-up runs so OS page-cache/dot binary startup is warm
-    for wp in pairs[: min(3, len(pairs))]:
-        render_dot(Path(wp["gt1_path"]).read_text(encoding="utf-8"))
-
-    for idx, p in enumerate(pairs):
-        gt_dot = Path(p["gt_path"]).read_text(encoding="utf-8")
-        gt1_dot = Path(p["gt1_path"]).read_text(encoding="utf-8")
-        pid = p["pair_id"]
-        pt: Dict[str, float] = {}
-
-        # Pre-rendered historical layouts L_t (already available from step t)
-        lt_raw = render_dot(gt_dot)
-        gt_c = parse_fn(gt_dot).canonicalize()
-        gt1_c = parse_fn(gt1_dot).canonicalize()
-        lt_canon = render_dot(serialize_dot(gt_c, sort_keys=True))
-
-        # B0: single G_{t+1} render + metrics
-        t0 = time.perf_counter()
-        parse_fn(gt1_dot)
-        l_b0 = render_dot(gt1_dot)
-        m_b0 = compute_pair_metrics(lt_raw, l_b0, l_b0)
-        pt["B0"] = (time.perf_counter() - t0) * 1000.0
-
-        # B1: canonicalize G_{t+1} + single render + metrics
-        t0 = time.perf_counter()
-        gt1_c_b1 = parse_fn(gt1_dot).canonicalize()
-        gt1_c_dot = serialize_dot(gt1_c_b1, sort_keys=True)
-        l_b1 = render_dot(gt1_c_dot)
-        m_b1 = compute_pair_metrics(lt_canon, l_b1, l_b0)
-        pt["B1"] = (time.perf_counter() - t0) * 1000.0
-
-        lt_base = lt_raw if preserve_raw_order else lt_canon
-        base_raw_dot = gt1_dot if preserve_raw_order else None
-        anchor_dot = gt1_dot if preserve_raw_order else gt1_c_dot
-        anchor_lay = l_b0 if preserve_raw_order else l_b1
-        anchor_met = m_b0 if preserve_raw_order else compute_pair_metrics(lt_canon, l_b1, l_b0)
-
-        # B2
-        t0 = time.perf_counter()
-        cands = extract_candidate_constraints(lt_base, gt1_c)
-        oc = {c.cid for c in cands if c.kind == "order"}
-        s_b2, _ = apply_constraints(gt1_c, cands, oc, base_raw_dot=base_raw_dot)
-        l_b2 = render_dot(s_b2)
-        compute_pair_metrics(lt_base, l_b2, l_b0)
-        pt["B2"] = (time.perf_counter() - t0) * 1000.0
-
-        # B3
-        t0 = time.perf_counter()
-        cands_3 = extract_candidate_constraints(lt_base, gt1_c)
-        rc = {c.cid for c in cands_3 if c.kind == "rank"}
-        s_b3, _ = apply_constraints(gt1_c, cands_3, rc, base_raw_dot=base_raw_dot)
-        l_b3 = render_dot(s_b3)
-        compute_pair_metrics(lt_base, l_b3, l_b0)
-        pt["B3"] = (time.perf_counter() - t0) * 1000.0
-
-        # B4
-        t0 = time.perf_counter()
-        cands_4 = extract_candidate_constraints(lt_base, gt1_c)
-        ac = {c.cid for c in cands_4}
-        s_b4, _ = apply_constraints(gt1_c, cands_4, ac, base_raw_dot=base_raw_dot)
-        l_b4 = render_dot(s_b4)
-        m_b4 = compute_pair_metrics(lt_base, l_b4, l_b0)
-        pt["B4"] = (time.perf_counter() - t0) * 1000.0
-
-        # B4_prefilt
-        t0 = time.perf_counter()
-        base_cfg, pf_cfg = _build_prefilt_config(lt_base, gt_c, gt1_c)
-        s_pf, pf_cnt, _ = serialize_config(gt1_c, pf_cfg, base_raw_dot=base_raw_dot)
-        l_pf = render_dot(s_pf)
-        m_pf = compute_pair_metrics(lt_base, l_pf, l_b0)
-        pt["B4_prefilt"] = (time.perf_counter() - t0) * 1000.0
-
-        # B6a (includes initial B4 evaluation + backward search)
-        t0 = time.perf_counter()
-        n1_e, n2_e = _edit_neighborhood(gt_c, gt1_c)
-        es1, _, ed1 = _reachability_and_edges(gt1_c)
-        n2c1 = gt1_c.node_to_cluster()
-        cands_6a = extract_candidate_constraints(lt_base, gt1_c)
-        s_b4_6a, _ = apply_constraints(gt1_c, cands_6a, {c.cid for c in cands_6a}, base_raw_dot=base_raw_dot)
-        l_b4_6a = render_dot(s_b4_6a)
-        m_b4_6a = compute_pair_metrics(lt_base, l_b4_6a, l_b0)
-        _run_b6a_backward(
-            lt_canon=lt_base, gt1_canon=gt1_c, l_b0=l_b0,
-            s_b4=s_b4_6a, l_b4=l_b4_6a, m_b4=m_b4_6a, candidates=cands_6a,
-            n1_edit=n1_e, n2_edit=n2_e, edge_set_1=es1, edges_1=ed1, n2c_1=n2c1,
-            max_calls=25, base_raw_dot=base_raw_dot,
-        )
-        pt["B6a"] = (time.perf_counter() - t0) * 1000.0
-
-        # B6c_best & B6c_guard (prefilt + coupled search + 3-tier guard)
-        t0 = time.perf_counter()
-        n1_ec, _ = _edit_neighborhood(gt_c, gt1_c)
-        base_cfg_c, pf_cfg_c = _build_prefilt_config(lt_base, gt_c, gt1_c)
-        s_pfc, pf_cnt_c, _ = serialize_config(gt1_c, pf_cfg_c, base_raw_dot=base_raw_dot)
-        l_pfc = render_dot(s_pfc)
-        m_pfc = compute_pair_metrics(lt_base, l_pfc, l_b0)
-        _run_b6c_coupled(
-            lt_canon=lt_base, gt1_canon=gt1_c, l_b0=l_b0,
-            s_b1=anchor_dot, l_b1=anchor_lay, m_b1=anchor_met,
-            s_b4=s_b4, l_b4=l_b4, m_b4=m_b4,
-            base_cfg=base_cfg_c, prefilt_cfg=pf_cfg_c,
-            s_pf=s_pfc, l_pf=l_pfc, m_pf=m_pfc, pf_cnt=pf_cnt_c,
-            n1_edit=n1_ec, max_calls=20, base_raw_dot=base_raw_dot,
-        )
-        b6c_ms = (time.perf_counter() - t0) * 1000.0
-        pt["B6c_best"] = b6c_ms
-        pt["B6c_guard"] = b6c_ms
-
-        by_pair[pid] = pt
-        for m in methods_all:
-            timings[m].append(pt[m])
-        if (idx + 1) % 30 == 0 or (idx + 1) == len(pairs):
-            print(f"    wall-clock timed {idx + 1}/{len(pairs)} pairs...", flush=True)
-
-    return by_pair
-
-
 def _plot_fig8(synth_comp: Dict, gh_comp: Dict, out_svg: Path) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -574,6 +434,12 @@ def _plot_fig8(synth_comp: Dict, gh_comp: Dict, out_svg: Path) -> None:
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--reuse-elk", action="store_true")
+    ap.add_argument("--reuse-timings", action="store_true")
+    _a = ap.parse_args()
+    reuse_elk, reuse_timings = _a.reuse_elk, _a.reuse_timings
     root = Path(__file__).resolve().parent.parent
     ev_dir = root / "paper_evidence"
     runs_dir = root / "runs" / "elk"
@@ -592,11 +458,15 @@ def main() -> None:
     valid_gh_ids = {r["pair_id"] for r in dot_gh}
     gh_pairs_valid = [p for p in gh_manifest["pairs"] if p["pair_id"] in valid_gh_ids]
 
-    print(f"Running ELK suite on {len(synth_manifest['pairs'])} Synthetic pairs...")
-    elk_synth = evaluate_elk_on_dataset("synthetic", synth_manifest["pairs"], is_real_dot=False)
-    print(f"Running ELK suite on {len(gh_pairs_valid)} GitHub pairs...")
-    elk_gh = evaluate_elk_on_dataset("github", gh_pairs_valid, is_real_dot=True)
-    (runs_dir / "elk_results.json").write_text(json.dumps({"synthetic": elk_synth, "github": elk_gh}, indent=2), encoding="utf-8")
+    if reuse_elk and (runs_dir / "elk_results.json").exists():
+        _ej = json.loads((runs_dir / "elk_results.json").read_text(encoding="utf-8"))
+        elk_synth, elk_gh = _ej["synthetic"], _ej["github"]
+    else:
+        print(f"Running ELK suite on {len(synth_manifest['pairs'])} Synthetic pairs...")
+        elk_synth = evaluate_elk_on_dataset("synthetic", synth_manifest["pairs"], is_real_dot=False)
+        print(f"Running ELK suite on {len(gh_pairs_valid)} GitHub pairs...")
+        elk_gh = evaluate_elk_on_dataset("github", gh_pairs_valid, is_real_dot=True)
+        (runs_dir / "elk_results.json").write_text(json.dumps({"synthetic": elk_synth, "github": elk_gh}, indent=2), encoding="utf-8")
 
     # Build T8_elk_comparison.csv
     dot_synth_map = {r["pair_id"]: r for r in dot_synth}
@@ -667,14 +537,21 @@ def main() -> None:
         ])
         w.writerows(t8_rows)
 
-    # Build T9_runtime_and_ablation.csv with REAL end-to-end time.perf_counter() measurements
+    # Build T9_runtime_and_ablation.csv from the uniform + deployed timing harness (src/timing_harness.py)
+    from timing_harness import measure_pairs
+
     synth_e24_pairs = [p for p in synth_manifest["pairs"] if p["edit_class"] != "E1"]
     gh_e24_pairs = [p for p in gh_pairs_valid if p["edit_class"] != "E1"]
-    print(f"Measuring real single-process wall-clock ms on {len(synth_e24_pairs)} Synthetic E2-E4 pairs...", flush=True)
-    wt_synth = _measure_dot_wall_times(synth_e24_pairs, is_real_dot=False, preserve_raw_order=False)
-    print(f"Measuring real single-process wall-clock ms on {len(gh_e24_pairs)} GitHub E2-E4 pairs...", flush=True)
-    wt_gh = _measure_dot_wall_times(gh_e24_pairs, is_real_dot=True, preserve_raw_order=True)
-    (runs_dir / "wall_timings.json").write_text(json.dumps({"synthetic": wt_synth, "github": wt_gh}, indent=2), encoding="utf-8")
+    tcache = runs_dir / "wall_timings.json"
+    if reuse_timings and tcache.exists():
+        tj = json.loads(tcache.read_text(encoding="utf-8"))
+        wt_synth, wt_gh = tj["synthetic"], tj["github"]
+    else:
+        print(f"Timing {len(synth_e24_pairs)} Synthetic E2-E4 pairs...", flush=True)
+        wt_synth = measure_pairs(synth_e24_pairs, is_real_dot=False, preserve_raw_order=False, gv_bin=GV_141)
+        print(f"Timing {len(gh_e24_pairs)} GitHub E2-E4 pairs...", flush=True)
+        wt_gh = measure_pairs(gh_e24_pairs, is_real_dot=True, preserve_raw_order=True, gv_bin=GV_141)
+        tcache.write_text(json.dumps({"synthetic": wt_synth, "github": wt_gh}, indent=2), encoding="utf-8")
 
     gh_bucket_by_pid = {p["pair_id"]: p["size_bucket"] for p in gh_e24_pairs}
     t9_datasets = [
@@ -684,13 +561,14 @@ def main() -> None:
         ("github_medium_E2-E4", [r for r in dot_gh if r["edit_class"] != "E1" and gh_bucket_by_pid.get(r["pair_id"]) == "medium"], [r for r in elk_gh if r["edit_class"] != "E1" and r["topology_or_bucket"] == "medium"], wt_gh),
         ("github_large_E2-E4", [r for r in dot_gh if r["edit_class"] != "E1" and gh_bucket_by_pid.get(r["pair_id"]) == "large"], [r for r in elk_gh if r["edit_class"] != "E1" and r["topology_or_bucket"] == "large"], wt_gh),
     ]
+    timing_key = {"B6a_arch": "B6a", "B6c_arch": "B6c", "B6c_best": "B6c", "B6c_guard": "B6c"}
 
     with (ev_dir / "tables" / "T9_runtime_and_ablation.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow([
             "dataset", "method", "n",
-            "dot_calls_med", "dot_calls_p90",
-            "wall_ms_med", "wall_ms_p90",
+            "search_calls_med", "search_calls_p90", "deployed_calls_med", "deployed_calls_p90",
+            "wall_ms_med", "wall_ms_p90", "deployed_ms_med", "deployed_ms_p90",
             "d_pos_e24_med", "r_order_e24_med", "delta_cross_e24_med", "q_area_dist_e24_med", "norm_hv_e24_mean",
         ])
         for ds_name, e24_d, e24_e, wt_map in t9_datasets:
@@ -698,48 +576,48 @@ def main() -> None:
             for m in dot_methods_t9:
                 is_arch = m in ("B6a_arch", "B6c_arch")
                 base_k = "B6a" if m == "B6a_arch" else ("B6c_guard" if m == "B6c_arch" else ("B6c" if (m == "B6c_best" and "B6c_best" not in e24_d[0]["methods"]) else m))
-                calls = [float(r["methods"][base_k]["dot_calls"]) for r in e24_d]
-                wtimes = [wt_map[r["pair_id"]]["B6c_guard" if is_arch and m == "B6c_arch" else ("B6a" if is_arch else m)] for r in e24_d]
-                c_st = _stats_summary(calls)
-                w_st = _stats_summary(wtimes)
+                tk = timing_key.get(m, m)
+                sc = _stats_summary([float(wt_map[r["pair_id"]]["uniform"][tk]["calls"]) for r in e24_d])
+                dc_ = _stats_summary([float(wt_map[r["pair_id"]]["deployed"][tk]["calls"]) for r in e24_d])
+                wu = _stats_summary([float(wt_map[r["pair_id"]]["uniform"][tk]["ms"]) for r in e24_d])
+                wd = _stats_summary([float(wt_map[r["pair_id"]]["deployed"][tk]["ms"]) for r in e24_d])
+                head = [
+                    ds_name, m, len(e24_d),
+                    round(sc["med"] or 0.0, 1), round(sc["p90"] or 0.0, 1),
+                    round(dc_["med"] or 0.0, 1), round(dc_["p90"] or 0.0, 1),
+                    round(wu["med"] or 0.0, 1), round(wu["p90"] or 0.0, 1),
+                    round(wd["med"] or 0.0, 1), round(wd["p90"] or 0.0, 1),
+                ]
                 if is_arch:
                     hvs = [float(r["methods"][base_k]["hv_arch"]) for r in e24_d]
-                    w.writerow([
-                        ds_name, m, len(e24_d),
-                        round(c_st["med"] or 1.0, 1), round(c_st["p90"] or 1.0, 1),
-                        round(w_st["med"] or 0.0, 1), round(w_st["p90"] or 0.0, 1),
-                        "", "", "", "",
-                        round(float(np.mean(hvs)), 4),
-                    ])
+                    w.writerow(head + ["", "", "", "", round(float(np.mean(hvs)), 4)])
                 else:
                     ms_list = [r["methods"][base_k]["metrics"] for r in e24_d if r["methods"][base_k]["metrics"].get("ok", 0.0) > 0.5]
                     hvs = [float(r["methods"][base_k]["hv_single"]) for r in e24_d]
                     dp = _stats_summary([float(x["d_pos"]) for x in ms_list])
                     ro = _stats_summary([float(x["r_order"]) for x in ms_list if x["r_order"] is not None])
-                    dc = _stats_summary([float(x["delta_cross"]) for x in ms_list])
+                    dcr = _stats_summary([float(x["delta_cross"]) for x in ms_list])
                     ad = _stats_summary([float(x["q_area_dist"]) for x in ms_list])
-                    w.writerow([
-                        ds_name, m, len(e24_d),
-                        round(c_st["med"] or 1.0, 1), round(c_st["p90"] or 1.0, 1),
-                        round(w_st["med"] or 0.0, 1), round(w_st["p90"] or 0.0, 1),
+                    w.writerow(head + [
                         round(dp["med"] or 0.0, 4), round(ro["med"] or 1.0, 4),
-                        round(dc["med"] or 0.0, 1), round(ad["med"] or 0.0, 4),
+                        round(dcr["med"] or 0.0, 1), round(ad["med"] or 0.0, 4),
                         round(float(np.mean(hvs)), 4),
                     ])
             for em in ["ELK_stateless", "ELK_model_order", "ELK_interactive"]:
                 ms_list = [r[em]["metrics"] for r in e24_e if r[em]["metrics"].get("ok", 0.0) > 0.5]
-                wall = _stats_summary([float(r[em]["ms"]) for r in e24_e])
+                wall = _stats_summary([float(r[em]["ms"]) for r in e24_e])  # elkjs layout time only
                 hvs = [float(r[em]["hv"]) for r in e24_e]
                 dp = _stats_summary([float(x["d_pos"]) for x in ms_list])
                 ro = _stats_summary([float(x["r_order"]) for x in ms_list if x["r_order"] is not None])
-                dc = _stats_summary([float(x["delta_cross"]) for x in ms_list])
+                dcr = _stats_summary([float(x["delta_cross"]) for x in ms_list])
                 ad = _stats_summary([float(x["q_area_dist"]) for x in ms_list])
                 w.writerow([
                     ds_name, em, len(e24_e),
-                    0.0, 0.0,
+                    0.0, 0.0, 0.0, 0.0,
+                    round(wall["med"] or 0.0, 1), round(wall["p90"] or 0.0, 1),
                     round(wall["med"] or 0.0, 1), round(wall["p90"] or 0.0, 1),
                     round(dp["med"] or 0.0, 4), round(ro["med"] or 1.0, 4),
-                    round(dc["med"] or 0.0, 1), round(ad["med"] or 0.0, 4),
+                    round(dcr["med"] or 0.0, 1), round(ad["med"] or 0.0, 4),
                     round(float(np.mean(hvs)), 4),
                 ])
 

@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\caption{Graphviz constraint probes (from \texttt{T1\_graphviz\_semantics.csv}). Outcomes are identical on both versions except where two values are shown. rc: process exit code. For P5a and P5c, stderr also carries the warning \texttt{flat edge between adjacent nodes one of which has a record shape}.}
+\label{tab:probes}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l@{\hspace{6pt}}p{0.31\textwidth}p{0.26\textwidth}p{0.26\textwidth}@{}}
+\toprule
+Probe & DOT idiom & Graphviz 2.43.0 & Graphviz 14.1.2 \\
+\midrule
+P1 & invisible edge with \texttt{constraint=false} inside \texttt{rank=same} & ignored & ignored \\
+P2 & bare invisible edge, no \texttt{minlen} & forces vertical rank & forces vertical rank \\
+P3 & invisible edge with \texttt{minlen=0} & enforced & enforced \\
+P4a & cross-cluster \texttt{rank=same}, \texttt{newrank=false} & inverts cluster rank & crash, rc $-$11 \\
+P4b & cross-cluster \texttt{rank=same}, \texttt{newrank=true} & enforced, clean & enforced, clean \\
+P4c & inter-cluster \texttt{minlen=0} edge & ignored (nr=true); OK (nr=false) & ignored (nr=true); crash $-$11 (nr=false) \\
+P4d & intra-cluster \texttt{minlen=0} edge, \texttt{newrank=true} & enforced & enforced \\
+P5a & invisible \texttt{minlen=0} edge on unconnected record/Mrecord nodes & rc 1 (\texttt{lost a b edge}) & rc 1 (\texttt{lost a b edge}) \\
+P5b & \texttt{rank=same} on unconnected record/Mrecord nodes & rc 0 & rc 0 \\
+P5c & \texttt{rank=same} on record/Mrecord nodes joined by an edge & rc 1 (\texttt{lost a b edge}); ellipse control rc 0 & rc 1 (\texttt{lost a b edge}); ellipse control rc 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

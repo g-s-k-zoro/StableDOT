@@ -114,38 +114,42 @@ def probe_version(dot_bin: str) -> Tuple[str, list]:
     r4d, rc4d, _ = run_probe(dot_bin, p4d_src)
     intra_ok = r4d is not None and r4d["a3"][0] < r4d["a2"][0]
 
-    # Probe 5: flat minlen=0 ordering edge vs {rank=same} on shape=record / shape=Mrecord nodes
-    p5_flat_rec = """digraph G {
-      node [shape=record];
-      a [label="{a1|a2}"]; b [label="{b1|b2}"];
-      {rank=same; a; b;}
-      a -> b [style=invis, minlen=0];
-    }"""
-    p5_flat_mrec = """digraph G {
-      a [shape=Mrecord, label="{a1|a2}"]; b [label="b"];
-      {rank=same; a; b;}
-      a -> b [style=invis, minlen=0];
-    }"""
-    p5_rank_only = """digraph G {
-      node [shape=record];
-      x -> a; x -> b;
-      {rank=same; a; b;}
-    }"""
-    r5f_rec, rc5f_rec, err5f_rec = run_probe(dot_bin, p5_flat_rec)
-    r5f_mrec, rc5f_mrec, err5f_mrec = run_probe(dot_bin, p5_flat_mrec)
-    r5_rank, rc5_rank, err5_rank = run_probe(dot_bin, p5_rank_only)
-    rank_same_ok = r5_rank is not None and rc5_rank == 0 and abs(r5_rank["a"][1] - r5_rank["b"][1]) < 5.0
-    first_err = err5f_rec.splitlines()[0] if err5f_rec else "no_stderr"
-    p5_obs = (
-        f"flat_rec rc={rc5f_rec} ({first_err}); "
-        f"flat_Mrec rc={rc5f_mrec}; "
-        f"rank_same_only rc={rc5_rank}"
+    # Probe 5: record / Mrecord nodes. Three cases separate what fails and why.
+    #   P5a: an invisible minlen=0 flat edge between two record nodes that are otherwise unconnected.
+    #   P5b: {rank=same} on two unconnected record nodes.
+    #   P5c: {rank=same} on two record nodes that an existing edge connects (the edge becomes flat).
+    # Each probe is also run on shape=Mrecord, and P5c on ellipse nodes as a control.
+    def _rec(shape: str, extra: str) -> str:
+        return (f'digraph G {{ node [shape={shape}]; x -> a; x -> b; '
+                f'a [label="{{a1|a2}}"]; b [label="{{b1|b2}}"]; {extra} }}')
+
+    def _obs(label: str, res) -> Tuple[str, str]:
+        pos, rc, err = res
+        err1 = " / ".join(err.splitlines()) if err else "no stderr"
+        return f"{label} rc={rc} [{err1}]", ("OK" if rc == 0 else f"FAIL_RC={rc}")
+
+    p5a = {s: run_probe(dot_bin, _rec(s, "a -> b [style=invis, minlen=0];")) for s in ("record", "Mrecord")}
+    p5b = {s: run_probe(dot_bin, _rec(s, "{rank=same; a; b;}")) for s in ("record", "Mrecord")}
+    p5c = {s: run_probe(dot_bin, _rec(s, "a -> b; {rank=same; a; b;}")) for s in ("record", "Mrecord")}
+    p5c_ctl = run_probe(
+        dot_bin, "digraph G { x -> a; x -> b; a -> b; {rank=same; a; b;} }"
     )
-    p5_status = (
-        f"FLAT_EDGE_FAIL_RC={rc5f_rec} / RANK_SAME_OK"
-        if (rc5f_rec != 0 and rc5f_mrec != 0 and rank_same_ok)
-        else f"rec_rc={rc5f_rec}/rank_rc={rc5_rank}"
-    )
+
+    def _p5_row(pid: str, idiom: str, res: Dict, ctl=None):
+        parts, stat = [], []
+        for s, r in res.items():
+            o, st = _obs(s, r)
+            parts.append(o)
+            stat.append(st)
+        if ctl is not None:
+            o, st = _obs("ellipse_control", ctl)
+            parts.append(o)
+        status = stat[0] if len(set(stat)) == 1 else "/".join(stat)
+        return (pid, idiom, "; ".join(parts), status)
+
+    p5a_row = _p5_row("P5a_record_flat_edge", "u->v [style=invis, minlen=0] on unconnected record/Mrecord nodes", p5a)
+    p5b_row = _p5_row("P5b_record_rank_same", "{rank=same; u; v;} on unconnected record/Mrecord nodes", p5b)
+    p5c_row = _p5_row("P5c_record_rank_same_connected", "{rank=same; u; v;} on record/Mrecord nodes joined by an existing edge u->v", p5c, p5c_ctl)
 
     p4a_obs = f"CRASH_RC={rc4a} ({err4a.splitlines()[0] if err4a else ''})" if p4a is None else f"a1.y={p4a['a1'][1]}, a2.y={p4a['a2'][1]}, a3.y={p4a['a3'][1]}"
     p4a_status = f"CRASH_RC={rc4a}" if p4a is None else ("INVERTS_CLUSTER_RANK" if p4a["a3"][1] > p4a["a2"][1] else "CLEAN")
@@ -162,7 +166,9 @@ def probe_version(dot_bin: str) -> Tuple[str, list]:
         ("P4b_cross_cluster_newrank", "{rank=same; a2; b1;} across clusters (newrank=true)", f"a2.y={p4b['a2'][1]}, b1.y={p4b['b1'][1]}, a3.y={p4b['a3'][1]}" if p4b else f"CRASH({rc4b})", "ENFORCED_CLEAN" if p4b_fixed else "BROKEN"),
         ("P4c_inter_cluster_order", "b1->a1 [minlen=0] across clusters (newrank=true vs false)", f"nr=true: {p4c_on_obs} | nr=false: {p4c_off_obs}", f"nr=true:{p4c_on_st} / nr=false:{p4c_off_st}"),
         ("P4d_intra_cluster_newrank", "Intra-cluster a3->a2 [minlen=0] with newrank=true", f"a3.x={r4d['a3'][0]}, a2.x={r4d['a2'][0]}" if r4d else f"CRASH({rc4d})", "ENFORCED" if intra_ok else "IGNORED"),
-        ("P5_record_flat_edge", "u->v [style=invis, minlen=0] vs {rank=same} on shape=record/Mrecord", p5_obs, p5_status),
+        p5a_row,
+        p5b_row,
+        p5c_row,
     ]
     return ver, rows
 

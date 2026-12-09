@@ -1,0 +1,78 @@
+\section{Problem Formulation and Method}
+\label{sec:method}
+\subsection{Problem}
+Let $G_t=(V_t,E_t)$ be the diagram at turn $t$ with its rendered layout $L_t$, and let $G_{t+1}$ be the edited diagram. The renderer is a black box $L_{t+1}=F(G_{t+1},C)$, where $C$ is the set of constraints we may add to the DOT source. Allowed constraints are \texttt{rank=same} groups, invisible \texttt{minlen=0} edges, and cluster scoping. Let $V_s=V_t\cap V_{t+1}$ be the surviving nodes. We want a constraint set $C$ for which $L_{t+1}$ keeps $V_s$ close to its position in $L_t$ without adding visual clutter. The goals compete, so we score a layout with four objectives and report a hypervolume, not a single weighted sum.
+
+\subsection{Metrics}
+\label{sec:metrics}
+All metrics are computed from \texttt{dot -Tjson} output. Stability metrics compare a candidate layout $L_{t+1}$ with a reference layout $L_t$ over $V_s$. Readability metrics compare it with the stateless layout $L^{0}_{t+1}$ of $G_{t+1}$ rendered as written (\m{B0}).
+
+\textbf{Position drift.} We align the surviving node centers of $L_{t+1}$ to those of $L_t$ with the least-squares similarity transform (uniform scale and translation, no rotation). $\Dpos$ is the root-mean-square distance between the aligned points, divided by the diagonal of the visible bounding box of $L_t$. Lower is better. $\Dpos$ is not capped at 1.
+
+\textbf{Ranks.} Nodes whose primary-axis coordinates differ by at most $\epsilon=5$\,pt (compared with the running mean of the group) form one rank; the primary axis follows \texttt{rankdir}. \textbf{Rank retention} $\Rrank$ is the fraction of surviving node pairs whose relation (above, same rank, below) is the same in both layouts. \textbf{Order retention} $\Rord$ is computed over the pairs that share a rank in $L_t$, restricted to those whose ranks in $L_{t+1}$ differ by at most one. It is the fraction of these pairs that keep their left-to-right order; equal coordinates count as not kept. If no such pair exists, $\Rord$ is undefined, and we score it as 1 in the hypervolume.
+
+\textbf{Crossings.} We sample each Bézier piece of each visible edge at 20 steps and count segment intersections between visible edges that share no endpoint. Self-loops and invisible edges, including our own order edges, are excluded. $\Qcr$ is the count for the candidate, and $\dQcr=\Qcr-\Qcr(\m{B0})$.
+
+\textbf{Geometry.} Let $Q_{\mathrm{area}}$ be the ratio of the candidate's visible bounding-box area (nodes and edges) to that of \m{B0}, and $Q_{\mathrm{ar}}$ the same ratio for width over height. We use $\Qad=|\log_2 Q_{\mathrm{area}}|$ and $\Qrd=|\log_2 Q_{\mathrm{ar}}|$, so doubling and halving cost the same. $\Qlen$ is the ratio of total visible edge length to that of \m{B0}.
+
+\textbf{Reference layouts.} \m{B0} is compared with the layout of the previous graph as written. For the other methods the reference is the layout the method's constraints are extracted from: the canonical rendering of $G_t$ on synthetic pairs, the developer's raw rendering on GitHub pairs, and the method's own previous layout in the multi-turn LLM runs.
+
+\textbf{Hypervolume.} Four scores in $[0,1]$, larger is better, are derived from the metrics:
+\begin{align*}
+s_{\mathrm{pos}}&=\mathrm{clip}(1-\Dpos/0.35,\,0,\,1), \qquad s_{\mathrm{ord}}=\Rord,\\
+q_{\mathrm{cr}}&=\frac{1}{1+\max(0,\dQcr)/\max(5,\Qcr(\m{B0}))},\\
+q_{\mathrm{geom}}&=\exp\!\big(-\Qad-\tfrac12\Qrd-\max(0,\Qlen-1)\big).
+\end{align*}
+The hypervolume is taken with respect to the origin $(0,0,0,0)$ \citep{zitzler1999}. For one layout (an \emph{operating point}) it equals the product of the four scores. For a nondominated \emph{archive} it is the exact volume of the union of the points' boxes, computed by dimension slicing. An archive can only score at least as high as each of its members. We therefore never present an archive's HV as comparable with a single point's HV. Archives (\m{B6a_arch}, \m{B6c_arch}, \m{Static3}) are reported in their own block.
+
+\subsection{Baselines}
+\m{B0} renders $G_{t+1}$ as written. \m{B1} renders a canonical form, with nodes and edges sorted alphabetically. From the reference layout we extract \emph{candidate constraints}: for every pair of neighbors in a rank, one \texttt{rank=same} constraint and, if both nodes lie in the same cluster and neither is a record node, one order constraint. \m{B2} applies all order constraints only, \m{B3} all rank constraints only, and \m{B4} both. On synthetic and LLM pairs the constraints are added to the canonical $G_{t+1}$; on GitHub pairs they are spliced into the developer's original DOT, which keeps declaration order. \m{B6a} and \m{B6b} are our two earlier searches, described in Sec.~\ref{sec:b6c}.
+
+\subsection{Safe constraint extraction}
+We cluster the $y$-coordinates of $L_t$ into ranks $R_0,\dots,R_{K-1}$ and sort each rank by $x$. Two sets are kept per rank. \texttt{rank\_active}$[r]\subseteq R_r$ holds the nodes pinned by one \texttt{\{rank=same\}} group. A group goes inside \texttt{cluster\_c} if all its members belong to that cluster, and otherwise at top level with \texttt{newrank=true}. \texttt{order\_active}$[r]\subseteq R_r$ holds the nodes chained left to right by invisible \texttt{u -> v [minlen=0]} edges, with chains broken at cluster boundaries (probe P4c). Releasing a node from a chain links its left neighbor to its right neighbor. Following probes P5a--P5c, record and Mrecord nodes never enter an order chain, though they may stay in a \texttt{rank=same} group, and empty clusters are not emitted. The record rule does not prevent P5c, which needs two connected record nodes in one group. \m{B4_prefilt} drops such nodes (rule~(i) below); \m{B3} and \m{B4} do not.
+
+\subsection{\m{B4_prefilt}: one-call structural pre-filter}
+\m{B4} pins everything and fails when the edit contradicts the old layout. \m{B4_prefilt} removes the nodes most likely to cause the contradiction, with no search. It breaks cycles in $G_t$ and $G_{t+1}$ by a deterministic depth-first search and computes longest-path ranks $\hat r_t(v)$ and $\hat r_{t+1}(v)$. For each old rank $R_r$ it drops $v$ from both sets if (i) $G_{t+1}$ has a directed edge between $v$ and another node of $R_r$, (ii) $v$ changed cluster, (iii) $\hat r_{t+1}(v)$ differs from the most common predicted rank in $R_r$, or (iv) $v$ is an endpoint of a back edge and of an edge that changed. It renders once.
+
+\subsection{\m{B6c}: coupled conflict-unit relaxation}
+\label{sec:b6c}
+\m{B6c} is the core algorithm of StableDOT. It starts at \m{B4_prefilt} and spends up to 20 \texttt{dot} calls, counting the pre-filter render. It keeps an archive of nondominated points over the four scores above, and that archive is its output. Sec.~\ref{sec:guard} describes the two selectors that turn the archive into one layout. The archive is seeded with the stateless baseline (\m{B1}, or \m{B0} on GitHub), with \m{B4}, and with \m{B4_prefilt}. The stateless and \m{B4} layouts are already rendered for the metrics, so a search run counts only renders it performs itself. A deployed tool would have to render them too; Sec.~\ref{sec:runtime} counts both.
+
+The key design choice is that constraints are released in \emph{coupled units}, never one pair at a time. A \texttt{rank=same} pin and an order edge on the same node interact, so releasing one without the other can leave a contradictory graph. The units are: $U_{\mathrm{rank}}(r)$, release \texttt{rank=same} on rank $r$ but keep its order chain; $U_{\mathrm{node}}(v)$, release $v$ from both sets and stitch its neighbors; $U_{\mathrm{cross}}(e_1,e_2)$, release the endpoints of the two visible edges with the most crossings; $U_{\mathrm{order}}(r)$, release the order chain on rank $r$ but keep \texttt{rank=same}; $U_{\mathrm{edit}}(N_1)$, release every node in the one-hop neighborhood of the edit $\Delta G$; and early-escape moves that release \texttt{rank=same} on cycle-involved ranks, or on all ranks, while keeping the order chains. The escape moves are tried only in the first four calls, and $U_{\mathrm{edit}}$ only in the first six.
+
+Each step scores ranks and nodes by crossing incidence, rank stretch or inversion, membership in $N_1(\Delta G)$, and cycle participation. It then probes a capped set of candidate units: the top two ranks ($U_{\mathrm{rank}}$), the top two nodes ($U_{\mathrm{node}}$), the first crossing pair ($U_{\mathrm{cross}}$), the most conflicted rank ($U_{\mathrm{order}}$), and, while the call limits above allow, $U_{\mathrm{edit}}$ and the escape moves. Configurations already evaluated are skipped by their constraint signature, so no configuration is rendered twice.
+
+The scoring is exact. Let $S=0.65\,s_{\mathrm{pos}}+0.35\,s_{\mathrm{ord}}$ be a stability score and $R=0.55\,q_{\mathrm{cr}}+0.45\,q_{\mathrm{geom}}$ a readability score, with the four scores defined in Sec.~\ref{sec:metrics}. A candidate is \emph{eligible} if it raises $R$ by more than 0.005, keeps $S$ at 60\% or more of its current value, and raises $\Dpos$ by at most 0.10. If no candidate is eligible, a \emph{fallback} candidate keeps 45\% of $S$ and gains at least 0.03 in $R$. The step moves to the eligible candidate with the largest ratio of $R$ gain to $S$ loss, with the loss floored at 0.02. The comparison is strict, so the first candidate probed wins a tie. The loop stops when $q_{\mathrm{cr}}\ge0.96$ and $q_{\mathrm{geom}}\ge0.92$, when no constraint is left, when no candidate is eligible or a fallback, or at 20 calls. Algorithm~\ref{alg:b6c} summarizes it.
+
+\begin{algorithm}[t]
+\caption{\m{B6c} (coupled conflict-unit relaxation)}
+\label{alg:b6c}
+\footnotesize
+\algline{}{\textbf{Input:} $G_t$, $L_t$, $G_{t+1}$; render budget $N=20$. \textbf{Output:} nondominated archive $\mathcal A$.}
+\algline{1}{$C\gets\textsc{PreFilter}(G_t,L_t,G_{t+1})$; render $C$; $n\gets1$ \hfill{\scriptsize(\m{B4_prefilt})}}
+\algline{2}{$\mathcal A\gets\{\text{baseline},\ \m{B4},\ \m{B4_prefilt}\}$; $cur\gets\m{B4_prefilt}$}
+\algline{3}{\textbf{while} $n<N$ \textbf{and} constraints remain \textbf{and not} ($q_{\mathrm{cr}}\ge0.96$ \textbf{and} $q_{\mathrm{geom}}\ge0.92$) \textbf{do}}
+\algline{4}{\hspace*{1em}score ranks and nodes by crossings, stretch, $N_1(\Delta G)$, cycles}
+\algline{5}{\hspace*{1em}$\mathcal U\gets$ capped candidate units: 2 ranks, 2 nodes, cross, order, edit, escape}
+\algline{6}{\hspace*{1em}\textbf{for each} $u\in\mathcal U$ with unseen signature \textbf{while} $n<N$ \textbf{do}}
+\algline{7}{\hspace*{2em}$C_u\gets\textsc{Release}(C,u)$; render $C_u$; $n\gets n+1$; add to $\mathcal A$}
+\algline{8}{\hspace*{1em}eligible $=\{u: R_u>R_{cur}+0.005,\ S_u\ge0.6\,S_{cur},\ \Delta D_{\mathrm{pos}}\le0.10\}$}
+\algline{9}{\hspace*{1em}\textbf{if} empty, use the fallback set ($S_u\ge0.45\,S_{cur}$, $R_u-R_{cur}\ge0.03$); \textbf{if} still empty, stop}
+\algline{10}{\hspace*{1em}$cur\gets\arg\max_u\,(R_u-R_{cur})/\max(0.02,\,S_{cur}-S_u)$; first wins ties}
+\algline{11}{\textbf{return} nondominated subset of $\mathcal A$}
+\end{algorithm}
+
+\textbf{The earlier searches.} \m{B6a} starts from full pinning (\m{B4}) and releases single constraints backward. At each step it probes the four most suspect constraints (crossing nodes, intra-rank edges, stretched edges, edit neighborhood), the batch of high-suspect ones, all remaining rank constraints, and the empty set, and moves to the probe with the best readability gain per stability loss. It uses at most 25 calls and reports the archive point with the lowest weighted sum of drift, order loss, and readability penalty. \m{B6b} grows a constraint set forward from \m{B1}. It ranks candidates by the displacement and degree of their nodes, adds them in batches up to 50\% of all candidates, rejects a batch that adds more than 25\% and at least 2 crossings or inflates the area by more than 25\%, and reports its state at the 25\% budget (at most 25 calls).
+
+\textbf{Why forward selection fails.} \m{B6b} failed: on synthetic E2--E4 its mean HV was 0.4082, below that of plain \m{B4} (0.4671) and \m{B4_prefilt} (0.4339), at a median of 12 \texttt{dot} calls (Table~\ref{tab:synth}). A plausible cause, which we did not isolate, is that adding one order edge to a node that is not pinned to a rank can change rank assignment elsewhere, so the gain of a single edge is not additive. \m{B6a} had the opposite weakness. In our forensic review of an early version on \texttt{pair\_099}, it scored 44 of 48 constraints as high suspects and dropped all 44 in one batch, which returned a stateless-like layout. \m{B6c} starts from the pre-filtered set, releases coupled units, and keeps every intermediate graph consistent with the pins that remain. In our data this succeeds where the other two did not.
+
+\subsection{Two operating points: \m{B6c_best} and \m{B6c_guard}}
+\label{sec:guard}
+A raw archive still needs one layout to show the user. We read the same archive with two selectors. They cost no extra renders and answer different needs. \m{B6c_best} is the balanced point: it picks the archive point with the highest utility $0.5\,S+0.5\,R+0.2\min(S,R)$, and breaks ties toward fewer active constraints. \m{B6c_guard} is the anti-collapse point. It applies three tiers in order, and enters a tier only if the previous one has no feasible point. Neither is a separate algorithm, and neither is the other's ablation: they are two choices from one search. Let $g=\Dpos(\m{B1})-\Dpos(\m{B4})$ be the stability gain of full pinning over the baseline (the baseline is \m{B0} on GitHub).
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}\setlength{\parsep}{0pt}
+\item \textbf{Stability floor} (tiers 1 and 2). If $g\ge 0.03$, require $\Dpos\le\Dpos(\m{B1})-0.60\,g$ and $\Rord\ge0.85$. That is, the point must close at least 60\% of the gap between the baseline and full pinning. If $g<0.03$, require $\Dpos\le\max(0.03,\Dpos(\m{B1}))$ and $\Rord\ge\min(0.85,\Rord(\m{B1}))$.
+\item \textbf{Tier 1.} Require $\Qad\le0.35$ and $\Qrd\le0.35$. Minimize $\dQcr$, breaking ties by area distortion plus length excess, then by $\Dpos$, then by more active constraints.
+\item \textbf{Tier 2.} Relax the distortion limit to $0.55$ and minimize normalized extra crossings plus $\Qad+\tfrac12\Qrd$.
+\item \textbf{Tier 3.} Maximize the point's hypervolume contribution (the product of its four scores). Exclude points that collapse to the baseline, meaning $\Dpos$ within 0.01 and crossings within 1 of it, if a point exists whose $\Dpos$ closes at least 25\% of $g$ with at most twice the baseline's crossings.
+\end{itemize}
+The thresholds are fixed constants in the code. We chose them before the GitHub and LLM runs. Sec.~\ref{sec:sens} re-scores the saved archives with other values for the drift scale, the stability floor, and the distortion limit.

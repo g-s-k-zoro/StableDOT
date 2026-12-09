@@ -1,0 +1,102 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,top=0.8in,bottom=0.85in,left=0.7in,right=0.7in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% ---- compact IEEE-like look using only core LaTeX ----
+\makeatletter
+\renewcommand{\thetable}{\Roman{table}}
+\renewcommand{\fnum@figure}{Fig.~\thefigure}
+\renewcommand{\fnum@table}{TABLE~\thetable}
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{\footnotesize\textbf{#1.} #2}%
+  \ifdim \wd\@tempboxa >\hsize
+    {\footnotesize\textbf{#1.} #2\par}
+  \else
+    \global \@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+\renewcommand\section{\@startsection{section}{1}{\z@}{1.2ex plus .3ex minus .2ex}{0.6ex plus .1ex}{\normalfont\normalsize\bfseries\scshape\centering}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.9ex plus .2ex minus .1ex}{0.4ex plus .1ex}{\normalfont\normalsize\itshape}}
+\renewcommand\thesection{\arabic{section}}
+\renewcommand\thesubsection{\thesection.\arabic{subsection}}
+\makeatother
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.7}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1em}
+\setlength{\bibsep}{1pt}
+\renewcommand{\bibfont}{\footnotesize}
+
+% ---- macros ----
+\newcommand{\m}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\Dpos}{D_{\mathrm{pos}}}
+\newcommand{\Rrank}{R_{\mathrm{rank}}}
+\newcommand{\Rord}{R_{\mathrm{ord}}}
+\newcommand{\Qcr}{Q_{\mathrm{cross}}}
+\newcommand{\dQcr}{\Delta Q_{\mathrm{cross}}}
+\newcommand{\Qad}{Q_{\mathrm{area\_dist}}}
+\newcommand{\Qrd}{Q_{\mathrm{ar\_dist}}}
+\newcommand{\Qlen}{Q_{\mathrm{len}}}
+% ---- algorithm float (custom; no algorithm/algpseudocode packages) ----
+\floatstyle{plaintop}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\newcommand{\algline}[2]{\noindent\makebox[1.3em][r]{\scriptsize #1}\hspace{0.5em}\parbox[t]{\dimexpr\linewidth-2.1em}{\raggedright #2}\par\vspace{1pt}}
+
+\hypersetup{pdftitle={StableDOT: Layout Continuity for Diagram-as-Code Under Restricted Control of Graphviz},pdfauthor={Ghanashyam Katti}}
+
+\begin{document}
+
+\title{\vspace{-0.4in}\textbf{StableDOT: Layout Continuity for Diagram-as-Code\\Under Restricted Control of a Black-Box Layered Engine}}
+\author{Ghanashyam Katti\\\small\texttt{gkatti6@gatech.edu}}
+\date{}
+\twocolumn[
+\begin{@twocolumnfalse}
+\maketitle
+\vspace{-0.5\baselineskip}
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\input{sections/abstract}
+\end{minipage}
+\end{center}
+\vspace{0.6\baselineskip}
+\end{@twocolumnfalse}
+]
+
+\input{sections/sec1_intro}
+\input{sections/sec2_background}
+\input{sections/sec3_method}
+\input{sections/sec4_setup}
+\input{sections/sec5_results}
+\input{sections/sec6_limits}
+\input{sections/sec7_related}
+\input{sections/sec8_conclusion}
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

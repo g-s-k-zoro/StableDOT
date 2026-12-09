@@ -1,0 +1,23 @@
+\begin{table}[t]
+\caption{Multi-turn LLM benchmark, all $150$ transitions (30 scenarios $\times$ 5 turns). Step: change from turn $t{-}1$ to $t$. Cumulative: change from the first diagram to turn $t$. Medians except HV (mean).}
+\label{tab:llm}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Step} & \multicolumn{3}{c}{Cumulative} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Method & $D_{\mathrm{pos}}$ & $Q_{\mathrm{area}}^{\mathrm{d}}$ & $D_{\mathrm{pos}}$ & p90 & HV & active \\
+\midrule
+\m{B0} & 0.0226 & 0.0 & 0.1239 & 0.2529 & 0.5047 & 0.0 \\
+\m{B1} & 0.0248 & 0.0358 & 0.0868 & 0.2483 & 0.4774 & 0.0 \\
+\m{B2} & 0.0239 & 0.1116 & 0.0556 & 0.1965 & 0.5172 & 5.0 \\
+\m{B3} & 0.0237 & 0.1779 & 0.159 & 0.2571 & 0.3802 & 5.0 \\
+\m{B4} & 0.0229 & 0.1867 & 0.1346 & 0.2568 & 0.4142 & 10.0 \\
+\m{B4_prefilt} & 0.0557 & 0.1405 & 0.1385 & 0.2263 & 0.4309 & 7.0 \\
+\m{B6a} & 0.0245 & 0.0494 & 0.1112 & 0.2481 & 0.4911 & 7.0 \\
+\m{B6c_best} & 0.0233 & 0.0373 & 0.0612 & 0.1974 & 0.5507 & 6.0 \\
+\m{B6c_guard} & 0.0243 & 0.0283 & 0.0641 & 0.2069 & 0.5336 & 3.5 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize active: median number of active constraints in the final layout.
+\end{table}

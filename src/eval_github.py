@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "stabledot-killt
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from evaluate import _stats_summary, _wilcoxon_paired, compute_hv_4d
+from extra_stats import METHOD_KEYS_INTER, intermediate_cutoff_counts, nested_summary
 from evaluate_v2 import (
     NORM_HV_REF,
     _beats_prefilt,
@@ -317,6 +318,10 @@ def _compose_github_fig6(
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tables-only", action="store_true", help="Rebuild T5/T6/fig6 from runs/github/github_eval_results.json without re-evaluating.")
+    tables_only = ap.parse_args().tables_only
     root = Path(__file__).resolve().parent.parent
     pairs_dir = root / "data_raw" / "github_pairs"
     runs_dir = root / "runs" / "github"
@@ -328,17 +333,21 @@ def main() -> None:
     pmap = {p["pair_id"]: p for p in pairs}
 
     os.environ["STABLEDOT_DOT_BIN"] = GV_141
-    gv_ver = get_graphviz_version(GV_141)
-    print(f"Evaluating {len(pairs)} GitHub commit pairs on {gv_ver}...")
-    t0 = time.time()
-    with concurrent.futures.ProcessPoolExecutor(
-        max_workers=6, initializer=_init_worker, initargs=(GV_141,)
-    ) as ex:
-        raw_res = list(ex.map(_eval_github_pair, pairs))
-    elapsed = time.time() - t0
-    results = [r for r in raw_res if r.get("valid")]
-    print(f"Completed {len(results)} valid GitHub pairs in {elapsed:.1f}s.")
-    (runs_dir / "github_eval_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    if tables_only:
+        results = json.loads((runs_dir / "github_eval_results.json").read_text(encoding="utf-8"))
+        print(f"Loaded {len(results)} cached GitHub results.")
+    else:
+        gv_ver = get_graphviz_version(GV_141)
+        print(f"Evaluating {len(pairs)} GitHub commit pairs on {gv_ver}...")
+        t0 = time.time()
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=6, initializer=_init_worker, initargs=(GV_141,)
+        ) as ex:
+            raw_res = list(ex.map(_eval_github_pair, pairs))
+        elapsed = time.time() - t0
+        results = [r for r in raw_res if r.get("valid")]
+        print(f"Completed {len(results)} valid GitHub pairs in {elapsed:.1f}s.")
+        (runs_dir / "github_eval_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
 
     # Export paper_evidence/datasets/github_corpus_manifest.csv (for valid evaluated pairs)
     valid_ids = {r["pair_id"] for r in results}
@@ -481,10 +490,16 @@ def main() -> None:
         if arch_bpf:
             hc["b6c_arch_beats_pf"] += 1
 
+    cut = intermediate_cutoff_counts(hard_cases, "B0", "B6c_best", prefilt_collapse_check=True)
+    legacy = {"b4_prefilt": hc["prefilt_solved"], "b6a": hc["b6a_inter_win"], "b6c_best": hc["b6c_best_inter_win"],
+              "b6c_guard": hc["b6c_guard_inter_win"], "b6c_arch": hc["b6c_arch_inter_win"]}
+    assert cut[0.60] == legacy, ("0.60 cutoff does not reproduce legacy counts", cut[0.60], legacy)
+    hc["inter_cutoffs"] = {f"{k:.2f}": v for k, v in cut.items()}
+
     paired = {}
     for scope_name, subset in [("E2-E4", e24), ("HardConflicts", hard_cases)]:
         if not subset:
-            paired[scope_name] = {"hv_means": {}, "hv_medians": {}, "hv_tests": {}, "metric_tests": {}}
+            paired[scope_name] = {"hv_means": {}, "hv_medians": {}, "hv_tests": {}, "nested": {}, "metric_tests": {}}
             continue
         hv_b0 = [float(r["methods"]["B0"]["hv_single"]) for r in subset]
         hv_b1 = [float(r["methods"]["B1"]["hv_single"]) for r in subset]
@@ -538,13 +553,22 @@ def main() -> None:
             },
             "hv_tests": {
                 "B4_prefilt_vs_B4": _wilcoxon_paired(hv_pf, hv_b4, True),
+                "B6c_best_vs_B0": _wilcoxon_paired(hv_b6c_b, hv_b0, True),
+                "B6c_best_vs_B4": _wilcoxon_paired(hv_b6c_b, hv_b4, True),
+                "B6c_best_vs_B4_prefilt": _wilcoxon_paired(hv_b6c_b, hv_pf, True),
                 "B6c_guard_vs_B0": _wilcoxon_paired(hv_g, hv_b0, True),
                 "B6c_guard_vs_B4": _wilcoxon_paired(hv_g, hv_b4, True),
                 "B6c_guard_vs_B4_prefilt": _wilcoxon_paired(hv_g, hv_pf, True),
-                "B6c_arch_vs_Static3": _wilcoxon_paired(hv_a, hv_s3, True),
+                "B6c_guard_vs_B6c_best": _wilcoxon_paired(hv_g, hv_b6c_b, True),
                 "B6c_arch_vs_B6a_arch": _wilcoxon_paired(hv_a, hv_6a_a, True),
             },
+            "nested": {
+                "B6c_arch_vs_Static3": nested_summary(hv_a, hv_s3),
+            },
             "metric_tests": {
+                "B6c_best_vs_B0": _pm("B6c_best", "B0"),
+                "B6c_best_vs_B4": _pm("B6c_best", "B4"),
+                "B6c_best_vs_B4_prefilt": _pm("B6c_best", "B4_prefilt"),
                 "B6c_guard_vs_B0": _pm("B6c_guard", "B0"),
                 "B6c_guard_vs_B4": _pm("B6c_guard", "B4"),
                 "B6c_guard_vs_B4_prefilt": _pm("B6c_guard", "B4_prefilt"),
@@ -553,9 +577,9 @@ def main() -> None:
 
     with (ev_dir / "tables" / "T6_github_stats_hv.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["scope", "category", "comparison_or_metric", "value_or_wtl", "med_diff", "rank_biserial", "p_value"])
+        w.writerow(["scope", "category", "comparison_or_metric", "value_or_wtl", "med_diff", "rank_biserial", "p_value", "ci95_lo", "ci95_hi"])
         nh = max(1, hc["total_hard"])
-        w.writerow(["HardConflicts", "anti_collapse", "hard_conflict_count", f"{hc['total_hard']}/{hc['total_e24']}", "", "", ""])
+        w.writerow(["HardConflicts", "anti_collapse", "hard_conflict_count", f"{hc['total_hard']}/{hc['total_e24']}", "", "", "", "", ""])
         for mk, cnt in [
             ("b6a_collapse_to_B0", hc["b6a_collapse"]),
             ("b6c_best_collapse_to_B0", hc["b6c_best_collapse"]),
@@ -568,19 +592,30 @@ def main() -> None:
             ("b6c_arch_inter_win", hc["b6c_arch_inter_win"]),
             ("b6c_arch_beats_prefilt", hc["b6c_arch_beats_pf"]),
         ]:
-            w.writerow(["HardConflicts", "anti_collapse", mk, f"{cnt}/{nh} ({100*cnt/nh:.1f}%)", "", "", ""])
+            w.writerow(["HardConflicts", "anti_collapse", mk, f"{cnt}/{nh} ({100*cnt/nh:.1f}%)", "", "", "", "", ""])
+        for ret_lbl, cnts in hc["inter_cutoffs"].items():
+            for mk in METHOD_KEYS_INTER:
+                c = cnts[mk]
+                w.writerow(["HardConflicts", "inter_win_cutoff", f"{mk}@{ret_lbl}", f"{c}/{nh} ({100*c/nh:.1f}%)", "", "", "", "", ""])
         lat_stats = _stats_summary([r["wall_ms"] for r in results])
-        w.writerow(["ALL", "latency_ms", "total_pipeline_per_pair", f"med={lat_stats['med']:.1f}", f"p90={lat_stats['p90']:.1f}", "", ""])
+        w.writerow(["ALL", "latency_ms", "total_pipeline_per_pair", f"med={lat_stats['med']:.1f}", f"p90={lat_stats['p90']:.1f}", "", "", "", ""])
 
         for sc in ["E2-E4", "HardConflicts"]:
             ps = paired[sc]
             for mk, hv_val in ps["hv_means"].items():
-                w.writerow([sc, "hv_mean", mk, f"{hv_val:.4f}", f"{ps['hv_medians'][mk]:.4f}", "", ""])
+                w.writerow([sc, "hv_mean", mk, f"{hv_val:.4f}", f"{ps['hv_medians'][mk]:.4f}", "", "", "", ""])
             for tk, wt in ps["hv_tests"].items():
-                w.writerow([sc, "wilcoxon_hv", tk, f"{wt['wins']}/{wt['ties']}/{wt['losses']}", f"{wt['med_diff']:+.4f}", f"{wt['rbc']:+.3f}", f"{wt['p']:.4g}"])
+                w.writerow([sc, "wilcoxon_hv", tk, f"{wt['wins']}/{wt['ties']}/{wt['losses']}", f"{wt['med_diff']:+.4f}", f"{wt['rbc']:+.3f}", f"{wt['p']:.4g}", "", ""])
             for ck, md in ps["metric_tests"].items():
                 for met, wt in md.items():
-                    w.writerow([sc, f"wilcoxon_{ck}", met, f"{wt['wins']}/{wt['ties']}/{wt['losses']}", f"{wt['med_diff']:+.4f}", f"{wt['rbc']:+.3f}", f"{wt['p']:.4g}"])
+                    w.writerow([sc, f"wilcoxon_{ck}", met, f"{wt['wins']}/{wt['ties']}/{wt['losses']}", f"{wt['med_diff']:+.4f}", f"{wt['rbc']:+.3f}", f"{wt['p']:.4g}", "", ""])
+            for nk, ns in ps["nested"].items():
+                n = ns["n"]
+                for lbl, key in (("strict_gain_frac", "strict"), ("gain_ge_0.01", "ge_001"), ("gain_ge_0.05", "ge_005")):
+                    w.writerow([sc, "nested_gain", f"{nk}_{lbl}", f"{ns[key]}/{n} ({100*ns[key]/max(1,n):.1f}%)", "", "", "", "", ""])
+                w.writerow([sc, "nested_gain", f"{nk}_negative_diffs", f"{ns['n_negative']}/{n}", "", "", "", "", ""])
+                w.writerow([sc, "nested_gain", f"{nk}_mean_dHV", f"{ns['mean']:.4f}", "", "", "", f"{ns['mean_ci'][0]:.4f}", f"{ns['mean_ci'][1]:.4f}"])
+                w.writerow([sc, "nested_gain", f"{nk}_median_dHV", f"{ns['median']:.4f}", "", "", "", f"{ns['median_ci'][0]:.4f}", f"{ns['median_ci'][1]:.4f}"])
 
     # Choose clean flagship real-world case for fig6
     if best_win_candidates:

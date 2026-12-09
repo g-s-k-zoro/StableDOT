@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\caption{Uniform re-timing (Graphviz 14.1.2, median of three runs per pair), E2--E4 pairs. Every timed block parses both graphs, emits DOT, renders, and computes the metrics. Times are median / p90 in ms for the deployed block, which includes the seed renders a standalone tool needs (\m{B0}, \m{B4}, and \m{B1} in canonical mode). Calls are medians of search renders / deployed renders. GitHub rows are split by graph size: small ($\le20$ nodes), medium (21--50), large ($>50$). \m{B6c_best} shares its measurement with \m{B6c_guard}.}
+\label{tab:runtime}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+ & & \m{B0} & \m{B4} & \multicolumn{2}{c}{\m{B6a}} & \multicolumn{2}{c}{\m{B6c_guard}} \\
+\cmidrule(lr){3-3}\cmidrule(lr){4-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Slice & $n$ & ms & ms & calls (s/d) & ms & calls (s/d) & ms \\
+\midrule
+Synthetic E2--E4 & 90 & 20.9 / 32.5 & 22.3 / 37.3 & 6.0 / 8.0 & 164.2 / 510.4 & 12.0 / 15.0 & 311.4 / 659.8 \\
+GitHub E2--E4 & 123 & 36.8 / 63.8 & 38.2 / 63.2 & 5.0 / 7.0 & 113.0 / 344.1 & 1.0 / 3.0 & 96.3 / 382.9 \\
+\quad small & 70 & 32.8 / 48.0 & 33.3 / 46.3 & 1.5 / 3.5 & 88.4 / 163.3 & 1.0 / 3.0 & 61.0 / 165.2 \\
+\quad medium & 36 & 41.4 / 93.2 & 42.4 / 90.0 & 6.0 / 8.0 & 154.2 / 592.9 & 7.5 / 9.5 & 202.0 / 549.8 \\
+\quad large & 17 & 52.3 / 287.2 & 54.6 / 345.9 & 7.0 / 9.0 & 234.0 / 2843.2 & 9.0 / 11.0 & 354.9 / 915.6 \\
+\bottomrule
+\end{tabular}
+\end{table*}

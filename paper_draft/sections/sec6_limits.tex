@@ -1,0 +1,52 @@
+\section{Failure Taxonomy, Practitioner Guidance, and Threats}
+\label{sec:limits}
+\subsection{Failure taxonomy}
+We list how \m{B6c_guard} fails on the 47 synthetic hard conflicts and on real commits.
+
+\textbf{(1) Cluster ceiling.} \texttt{newrank=true} ignores order edges between clusters (probe P4c), so whole clusters can swap sides after an edit whatever constraints we emit. Compound graphs show it. On the 22 compound E2--E4 pairs, \m{B4} has a median drift of 0.0766 against 0.1326 for \m{B1}, yet on \texttt{pair\_072} (Fig.~\ref{fig:compound}) the guard returns the canonical layout ($\Dpos=0.272$, $\Rord=0.18$, 41 crossings), while \m{B4} reaches 0.250 and 0.55 with 53 crossings. No DOT-level constraint we found fixes this. The pre-filter makes it worse: \m{B4_prefilt} has a mean HV of 0.3073 on compound graphs.
+
+\textbf{(2) Residual distortion.} In 13 of 47 hard conflicts the chosen layout exceeds the 0.35 distortion limit. These are mostly dense cyclic graphs with E4 edits, where even \m{B1} differs in height from \m{B0} because cycle breaking is sensitive to small changes.
+
+\textbf{(3) Stability floor miss.} One pair (\texttt{pair\_024}) fails the stability floor.
+
+\textbf{(4) Incomplete crossing repair.} On 18 of 47 pairs the guard removes less than 40\% of the excess crossings that \m{B4} introduces. Often \m{B4} had only 3--5 extra crossings, or \texttt{dot}'s crossing minimization jumped globally.
+
+\textbf{(5) Collapse.} The guard returns the stateless layout on 4 of 47 synthetic hard conflicts and on 24 of 46 GitHub ones (Sec.~\ref{sec:github}). On GitHub this is often the right answer, since \m{B0} is already stable.
+
+\textbf{(6) Engine hazards.} Record-shaped nodes and cross-cluster \texttt{rank=same} are hard failures on some Graphviz versions (Sec.~\ref{sec:background}). Our emission guards avoid them, but any constraint tool for DOT has to handle them. Static \m{B3} and \m{B4} still fail on 8 and 7 GitHub pairs, one of them through a rank-set cycle (Sec.~\ref{sec:github}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/case072.pdf}
+\caption{Failure case \texttt{pair\_072} (compound, edit class E2: the edit adds nodes). The guard's layout (e) equals the canonical one (b), and clusters swap sides under every method that cannot constrain inter-cluster order. Compare the horizontal order of the clusters in (a) with that in (b)--(e). Each cluster has one fill and box color in every panel, and new nodes are grey with a dashed outline. Panels are as in Fig.~\ref{fig:case102}.}
+\label{fig:compound}
+\end{figure*}
+
+\subsection{Practitioner decision matrix}
+Table~\ref{tab:decision} turns the results into advice. It is a summary of this paper's measurements and should be read with the limits below.
+
+\begin{table*}[t]
+\caption{Practitioner decision matrix. Each row is a situation, with the choice our data support and the main risk.}
+\label{tab:decision}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.2\textwidth}p{0.55\textwidth}@{}}
+\toprule
+Situation & Use & Evidence and caveat \\
+\midrule
+Pure formatting or reordering edit (E1) & \m{B0} or \m{B6c_guard} & On GitHub E1, \m{B0} 0.9625 and \m{B6c_guard} 0.9644 mean HV. Alphabetical \m{B1} drops to 0.7530. \\
+Hand-edited DOT in Git, small structural change & \m{B6c_best} for quality; \m{B6c_guard} for fewer collapses; \m{B0} if latency matters & On E2--E4, \m{B6c_best} 0.6387 against \m{B0} 0.5751 (34W/85T/4L, $p=2.95\times10^{-7}$); the guard 0.6067, not significant ($p=0.1023$). Neither fails to render (0.0\% against 5.69\% for \m{B4}). Deployed cost is 96.3\,ms against 36.8\,ms for \m{B0}. \\
+Generated or LLM-edited DOT, several turns & \m{B6c_guard} & Cumulative drift 0.0641 against 0.1239 for \m{B0}; constraint count stays near 5. \m{B2} drifts less (0.0556) but distorts area more. \\
+Graph with clusters & \m{B4} or \m{B6c_guard}, check the result & Clusters can still swap (\texttt{pair\_072}). Avoid \m{B4_prefilt} alone. \\
+Cannot tolerate any extra crossings & \m{B6c_guard} tier 1 & Selects the candidate with fewest excess crossings within a distortion limit of 0.35. \\
+Engine can be changed or patched & Consider ELK interactive mode & Same stability on synthetic E2--E4 but +18.5 median crossings; DOT constraints are not available. \\
+Need one layout per edit under tight latency & \m{B4} or \m{B2} & One render, 22.3\,ms on synthetic and 38.2\,ms on GitHub pairs (median), but \m{B4} fails on 5.69\% of GitHub E2--E4 pairs. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Threats to validity}
+\textbf{Construct validity.} $\Dpos$, $\Rord$, crossings, and distortion are proxies for mental-map preservation and readability. Archambault and Purchase examined experimentally how well map-preservation assumptions hold for human readers of dynamic graphs \citep{archambault2013}, and geometric measures like ours need not predict human performance. We ran no user study, so we claim geometric continuity and static readability proxies only, not faster or better comprehension. The hypervolume also depends on our normalization and reference point.
+
+\textbf{Internal validity.} The LLM benchmark uses one model with one decoding setting, so we cannot separate effects of the method from effects of that model's edit style. Sec.~\ref{sec:sens} varies the guard thresholds and the drift scale on the synthetic archives, and the method ranking holds, but we did not vary them on the GitHub or LLM data. We designed \m{B6c} and the guard after inspecting failures of an earlier version on five pairs of the synthetic suite itself (for example \texttt{pair\_102}, \texttt{pair\_099}, \texttt{pair\_024}), so the synthetic results are development-set results. We fixed the constants before the GitHub and LLM runs, so those runs are out of sample for the design. The hypervolume mapping (the 0.35 drift scale and the crossing and geometry scores) was chosen by us, and a different mapping could reorder close methods. The drift term has a cliff: $s_{\mathrm{pos}}$ is zero whenever $\Dpos\ge0.35$, and a single zero score sets the whole product to zero. At the default scale this affects 2.2\% of synthetic pairs for \m{B1} and for \m{B3} and no other method. At a scale of 0.25 it affects 20.0\% for \m{B0}, 23.3\% for \m{B1}, 15.6\% for \m{B3}, and 11.1\% for \m{B4_prefilt}, which lowers the baselines' means. The ranking of \m{B6c_best} and \m{B6c_guard} over \m{B4} survives that scale (Table~\ref{tab:sens}). The best-pick utility and the hypervolume share their four scores, so \m{B6c_best} is favored by the metric to some degree. Hypervolume tests are uncorrected for multiple comparisons, and several of the reported differences have $p$ between 0.05 and 0.11. Synthetic and GitHub pairs of one repository or generator template are not independent, and the Wilcoxon tests treat them as if they were.
+
+\textbf{External validity.} All Graphviz results come from a single backend, in two versions. The GitHub corpus has 43 repositories, mostly with licenses that did not state terms (163 of 201 pairs), and it is limited to files that parse and render. The ELK comparison drops every DOT attribute that ELK cannot express, so it is not a like-for-like comparison. Findings may not carry over to other DOT consumers, to Mermaid or PlantUML, or to very large graphs; our largest graph has 104 nodes.

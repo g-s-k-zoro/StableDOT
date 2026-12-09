@@ -38,6 +38,7 @@ FINAL_ALLOWLIST: Set[str] = STAGE0_ALLOWLIST | {
     "tables/T7_llm_multiturn.csv",
     "tables/T8_elk_comparison.csv",
     "tables/T9_runtime_and_ablation.csv",
+    "tables/T10_sensitivity.csv",
     "figures/fig6_github_pareto.svg",
     "figures/fig7_llm_drift_curve.svg",
     "figures/fig8_elk_vs_stabledot.svg",
@@ -213,7 +214,16 @@ def _check_cross_table_consistency(
                     errors.append(f"T9 cross-check: missing ({sl}, {method}) in source table for {ds}")
                     continue
                 _assert_close(r9["n"], r_src["n"], f"T9 {ds}.{method}.n", errors)
-                _assert_close(r9["dot_calls_med"], r_src["dot_calls_med"], f"T9 {ds}.{method}.dot_calls_med", errors)
+                # T2/T5 dot_calls_med counts the B4 seed render for B6a (call 1); T9 search_calls does not.
+                seed_offset = 1.0 if method in ("B6a", "B6a_arch") else 0.0
+                try:
+                    expected_calls = float(r_src["dot_calls_med"]) - seed_offset
+                    _assert_close(r9["search_calls_med"], f"{expected_calls}", f"T9 {ds}.{method}.search_calls_med", errors)
+                except ValueError:
+                    errors.append(f"T9 {ds}.{method}: non-numeric dot_calls_med in source table")
+                # deployed cost can only add renders, never remove them
+                if float(r9["deployed_calls_med"]) + 1e-9 < float(r9["search_calls_med"]):
+                    errors.append(f"T9 {ds}.{method}: deployed_calls_med < search_calls_med")
                 _assert_close(r9["norm_hv_e24_mean"], r_src["norm_hv_mean"], f"T9 {ds}.{method}.norm_hv_e24_mean", errors)
                 if method not in ("B6a_arch", "B6c_arch"):
                     for c9, c_src in (
@@ -237,6 +247,77 @@ def _check_cross_table_consistency(
                     ("norm_hv_e24_mean", "norm_hv_mean"),
                 ):
                     _assert_close(r9[c9], r8[c8], f"T9/T8 {ds}.{method}.{c9}", errors)
+
+
+def _frac_count(s: str) -> str:
+    """'18/47 (38.3%)' -> '18'."""
+    return s.split("/")[0].strip()
+
+
+def _check_revision_tables(loaded_tables: Dict[str, List[Dict[str, str]]], errors: List[str]) -> None:
+    """T3/T6 cutoff + nested rows and T10 defaults must agree with the legacy rows and with T2."""
+    t2 = _index_rows(loaded_tables.get("tables/T2_synthetic_stratified.csv", []), ["slice", "method"])
+    t3_rows = loaded_tables.get("tables/T3_synthetic_stats_hv.csv", [])
+    t6_rows = loaded_tables.get("tables/T6_github_stats_hv.csv", [])
+
+    def legacy_vs_cutoff(rows: List[Dict[str, str]], keys: List[str], tag: str) -> None:
+        idx = {tuple(r[k] for k in keys): r for r in rows}
+        for method in ("b4_prefilt", "b6a", "b6c_best", "b6c_guard", "b6c_arch"):
+            legacy_name = "b4_prefilt_inter_win" if method == "b4_prefilt" else f"{method}_inter_win"
+            for r in rows:
+                if r["comparison_or_metric"] != legacy_name:
+                    continue
+                key = tuple(r[k] for k in keys[:-1]) + (f"{method}@0.60",)
+                # swap category for the cutoff rows
+                cand = [x for x in rows if x["comparison_or_metric"] == f"{method}@0.60"
+                        and all(x[k] == r[k] for k in keys[:-1] if k not in ("category",))]
+                if not cand:
+                    errors.append(f"{tag}: missing cutoff row {method}@0.60")
+                    continue
+                if _frac_count(cand[0]["value_or_wtl"]) != _frac_count(r["value_or_wtl"]):
+                    errors.append(f"{tag}: {method}@0.60 ({cand[0]['value_or_wtl']}) != legacy {legacy_name} ({r['value_or_wtl']})")
+
+    if t3_rows:
+        legacy_vs_cutoff(t3_rows, ["gv_version", "scope", "category", "comparison_or_metric"], "T3")
+        for r in t3_rows:
+            if r["comparison_or_metric"].endswith("_negative_diffs") and _frac_count(r["value_or_wtl"]) != "0":
+                errors.append(f"T3 nested archive has negative HV differences: {r['value_or_wtl']}")
+            if "B6c_arch_vs_Static3" in r["comparison_or_metric"] and r["category"].startswith("wilcoxon"):
+                errors.append("T3 still reports a Wilcoxon test for the nested B6c_arch vs Static3 comparison")
+    if t6_rows:
+        legacy_vs_cutoff(t6_rows, ["scope", "category", "comparison_or_metric"], "T6")
+        for r in t6_rows:
+            if r["comparison_or_metric"].endswith("_negative_diffs") and _frac_count(r["value_or_wtl"]) != "0":
+                errors.append(f"T6 nested archive has negative HV differences: {r['value_or_wtl']}")
+            if "B6c_arch_vs_Static3" in r["comparison_or_metric"] and r["category"].startswith("wilcoxon"):
+                errors.append("T6 still reports a Wilcoxon test for the nested B6c_arch vs Static3 comparison")
+
+    t10 = loaded_tables.get("tables/T10_sensitivity.csv", [])
+    if t10 and t2:
+        for r in t10:
+            if r["sweep"] == "hv_drift_map" and r["setting"] == "D_cap=0.35 (default)" and r["method"] in (
+                "B0", "B1", "B2", "B3", "B4", "B4_prefilt", "B6a", "B6c_best", "B6c_guard", "B6a_arch", "B6c_arch",
+            ):
+                src = t2.get(("E2-E4", r["method"]))
+                if src is None:
+                    errors.append(f"T10 vs T2: missing E2-E4 {r['method']}")
+                    continue
+                _assert_close(r["mean_hv"], src["norm_hv_mean"], f"T10/T2 default D_cap {r['method']}.mean_hv", errors)
+        by = {(r["sweep"], r["setting"], r["method"]): r for r in t10}
+        ref = by.get(("reference", "stored", "B6c_guard"))
+        for key in (("guard_floor", "0.60g (default)", "B6c_guard"), ("guard_dist_cap", "0.35 (default)", "B6c_guard")):
+            row = by.get(key)
+            if ref is None or row is None:
+                errors.append(f"T10: missing default/reference guard row {key}")
+                continue
+            for col in ("mean_hv", "collapse_hard", "inter_win_050", "inter_win_060", "inter_win_070", "median_q_area_dist"):
+                _assert_close(row[col], ref[col], f"T10 default {key[0]}.{col} vs stored guard", errors)
+        t3_guard = {r["comparison_or_metric"]: r["value_or_wtl"] for r in t3_rows if r["gv_version"] == "14.1.2"}
+        if ref is not None and t3_guard:
+            if "b6c_guard_collapse_to_B1" in t3_guard:
+                _assert_close(ref["collapse_hard"], _frac_count(t3_guard["b6c_guard_collapse_to_B1"]), "T10/T3 guard collapse", errors)
+            if "b6c_guard_inter_win" in t3_guard:
+                _assert_close(ref["inter_win_060"], _frac_count(t3_guard["b6c_guard_inter_win"]), "T10/T3 guard inter_win", errors)
 
 
 def _check_json_no_nan(obj, path_str: str, errors: List[str]) -> None:
@@ -306,6 +387,7 @@ def verify_bundle(ev_dir: Path, stage: str) -> int:
                     errors.append(f"{tname}: mismatched sample counts in slice {sl}: {nset}")
 
     _check_cross_table_consistency(loaded_tables, errors)
+    _check_revision_tables(loaded_tables, errors)
 
     # Cross-check SHA256s in EVIDENCE_MANIFEST.md
     manifest_p = ev_dir / "EVIDENCE_MANIFEST.md"
