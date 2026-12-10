@@ -62,10 +62,13 @@
 \newcommand{\Sstab}{S_{\mathrm{stab}}}
 \newcommand{\Sread}{S_{\mathrm{read}}}
 % ---- algorithm float (custom; no algorithm/algpseudocode packages) ----
-\floatstyle{plaintop}
+\floatstyle{ruled}
 \newfloat{algorithm}{tbp}{loa}
 \floatname{algorithm}{Algorithm}
-\newcommand{\algline}[2]{\noindent\makebox[1.3em][r]{\scriptsize #1}\hspace{0.5em}\parbox[t]{\dimexpr\linewidth-2.1em}{\raggedright #2}\par\vspace{1pt}}
+\captionsetup[algorithm]{labelsep=space,font=normalsize,justification=raggedright,singlelinecheck=false}
+% \algline{number}{indent level}{text}: numbered pseudocode line, "n:" in the margin
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\algline}[3]{\noindent\makebox[1.5em][r]{\small #1:}\hspace{0.9em}\hspace*{\dimexpr 1.5em*#2\relax}\parbox[t]{\dimexpr\linewidth-2.4em-1.5em*#2\relax}{\raggedright #3}\par\vspace{2pt}}
 
 \hypersetup{pdftitle={StableDOT: Keeping Graphviz Layouts Stable Across Edits Using Only DOT Constraints},pdfauthor={Ghanashyam Katti}}
 
@@ -357,7 +360,7 @@ In a uniform timing harness (Appendix~E), \m{B6c_guard} makes a median of 12 sea
 The drift scale 0.35 in the hypervolume, the guard's stability floor of $0.60\,g$, and its distortion limit of 0.35 are constants we chose. We re-scored the saved synthetic E2--E4 archives with other values (Appendix~C). The method ranking does not change. Under drift scales of 0.25, 0.35, and 0.50, and under an exponential mapping of drift, \m{B6c_best} ranks first and \m{B6c_guard} second among single layouts, and \m{B6c_arch} first and \m{Static3} second among archives. Absolute values move: the mean HV of \m{B6c_guard} runs from 0.492 at a scale of 0.25 to 0.592 at 0.50. The guard's collapse count stays at 4 of 47 for every floor and limit we tried. Intermediate-win counts follow the floor: raising it to $0.70\,g$ gives 16 wins at every cutoff, against 18, 18, and 13 at the default, which is why we report all three cutoffs.
 
 
-\section{Limitations, Guidance, and Related Work}
+\section{Limitations and Related Work}
 \label{sec:limits}
 
 \subsection{Where \StableDOT fails}
@@ -372,29 +375,6 @@ We list how \m{B6c_guard} fails on the 47 synthetic hard conflicts, and what the
 \item \emph{Engine hazards.} Record-shaped nodes and cross-cluster \m{rank=same} are hard failures on some Graphviz versions (Section~\ref{sec:background}). Our emission rules avoid them, but any constraint tool for \DOT has to handle them.
 \end{itemize}
 
-\subsection{Practical guidance}
-Table~\ref{tab:decision} turns the results into advice. It summarizes this paper's measurements and should be read with the limits of Section~\ref{sec:threats}.
-
-
-\begin{table}[tbp]
-\caption{Practical guidance. Each row is a situation, the choice our data support, and the evidence with its main risk. Two further cases are in Appendix~C.}
-\label{tab:decision}
-\centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
-\newcommand{\pc}[1]{\raggedright\arraybackslash #1}
-\begin{tabular}{@{}>{\pc}p{0.2\linewidth} >{\pc}p{0.2\linewidth} >{\pc}p{0.54\linewidth}@{}}
-\toprule
-Situation & Use & Evidence and risk \\
-\midrule
-Formatting-only edit (E1) & \m{B0} or \m{B6c_guard}; not \m{B1} & GitHub E1: mean HV 0.963 for \m{B0}, 0.964 for \m{B6c_guard}, and 0.753 for \m{B1}. \\
-Hand-edited file in Git, small structural change & \m{B6c_best}; \m{B0} if latency matters & E2--E4: mean HV 0.639 for \m{B6c_best} against 0.575 for \m{B0} (34 wins, 85 ties, 4 losses; $p=2.95\times10^{-7}$); the guard reaches 0.607, not significant ($p=0.10$). Neither fails to render, while \m{B4} fails on 5.69\%. Deployed cost is 96\,ms against 37\,ms for \m{B0}. \\
-Generated or LLM-edited file, several turns & \m{B6c_best}; \m{B6c_guard} if area distortion or constraint count matters most & Cumulative drift 0.061 and 0.064, against 0.124 for \m{B0}; static pinning (\m{B4}) reaches 0.161 by turn 5. The guard has lower step-wise area distortion (0.028 against 0.037) and fewer active constraints (3.5 against 6.0). \\
-Graph with clusters & \m{B6c_guard}; check the result & Clusters can still swap sides (\m{pair_072}). Avoid \m{B4_prefilt} alone, which has a mean HV of 0.307 on compound pairs. \\
-Engine can be changed or patched & Consider ELK interactive mode & Same drift as \m{B6c_guard} on synthetic E2--E4, but 18.5 more crossings per pair at the median; \DOT constraints are not available. \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-
 \subsection{Threats to validity}
 \label{sec:threats}
 \textbf{Construct validity.} $\Dpos$, $\Rord$, crossings, and distortion are proxies for mental-map preservation and readability. Archambault and Purchase examined experimentally how well the map-preservation assumptions hold for human readers of dynamic graphs \citep{archambault2013}, and geometric measures like ours need not predict human performance. We ran no user study, so we claim geometric continuity and static readability proxies only, not faster or better comprehension. The hypervolume also depends on our normalization and reference point.
@@ -403,7 +383,7 @@ Engine can be changed or patched & Consider ELK interactive mode & Same drift as
 
 \textbf{External validity.} All Graphviz results come from one engine in two versions. The GitHub corpus has 43 repositories, mostly with licenses that state no terms (163 of 201 pairs), and is limited to files that parse and render. The ELK comparison drops every \DOT attribute that ELK cannot express. The findings may not carry over to other \DOT consumers, to Mermaid or PlantUML, or to graphs much larger than ours (the largest has 104 nodes).
 
-\subsection{Related work not covered above}
+\subsection{Further related work}
 Besides the work discussed in Section~\ref{sec:intro}, Cohen et al.\ gave an early framework for dynamic graph drawing \citep{cohen1992}. Diehl et al.\ proposed foresighted layout, which looks ahead over a whole sequence of graphs to preserve the mental map \citep{diehl2001}, and North and Woodhull extended incremental layered drawing to online hierarchical drawing \citep{north2002}. All of these change the layout algorithm. On the engine side, Schulze et al.\ studied layered drawing with port constraints \citep{schulze2014}, and Domr\"os and von Hanxleden studied how the order of the input model and other diagram controls steer Sugiyama layouts \citep{domros2024}. These give users control through the engine's own interface, which a fixed \dotbin does not offer.
 
 
@@ -455,22 +435,22 @@ The four rules are listed in Section~\ref{sec:b6c}. Cycles in $G_t$ and $G_{t+1}
 
 \textbf{Acceptance.} With $\Sstab$ and $\Sread$ as in Section~\ref{sec:metrics}, a candidate is \emph{eligible} if it raises $\Sread$ by more than 0.005, keeps $\Sstab$ at 60\% or more of its current value, and raises $\Dpos$ by at most 0.10. If no candidate is eligible, a \emph{fallback} candidate keeps 45\% of $\Sstab$ and gains at least 0.03 in $\Sread$. The step moves to the eligible candidate with the largest ratio of $\Sread$ gain to $\Sstab$ loss, with the loss floored at 0.02. The comparison is strict, so the first candidate probed wins a tie. The loop stops when $\qcross\ge0.96$ and $\qgeom\ge0.92$, when no constraint is left, when no candidate is eligible or a fallback, or at 20 calls. Algorithm~\ref{alg:b6c} summarizes it.
 
-\begin{algorithm}[t]
-\caption{\m{B6c} (coupled conflict-unit relaxation)}
+\begin{algorithm}[H]
+\caption{\m{B6c}: coupled conflict-unit relaxation}
 \label{alg:b6c}
-\footnotesize
-\algline{}{\textbf{Input:} $G_t$, $L_t$, $G_{t+1}$; render budget $N=20$. \textbf{Output:} nondominated archive $\mathcal A$.}
-\algline{1}{$C\gets\textsc{PreFilter}(G_t,L_t,G_{t+1})$; render $C$; $n\gets1$ \hfill{\scriptsize(\m{B4_prefilt})}}
-\algline{2}{$\mathcal A\gets\{\text{baseline},\ \m{B4},\ \m{B4_prefilt}\}$; $cur\gets\m{B4_prefilt}$}
-\algline{3}{\textbf{while} $n<N$ \textbf{and} constraints remain \textbf{and not} ($\qcross\ge0.96$ \textbf{and} $\qgeom\ge0.92$) \textbf{do}}
-\algline{4}{\hspace*{1em}score ranks and nodes by crossings, stretch, $N_1(\Delta G)$, cycles}
-\algline{5}{\hspace*{1em}$\mathcal U\gets$ capped candidate units: 2 ranks, 2 nodes, cross, order, edit, escape}
-\algline{6}{\hspace*{1em}\textbf{for each} $u\in\mathcal U$ with unseen signature \textbf{while} $n<N$ \textbf{do}}
-\algline{7}{\hspace*{2em}$C_u\gets\textsc{Release}(C,u)$; render $C_u$; $n\gets n+1$; add to $\mathcal A$}
-\algline{8}{\hspace*{1em}eligible $=\{u: \Sread(u)>\Sread(cur)+0.005,\ \Sstab(u)\ge0.6\,\Sstab(cur),\ \Delta\Dpos\le0.10\}$}
-\algline{9}{\hspace*{1em}\textbf{if} empty, use the fallback set ($\Sstab(u)\ge0.45\,\Sstab(cur)$, $\Sread(u)-\Sread(cur)\ge0.03$); \textbf{if} still empty, stop}
-\algline{10}{\hspace*{1em}$cur\gets\arg\max_u\,(\Sread(u)-\Sread(cur))/\max(0.02,\,\Sstab(cur)-\Sstab(u))$; first wins ties}
-\algline{11}{\textbf{return} nondominated subset of $\mathcal A$}
+\algline{1}{0}{\kw{Input:} graphs $G_t$, $G_{t+1}$, previous layout $L_t$, render budget $N=20$}
+\algline{2}{0}{\kw{Output:} nondominated archive $\mathcal A$}
+\algline{3}{0}{$C\gets\textsc{PreFilter}(G_t,L_t,G_{t+1})$; render $C$; $n\gets1$}
+\algline{4}{0}{$\mathcal A\gets\{\text{baseline},\ \m{B4},\ \m{B4_prefilt}\}$}
+\algline{5}{0}{\kw{while} $n<N$, constraints remain, and not ($\qcross\ge0.96$ and $\qgeom\ge0.92$) \kw{do}}
+\algline{6}{1}{$\mathcal U\gets$ capped candidate units (ranks, nodes, cross, order, edit, escape)}
+\algline{7}{1}{\kw{for each} $u\in\mathcal U$ with an unseen signature, while $n<N$ \kw{do}}
+\algline{8}{2}{$C_u\gets\textsc{Release}(C,u)$; render $C_u$; $n\gets n+1$; add to $\mathcal A$}
+\algline{9}{1}{\kw{end for}}
+\algline{10}{1}{$\mathcal E\gets$ eligible units; if empty, the fallback units; if still empty, \kw{stop}}
+\algline{11}{1}{$C\gets C_u$ for the $u\in\mathcal E$ with the largest $\Sread$ gain per $\Sstab$ loss}
+\algline{12}{0}{\kw{end while}}
+\algline{13}{0}{\kw{return} the nondominated subset of $\mathcal A$}
 \end{algorithm}
 
 \subsection{Selectors}
@@ -501,7 +481,7 @@ Both selectors read the same archive. Let $g=\Dpos(\m{B1})-\Dpos(\m{B4})$ (with 
 Four synthetic pairs show how the picks behave on larger graphs, and the last subsection describes how the example of Figure~\ref{fig:teaser} was found. In each case figure, panels (a)--(e) are the previous layout $L_t$, \m{B1}, \m{B4}, \m{B4_prefilt}, and \m{B6c_guard}. A node keeps one fill color in every panel, set by its left-to-right position in $L_t$, and nodes that are new in $G_{t+1}$ are grey with a dashed outline. Node labels are omitted.
 
 \subsection{A cyclic graph: \m{pair_052}}
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/case052.pdf}
 \caption{\m{pair_052} (cyclic, E4; 30 nodes, 52 edges). Canonical rendering (b) shifts nodes substantially and keeps only part of the old order; static pinning (c) restores the order but adds many crossings; \m{B6c_guard} (e) lies between the two.}
@@ -509,7 +489,7 @@ Four synthetic pairs show how the picks behave on larger graphs, and the last su
 \end{figure}
 
 \subsection{A non-collapsed pick: \m{pair_102}}
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/case102.pdf}
 \caption{\m{pair_102} (symmetric, E2). \m{B6c_guard} (e) finds a layout that is neither the canonical rendering (b) nor full pinning (c).}
@@ -517,7 +497,7 @@ Four synthetic pairs show how the picks behave on larger graphs, and the last su
 \end{figure}
 
 \subsection{Pinning flattens the drawing: \m{pair_024}}
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/case024.pdf}
 \caption{\m{pair_024} (DAG, E4). Full pinning (c) flattens the drawing (area distortion above 1), and releasing \m{rank=same} on selected ranks removes the flattening in \m{B6c_guard} (e).}
@@ -525,7 +505,7 @@ Four synthetic pairs show how the picks behave on larger graphs, and the last su
 \end{figure}
 
 \subsection{A failure: \m{pair_072}}
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/case072.pdf}
 \caption{Failure case \m{pair_072} (compound, E2: the edit adds nodes). The layout of \m{B6c_guard} (e) equals the canonical one (b), and the clusters swap sides under every method that cannot constrain the order between clusters. Compare the horizontal order of the clusters in (a) with that in (b)--(e). Each cluster has one fill and box color in every panel.}
@@ -549,7 +529,7 @@ Table~\ref{tab:probes} summarizes the probe results. The exact messages are as f
 
 \subsection{Synthetic suite}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Synthetic suite, edit classes E2--E4 ($n=90$, Graphviz 14.1.2; data: T2 and T3). Upper block: single layouts, medians over pairs. Lower block: nondominated archives. HV is the mean normalized hypervolume over the 90 pairs and HV$_{\mathrm{hc}}$ over the 47 hard conflicts; ``--'' means not computed.}
 \label{tab:synth}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -578,7 +558,7 @@ Method & $\Dpos$ & $\Rrank$ & $\Rord$ & $\dQcr$ & $\Qad$ & calls & HV & HV$_{\ma
 \end{table}
 
 
-\begin{table}[tbp]
+\begin{table}[H]
 \caption{Hard conflicts (47 synthetic pairs, 46 GitHub pairs), counts of pairs. \emph{Collapse}: the pick falls back to the stateless baseline (\m{B1} on synthetic, \m{B0} on GitHub). \emph{Win@$\rho$}: a genuine intermediate win at stability cutoff $\rho=50$, 60, or 70\% (Section~\ref{sec:setup}); for \m{B6c_arch}, any archive point may qualify. The 60\% column equals the guard's own floor, so it favors \m{B6c_guard} by construction.}
 \label{tab:hard_full}
 \centering\footnotesize\setlength{\tabcolsep}{5pt}
@@ -597,9 +577,11 @@ Method & collapse & win@50 & win@60 & win@70 & & collapse & win@50 & win@60 & wi
 \end{tabular}
 \end{table}
 
+On the 47 synthetic hard conflicts, \m{B6c_guard} used its first tier on 32 pairs, its second on 6, and its third on 9.
+
 \subsection{Cross-version check}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Cross-version check on the synthetic suite, E2--E4 ($n=90$; data: T3 and T4). Medians over pairs of drift and of HV, and mean HV; for archives, the HV of the archive. The ranking of methods by mean HV is the same on both Graphviz versions.}
 \label{tab:xver}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -625,7 +607,7 @@ Method & 2.43.0 & 14.1.2 & 2.43.0 & 14.1.2 & 2.43.0 & 14.1.2 \\
 
 \subsection{GitHub corpus}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{GitHub corpus, edit classes E2--E4 ($n=123$, of which 46 hard conflicts; Graphviz 14.1.2; data: T5 and T6). Constrained methods are applied to the developer's own \DOT. Medians over pairs, except HV, which is a mean (HV$_{\mathrm{hc}}$ over the 46 hard conflicts). Lower block: nondominated archives.}
 \label{tab:github}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -655,12 +637,9 @@ Method & fail & $\Dpos$ & $\Rrank$ & $\Rord$ & $\dQcr$ (p90) & $\Qad$ & calls & 
 \subsection{Render failures on the GitHub corpus}
 On the full corpus, static \m{B4} fails on 7 of 201 pairs (3.48\%; all 7 are E2--E4, so 5.69\% of 123) and static \m{B3} on 8 (3.98\%). The pre-filtered and searched methods fail on none. Seven pairs fail in both \m{B3} and \m{B4}, each because a \m{rank=same} group holds two record-shaped nodes joined by an existing edge (probe P5c). The eighth pair, \m{gh_0051} (96 nodes, one cycle, no record shapes), fails only in \m{B3}: its twelve \m{rank=same} groups and the graph's own edges form a cycle over rank sets, and \dotbin exits with \m{trouble in init_rank} on both versions. \m{B4} renders the same pair, with a spline-routing warning, after its 70 extra order edges are added. We report that outcome and do not claim that \m{B4} repairs the cycle.
 
-\subsection{Guard tiers}
-On the 47 synthetic hard conflicts, \m{B6c_guard} used its first tier on 32 pairs, its second on 6, and its third on 9.
-
 \subsection{Paired statistics}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Paired comparisons on normalized hypervolume (data: T3 and T6). Methods that do not contain one another are compared with a paired two-sided Wilcoxon signed-rank test. W/T/L counts pairs where the first-named method has higher, equal, or lower HV; $r_{\mathrm{rb}}=(W-L)/(W+L)$. No correction for multiple comparisons.}
 \label{tab:wilcoxon}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -692,7 +671,7 @@ Data & Comparison & \multicolumn{3}{c}{E2--E4} & \multicolumn{3}{c}{Hard conflic
 
 \end{table}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Gain of the archive \m{B6c_arch} over \m{Static3} (data: T3 and T6). Strict gain means $\Delta\mathrm{HV}>10^{-6}$. Intervals are 95\% percentile bootstrap intervals (10,000 resamples of pairs). The archive contains the points of \m{Static3}, so no difference is negative (last column).}
 \label{tab:nested}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -709,7 +688,7 @@ GitHub & Hard conflicts (46) & 20/46 (43.5\%) & 16/46 (34.8\%) & 8/46 (17.4\%) &
 
 \end{table}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Measure-by-measure comparison against \m{B0} on GitHub E2--E4 ($n=123$; data: T6). W/T/L counts pairs where the pick is better, equal, or worse on the measure (lower is better for all four). Paired two-sided Wilcoxon signed-rank test.}
 \label{tab:measures}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -733,7 +712,7 @@ Pick & Measure & W/T/L & $r_{\mathrm{rb}}$ & $p$ \\
 
 \subsection{Multi-turn LLM edits}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Multi-turn LLM benchmark, all 150 transitions (30 scenarios $\times$ 5 turns; data: T7). Step: change from turn $t-1$ to $t$. Cumulative: change from the first diagram to turn $t$. Medians, except HV, which is a mean; active: median number of active constraints in the final layout.}
 \label{tab:llm}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -757,7 +736,7 @@ Method & $\Dpos$ & $\Qad$ & $\Dpos$ & $\Dpos$ p90 & $\Rord$ & HV & active \\
 
 \end{table}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Cumulative drift and order retention from the first diagram, by turn (medians over the 30 scenarios; data: T7). These are the values plotted in Figure~\ref{fig:llm}.}
 \label{tab:llmturns}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -777,7 +756,7 @@ Method & $\Dpos$ & $\Rord$ & $\Dpos$ & $\Rord$ & $\Dpos$ & $\Rord$ & $\Dpos$ & $
 
 \end{table}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Step-wise order retention $\Rord$ ($t-1\to t$), median over the 30 scenarios, by turn (data: T7).}
 \label{tab:llmsteps}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -799,14 +778,14 @@ Method & $t=1$ & $t=2$ & $t=3$ & $t=4$ & $t=5$ \\
 \subsection{ELK comparison}
 Figure~\ref{fig:elk} and Table~\ref{tab:elk} compare the Graphviz methods with ELK Layered. Each engine's measures are taken against its own stateless layout, so drift is comparable across methods of one engine but not across engines. On synthetic E2--E4, \m{ELK_interactive} matches the stability of \m{B6c_guard} (median drift 0.0645, $\Rord=1.0$) but has a median of 59.0 crossings, against 38.5 for stateless ELK (18.5 more per pair at the median), and an area distortion of 0.290. On GitHub E2--E4 it adds 8.0 crossings at the median and has an area distortion of 0.439. \m{ELK_model_order} adds no crossings at the median but drifts far more (0.164 on synthetic, 0.153 on GitHub).
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/fig6_elk.pdf}
 \caption{Black-box \StableDOT methods against white-box ELK (\m{elkjs} 0.12.2) on E2--E4: median drift against median number of crossings. Hollow markers are ELK. Drift is measured against each engine's own previous layout, and ELK runs without the \DOT constraint attributes, so the comparison is not like for like.}
 \label{fig:elk}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Black-box Graphviz 14.1.2 against white-box \m{elkjs} 0.12.2, E2--E4 (data: T8; medians, HV is a mean). $\Qcr$ is the absolute number of visible crossings. $\dQcr$ and $\Qad$ are relative to each engine's own stateless run (\m{B0} or \m{ELK_stateless}), as is the drift to each engine's own previous layout. ELK runs without the \DOT constraint attributes (Appendix~E).}
 \label{tab:elk}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -838,7 +817,7 @@ Method & $\Dpos$ & $\Rord$ & $\Qcr$ & $\dQcr$ & $\Qad$ & HV \\
 
 \subsection{Runtime}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Uniform re-timing (Graphviz 14.1.2, median of three runs per pair; data: T9). Every timed block parses both graphs, emits \DOT, renders, and computes the measures. Times are median / 90th percentile in ms for the deployed block, which includes the renders a standalone tool needs for the starting points. Calls are medians of search renders / deployed renders. \m{B6c_best} shares its measurement with \m{B6c_guard}.}
 \label{tab:runtime}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -860,7 +839,7 @@ GitHub E2--E4 & 123 & 36.8 / 63.8 & 38.2 / 63.2 & 5.0 / 7.0 & 113.0 / 344.1 & 1.
 
 \subsection{Sensitivity to the fixed constants}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Sensitivity of the synthetic E2--E4 results ($n=90$) to the drift mapping, by deterministic re-scoring of the saved archives (data: T10). Mean HV under four mappings; archive values are lower bounds under non-default mappings.}
 \label{tab:sens}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -877,7 +856,7 @@ $\exp(-\Dpos/0.20)$ & 0.2816 & 0.4223 & 0.5322 & 0.4907 & 0.5406 & 0.5834 \\
 
 \end{table}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Sensitivity of \m{B6c_guard} to its stability floor and distortion limit on the 47 synthetic hard conflicts (data: T10). Collapse: pairs where the pick falls back to \m{B1}. Wins@50/60/70: genuine intermediate wins at the three cutoffs.}
 \label{tab:sens2}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -896,7 +875,7 @@ limit 0.45 & 0.5493 & 4/47 & 18 / 18 / 13 \\
 
 \end{table}
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Percentage of the 90 synthetic E2--E4 pairs on which a method's hypervolume is zero, because $\spos=0$ (drift at or above the scale), by drift scale (data: T10).}
 \label{tab:cliff}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
@@ -912,8 +891,6 @@ scale 0.50 & 0.0 & 2.2 & 0.0 & 2.2 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
 
 \end{table}
 
-\subsection{Further guidance}
-Two cases from the practitioner guidance (Table~\ref{tab:decision}) are left out of the main text. If no extra crossings can be tolerated, use \m{B6c_guard}: its first tier picks the candidate with the fewest excess crossings within a distortion limit of 0.35. If only one render per edit is affordable, use \m{B4} or \m{B2}, which take about 22\,ms on synthetic pairs and 38 to 40\,ms on GitHub pairs (medians), but \m{B4} fails on 5.69\% of the GitHub E2--E4 pairs.
 
 \FloatBarrier
 
@@ -949,7 +926,7 @@ Requested edit:
 If the answer has no \DOT block, does not parse, or does not render, the same message is sent again with a note that gives the error and asks for a fix, at most twice. The model's chain of outputs is shared by all methods: each method reads constraints off its own previous layout and applies them to the new graph, and \m{B0} is the model's output as written.
 
 \subsection{Turn types and instructions}
-\begin{table}[t]
+\begin{table}[H]
 \caption{The five turn types and their instructions. Placeholders are filled per domain as shown. Edit classes over the 150 transitions: E4 105, E1 39, E2 6.}
 \label{tab:llmprompts}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}

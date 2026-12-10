@@ -16,7 +16,7 @@ n_ok = 0
 
 
 PROSE = "".join((Path(__file__).resolve().parents[1] / "sections" / fn).read_text(encoding="utf-8") for fn in ("sec1_intro.tex", "sec2_background.tex", "sec3_method.tex", "sec4_setup.tex", "sec5_results.tex", "sec6_limits.tex", "appB_cases.tex", "appC_tables.tex", "appD_llm.tex", "appE_provenance.tex", "abstract.tex", "sec8_conclusion.tex"))
-for _t in ("tab_headline.tex", "tab_decision.tex"):
+for _t in ("tab_headline.tex",):
     PROSE += (Path(__file__).resolve().parents[1] / "tables" / _t).read_text(encoding="utf-8")
 
 
@@ -148,7 +148,6 @@ chk("B4 fail E2-E4", "5.69", fmt(G("B4", "fail_rate") * 100, 2))
 chk("B4 fail ALL", "3.48", fmt(strat(T5, "ALL", "B4", "fail_rate") * 100, 2))
 chk("B3 fail ALL", "3.98", fmt(strat(T5, "ALL", "B3", "fail_rate") * 100, 2))
 chk("others never fail", True, all(G(m, "fail_rate") == 0 for m in ("B0", "B1", "B4_prefilt", "B6c_best", "B6c_guard")))
-chk("E1 HV B0/B1/guard", "0.963 0.753 0.964", " ".join(fmt(G(m, "norm_hv_mean", "E1")) for m in ("B0", "B1", "B6c_guard")))
 chk("GH class counts", "78 37 5 81", " ".join(fmt(G("B0", "n", s), 0) for s in ("E1", "E2", "E3", "E4")))
 chk("GH E2-E4 n", "123", fmt(G("B0", "n"), 0))
 
@@ -215,7 +214,7 @@ chk("floor 0.70g wins", "16 16 16", f"{fl['inter_win_050']} {fl['inter_win_060']
 chk("default wins", "18 18 13", f"{df['inter_win_050']} {df['inter_win_060']} {df['inter_win_070']}")
 
 
-# ---------------- 6 limitations, guidance, threats
+# ---------------- 6 limitations, threats
 C22 = lambda m, c: strat(T2, "compound_E2-E4", m, c)
 chk("compound HV guard/B4/prefilt", "0.521 0.458 0.307", " ".join(fmt(C22(m, "norm_hv_mean")) for m in ("B6c_guard", "B4", "B4_prefilt")))
 s72 = [x for x in json.loads((EV.parents[1] / "stabledot-killtest" / "results" / "stage0_gv141.json").read_text()) if x["pair_id"] == "pair_072"][0]["methods"]
@@ -236,8 +235,6 @@ gm = [r for r in csv.DictReader(open(EV.parent / "datasets" / "github_corpus_man
 chk("licenses NOASSERTION", "163", sum(r["license"] == "NOASSERTION" for r in gm))
 chk("manifest pairs / repos / max nodes", "201 43 104", f"{len(gm)} {len({r['repo'] for r in gm})} {max(max(int(r['n_nodes_t']), int(r['n_nodes_t1'])) for r in gm)}")
 chk("B2/B4 single-render ms", "22 22 38 40", f"{fmt(T9r('synthetic','B4','deployed_ms_med'),0)} {fmt(T9r('synthetic','B2','deployed_ms_med'),0)} {fmt(T9r('github','B4','deployed_ms_med'),0)} {fmt(T9r('github','B2','deployed_ms_med'),0)}")
-chk("decision row 5: ELK +18.5 / drift equal", True, t8("synthetic", "ELK_interactive", "delta_cross_vs_own_stateless_med") == 18.5 and t8("synthetic", "B6c_guard", "d_pos_med") == t8("synthetic", "ELK_interactive", "d_pos_med"))
-chk("decision row 3: B4 turn 5 drift 0.161", "0.161", fmt(llm("T5", "B4", "cum_d_pos_med")))
 # Figure 1 example search (Appendix B)
 srch = json.loads((Path(__file__).parent / "fig1_search_results.json").read_text())
 prob = [x for x in srch if x["B0"]["r_order"] is not None and x["B0"]["r_order"] <= 0.6 and x["B0"]["d_pos"] >= 0.10]

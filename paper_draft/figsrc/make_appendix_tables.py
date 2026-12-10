@@ -35,7 +35,7 @@ def write(name, body):
 
 
 def tab(caption, label, cols, head, rows, foot="", extra=""):
-    t = [r"\begin{table}[t]", r"\caption{" + caption + "}", r"\label{" + label + "}", r"\centering\footnotesize\setlength{\tabcolsep}{3.5pt}",
+    t = [r"\begin{table}[H]", r"\caption{" + caption + "}", r"\label{" + label + "}", r"\centering\footnotesize\setlength{\tabcolsep}{3.5pt}",
          r"\begin{tabular}{@{}" + cols + "@{}}", r"\toprule", head, r"\midrule"] + rows + [r"\bottomrule", r"\end{tabular}"]
     if foot:
         t.append(r"\par\smallskip\footnotesize " + foot)

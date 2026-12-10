@@ -34,22 +34,22 @@ The four rules are listed in Section~\ref{sec:b6c}. Cycles in $G_t$ and $G_{t+1}
 
 \textbf{Acceptance.} With $\Sstab$ and $\Sread$ as in Section~\ref{sec:metrics}, a candidate is \emph{eligible} if it raises $\Sread$ by more than 0.005, keeps $\Sstab$ at 60\% or more of its current value, and raises $\Dpos$ by at most 0.10. If no candidate is eligible, a \emph{fallback} candidate keeps 45\% of $\Sstab$ and gains at least 0.03 in $\Sread$. The step moves to the eligible candidate with the largest ratio of $\Sread$ gain to $\Sstab$ loss, with the loss floored at 0.02. The comparison is strict, so the first candidate probed wins a tie. The loop stops when $\qcross\ge0.96$ and $\qgeom\ge0.92$, when no constraint is left, when no candidate is eligible or a fallback, or at 20 calls. Algorithm~\ref{alg:b6c} summarizes it.
 
-\begin{algorithm}[t]
-\caption{\m{B6c} (coupled conflict-unit relaxation)}
+\begin{algorithm}[H]
+\caption{\m{B6c}: coupled conflict-unit relaxation}
 \label{alg:b6c}
-\footnotesize
-\algline{}{\textbf{Input:} $G_t$, $L_t$, $G_{t+1}$; render budget $N=20$. \textbf{Output:} nondominated archive $\mathcal A$.}
-\algline{1}{$C\gets\textsc{PreFilter}(G_t,L_t,G_{t+1})$; render $C$; $n\gets1$ \hfill{\scriptsize(\m{B4_prefilt})}}
-\algline{2}{$\mathcal A\gets\{\text{baseline},\ \m{B4},\ \m{B4_prefilt}\}$; $cur\gets\m{B4_prefilt}$}
-\algline{3}{\textbf{while} $n<N$ \textbf{and} constraints remain \textbf{and not} ($\qcross\ge0.96$ \textbf{and} $\qgeom\ge0.92$) \textbf{do}}
-\algline{4}{\hspace*{1em}score ranks and nodes by crossings, stretch, $N_1(\Delta G)$, cycles}
-\algline{5}{\hspace*{1em}$\mathcal U\gets$ capped candidate units: 2 ranks, 2 nodes, cross, order, edit, escape}
-\algline{6}{\hspace*{1em}\textbf{for each} $u\in\mathcal U$ with unseen signature \textbf{while} $n<N$ \textbf{do}}
-\algline{7}{\hspace*{2em}$C_u\gets\textsc{Release}(C,u)$; render $C_u$; $n\gets n+1$; add to $\mathcal A$}
-\algline{8}{\hspace*{1em}eligible $=\{u: \Sread(u)>\Sread(cur)+0.005,\ \Sstab(u)\ge0.6\,\Sstab(cur),\ \Delta\Dpos\le0.10\}$}
-\algline{9}{\hspace*{1em}\textbf{if} empty, use the fallback set ($\Sstab(u)\ge0.45\,\Sstab(cur)$, $\Sread(u)-\Sread(cur)\ge0.03$); \textbf{if} still empty, stop}
-\algline{10}{\hspace*{1em}$cur\gets\arg\max_u\,(\Sread(u)-\Sread(cur))/\max(0.02,\,\Sstab(cur)-\Sstab(u))$; first wins ties}
-\algline{11}{\textbf{return} nondominated subset of $\mathcal A$}
+\algline{1}{0}{\kw{Input:} graphs $G_t$, $G_{t+1}$, previous layout $L_t$, render budget $N=20$}
+\algline{2}{0}{\kw{Output:} nondominated archive $\mathcal A$}
+\algline{3}{0}{$C\gets\textsc{PreFilter}(G_t,L_t,G_{t+1})$; render $C$; $n\gets1$}
+\algline{4}{0}{$\mathcal A\gets\{\text{baseline},\ \m{B4},\ \m{B4_prefilt}\}$}
+\algline{5}{0}{\kw{while} $n<N$, constraints remain, and not ($\qcross\ge0.96$ and $\qgeom\ge0.92$) \kw{do}}
+\algline{6}{1}{$\mathcal U\gets$ capped candidate units (ranks, nodes, cross, order, edit, escape)}
+\algline{7}{1}{\kw{for each} $u\in\mathcal U$ with an unseen signature, while $n<N$ \kw{do}}
+\algline{8}{2}{$C_u\gets\textsc{Release}(C,u)$; render $C_u$; $n\gets n+1$; add to $\mathcal A$}
+\algline{9}{1}{\kw{end for}}
+\algline{10}{1}{$\mathcal E\gets$ eligible units; if empty, the fallback units; if still empty, \kw{stop}}
+\algline{11}{1}{$C\gets C_u$ for the $u\in\mathcal E$ with the largest $\Sread$ gain per $\Sstab$ loss}
+\algline{12}{0}{\kw{end while}}
+\algline{13}{0}{\kw{return} the nondominated subset of $\mathcal A$}
 \end{algorithm}
 
 \subsection{Selectors}

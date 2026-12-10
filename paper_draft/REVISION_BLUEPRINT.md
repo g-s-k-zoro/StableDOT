@@ -469,3 +469,10 @@ Files: `figures/fig1_illustration.pdf` (+ `.png` preview, plus the exact DOT sou
 - **arXiv package:** `arxiv_submission/` now holds a single-file `main.tex` (all `\input` files inlined by `figsrc/make_arxiv.py`), `main.bbl` from the final build, and the ten vector PDFs the paper uses (the four obsolete figure PDFs were removed). A clean test compile of the package in an empty directory gives 26 pages, 0 errors, 0 warnings, and no undefined references. `paper_draft/main.pdf` is the final build. The same four obsolete PDFs were deleted from `paper_draft/figures/`.
 - **Rebuild everything:** `bash paper_draft/figsrc/run_final.sh` (regenerates tables, checks every number, builds the paper, rebuilds and test-compiles the arXiv package). Figure scripts: `make_results_figs.py`, `make_case_figs.py`, `fig1_render.py`, `build_fig2.sh`.
 - Nothing is committed. The evidence bundle's own SVG figures (`paper_evidence/figures/`) are the old versions of the figures and were not touched.
+
+## 18. Post-Step-9 fixes (appendix layout, Sec. 6.2, algorithm style)
+
+- **Appendix float placement:** appendix tables, case figures, the ELK figure, Appendix D's prompt table and Algorithm 1 are now pinned with `[H]` (generators `make_appendix_tables.py`, `make_appendix_D.py`, `make_tables.py` for `tab_hard_full`), so every subsection heading sits directly above its table. Main-text floats stay `[tbp]`.
+- **Sec. 6.2 "Practical guidance" removed** together with `tables/tab_decision.tex` (and App. C.12 "Further guidance", which depended on it). Section 6 is now "Limitations and Related Work" (6.1 failures, 6.2 threats, 6.3 further related work). The E1 and decision-row checks in `check_numbers.py` were dropped with it (213 checks, 0 mismatches). The E1 result (HV 0.963 / 0.753 / 0.964) is no longer claimed in the paper.
+- **App. C.6 "Guard tiers"** (one sentence) merged into C.2; C subsections now C.1-C.10.
+- **Algorithm 1** uses the `ruled` float style, bold Input/Output/keywords, numbered lines `n:` with indentation per nesting level, 13 lines instead of 11 dense ones.

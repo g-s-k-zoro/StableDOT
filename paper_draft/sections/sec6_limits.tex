@@ -1,4 +1,4 @@
-\section{Limitations, Guidance, and Related Work}
+\section{Limitations and Related Work}
 \label{sec:limits}
 
 \subsection{Where \StableDOT fails}
@@ -13,11 +13,6 @@ We list how \m{B6c_guard} fails on the 47 synthetic hard conflicts, and what the
 \item \emph{Engine hazards.} Record-shaped nodes and cross-cluster \m{rank=same} are hard failures on some Graphviz versions (Section~\ref{sec:background}). Our emission rules avoid them, but any constraint tool for \DOT has to handle them.
 \end{itemize}
 
-\subsection{Practical guidance}
-Table~\ref{tab:decision} turns the results into advice. It summarizes this paper's measurements and should be read with the limits of Section~\ref{sec:threats}.
-
-\input{tables/tab_decision}
-
 \subsection{Threats to validity}
 \label{sec:threats}
 \textbf{Construct validity.} $\Dpos$, $\Rord$, crossings, and distortion are proxies for mental-map preservation and readability. Archambault and Purchase examined experimentally how well the map-preservation assumptions hold for human readers of dynamic graphs \citep{archambault2013}, and geometric measures like ours need not predict human performance. We ran no user study, so we claim geometric continuity and static readability proxies only, not faster or better comprehension. The hypervolume also depends on our normalization and reference point.
@@ -26,5 +21,5 @@ Table~\ref{tab:decision} turns the results into advice. It summarizes this paper
 
 \textbf{External validity.} All Graphviz results come from one engine in two versions. The GitHub corpus has 43 repositories, mostly with licenses that state no terms (163 of 201 pairs), and is limited to files that parse and render. The ELK comparison drops every \DOT attribute that ELK cannot express. The findings may not carry over to other \DOT consumers, to Mermaid or PlantUML, or to graphs much larger than ours (the largest has 104 nodes).
 
-\subsection{Related work not covered above}
+\subsection{Further related work}
 Besides the work discussed in Section~\ref{sec:intro}, Cohen et al.\ gave an early framework for dynamic graph drawing \citep{cohen1992}. Diehl et al.\ proposed foresighted layout, which looks ahead over a whole sequence of graphs to preserve the mental map \citep{diehl2001}, and North and Woodhull extended incremental layered drawing to online hierarchical drawing \citep{north2002}. All of these change the layout algorithm. On the engine side, Schulze et al.\ studied layered drawing with port constraints \citep{schulze2014}, and Domr\"os and von Hanxleden studied how the order of the input model and other diagram controls steer Sugiyama layouts \citep{domros2024}. These give users control through the engine's own interface, which a fixed \dotbin does not offer.

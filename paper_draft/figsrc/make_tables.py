@@ -80,7 +80,7 @@ def hard(with_b6a: bool, fname: str):
     cap = (r"Hard conflicts (47 synthetic pairs, 46 GitHub pairs), counts of pairs. \emph{Collapse}: the pick falls back to the stateless baseline (\m{B1} on synthetic, \m{B0} on GitHub). "
            r"\emph{Win@$\rho$}: a genuine intermediate win at stability cutoff $\rho=50$, 60, or 70\% (Section~\ref{sec:setup}); for \m{B6c_arch}, any archive point may qualify. "
            r"The 60\% column equals the guard's own floor, so it favors \m{B6c_guard} by construction.")
-    tex = (r"\begin{table}[tbp]" + "\n" + r"\caption{" + cap + "}\n" + r"\label{" + ("tab:hard" if not with_b6a else "tab:hard_full") + "}\n" +
+    tex = (r"\begin{table}[" + ("tbp" if not with_b6a else "H") + "]\n" + r"\caption{" + cap + "}\n" + r"\label{" + ("tab:hard" if not with_b6a else "tab:hard_full") + "}\n" +
            r"\centering\footnotesize\setlength{\tabcolsep}{5pt}" + "\n" + r"\begin{tabular}{@{}lccccccccc@{}}" + "\n" + r"\toprule" + "\n" +
            r" & \multicolumn{4}{c}{Synthetic ($n=47$)} & & \multicolumn{4}{c}{GitHub ($n=46$)} \\" + "\n" +
            r"\cmidrule(lr){2-5}\cmidrule(lr){7-10}" + "\n" +
