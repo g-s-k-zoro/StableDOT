@@ -68,7 +68,7 @@ def example(i, t, title, note, methods=("B0", "B1", "B4", BEST, "B6c_guard")):
         rows.append(r"\m{" + name + "} & " + " & ".join([fm(r["step_metrics"]["d_pos"]), fm(r["step_metrics"]["r_order"]) if r["step_metrics"]["r_order"] is not None else "--",
                                                             fm(r["cum_metrics"]["d_pos"]), fm(r["cum_metrics"]["r_order"]) if r["cum_metrics"]["r_order"] is not None else "--"]) + r" \\")
     return (r"\paragraph{" + title + r"}" + f" Scenario \\m{{{RES[i]['scenario_id']}}} ({RES[i]['domain'].replace('_', ' ')}), turn {t + 1} (\\m{{{sc['turns'][t]['type']}}}). "
-            r"The instruction was: ``" + tt(sc["turns"][t]["prompt"]) + "''. " + note + f" The model's output differs from its input in {n} lines"
+            r"The instruction was: ``" + tt(sc["turns"][t]["prompt"].rstrip().rstrip(".")) + ".'' " + note + f" The model's output differs from its input in {n} line" + ("" if n == 1 else "s")
             + (f"; the first {len(d)} are:" if n > len(d) else ":") + "\n"
             r"{\footnotesize\begin{verbatim}" + "\n" + verb + "\n" + r"\end{verbatim}}" + "\n"
             r"\begin{center}\footnotesize\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lrrrr@{}}\toprule" "\n"

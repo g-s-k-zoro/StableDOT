@@ -11,7 +11,7 @@ John Ellson, Emden Gansner, Lefteris Koutsofios, Stephen~C. North, and Gordon
   Woodhull.
 \newblock Graphviz: Open source graph drawing tools.
 \newblock In \emph{Graph Drawing (GD 2001)}, volume 2265 of \emph{Lecture Notes
-  in Computer Science}. Springer, 2002.
+  in Computer Science}, pages 483--484. Springer, 2002.
 \newblock \doi{10.1007/3-540-45848-4_57}.
 
 \bibitem[Gansner et~al.(1993)Gansner, Koutsofios, North, and Vo]{gansner1993}
@@ -92,12 +92,12 @@ Loutfouz Zaman, Ashish Kalra, and Wolfgang St{\"u}rzlinger.
   Sp{\"o}nemann, R{\"u}egg, and Schulze]{domros2023elk}
 S{\"o}ren Domr{\"o}s, Reinhard von Hanxleden, Miro Sp{\"o}nemann, Ulf
   R{\"u}egg, and Christoph~Daniel Schulze.
-\newblock The {Eclipse} layout kernel, 2023{\natexlab{a}}.
+\newblock {The Eclipse Layout Kernel}, 2023{\natexlab{a}}.
 \newblock arXiv:2311.00533.
 
 \bibitem[Domr{\"o}s and von Hanxleden(2022)]{domros2022}
 S{\"o}ren Domr{\"o}s and Reinhard von Hanxleden.
-\newblock Preserving order during crossing minimization in sugiyama layouts.
+\newblock Preserving order during crossing minimization in {S}ugiyama layouts.
 \newblock In \emph{Proceedings of the 17th International Joint Conference on
   Computer Vision, Imaging and Computer Graphics Theory and Applications
   (VISIGRAPP), Volume 3: IVAPP}, pages 156--163. SciTePress, 2022.
@@ -106,7 +106,7 @@ S{\"o}ren Domr{\"o}s and Reinhard von Hanxleden.
 \bibitem[Domr{\"o}s et~al.(2023{\natexlab{b}})Domr{\"o}s, Riepe, and von
   Hanxleden]{domros2023}
 S{\"o}ren Domr{\"o}s, Max Riepe, and Reinhard von Hanxleden.
-\newblock Model order in sugiyama layouts.
+\newblock Model order in {S}ugiyama layouts.
 \newblock In \emph{Proceedings of the 18th International Joint Conference on
   Computer Vision, Imaging and Computer Graphics Theory and Applications
   (VISIGRAPP), Volume 3: IVAPP}, pages 77--88. SciTePress, 2023{\natexlab{b}}.
@@ -147,13 +147,13 @@ Shivank Garg, Sankalp Mittal, and Manish Gupta.
 Basel Shbita, Farhan Ahmed, and Chad DeLuca.
 \newblock {MermaidSeqBench}: An evaluation benchmark for {NL}-to-{Mermaid}
   sequence diagram generation, 2025.
-\newblock arXiv:2511.14967 (v1 title: ``\ldots LLM-to-Mermaid \ldots'').
+\newblock arXiv:2511.14967.
 
 \bibitem[Su et~al.(2026)Su, Dong, Tang, Tang, Zhai, Lin, Chen, {Gai Yuhang},
   Luo, Wang, and Chu]{su2026}
 Xiaoyan Su, Peijie Dong, Zhenheng Tang, Song Tang, Yuyao Zhai, Kaitao Lin,
   Liang Chen, {Gai Yuhang}, Yuyu Luo, Qiang Wang, and Xiaowen Chu.
-\newblock {VCG}-bench: Towards a unified visual-centric benchmark for
+\newblock {VCG-Bench}: Towards a unified visual-centric benchmark for
   structured generation and editing.
 \newblock In \emph{Proceedings of the 43rd International Conference on Machine
   Learning (ICML)}, volume 306 of \emph{Proceedings of Machine Learning
@@ -214,14 +214,16 @@ Stephen~C. North and Gordon Woodhull.
   Hanxleden]{schulze2014}
 Christoph~Daniel Schulze, Miro Sp{\"o}nemann, and Reinhard von Hanxleden.
 \newblock Drawing layered graphs with port constraints.
-\newblock \emph{Journal of Visual Languages and Computing}, 2014.
+\newblock \emph{Journal of Visual Languages and Computing}, 25\penalty0
+  (2):\penalty0 89--106, 2014.
 \newblock \doi{10.1016/j.jvlc.2013.11.005}.
 
 \bibitem[Domr{\"o}s and von Hanxleden(2024)]{domros2024}
 S{\"o}ren Domr{\"o}s and Reinhard von Hanxleden.
-\newblock Diagram control and model order for sugiyama layouts.
+\newblock Diagram control and model order for {S}ugiyama layouts.
 \newblock In \emph{Diagrammatic Representation and Inference (Diagrams 2024)},
-  Lecture Notes in Computer Science, pages 76--83. Springer, 2024.
+  volume 14981 of \emph{Lecture Notes in Computer Science}, pages 76--83.
+  Springer, 2024.
 \newblock \doi{10.1007/978-3-031-71291-3_6}.
 
 \end{thebibliography}

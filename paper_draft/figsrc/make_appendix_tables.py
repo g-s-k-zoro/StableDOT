@@ -58,7 +58,7 @@ def synth():
         rows.append(" & ".join([M(label), DASH, DASH, DASH, DASH, DASH, DASH if label == "Static3" else raw(T2, slice="E2-E4", method=label)["dot_calls_med"], hv_all[key], hv_hc[key]]) + r" \\")
     cap = (r"Synthetic suite, edit classes E2--E4 ($n=90$, Graphviz 14.1.2; data: T2 and T3). Upper block: single layouts, medians over pairs. Lower block: nondominated archives. "
            r"HV is the mean normalized hypervolume over the 90 pairs and HV$_{\mathrm{hc}}$ over the 47 hard conflicts; ``--'' means not computed.")
-    foot = (r"$\Rrank$: rank retention; $\Rord$: order retention. $\dQcr$: extra visible crossings relative to \m{B0}. $\Qad=|\log_2\Qarea|$. Calls: median \dotbin renders of the search. "
+    foot = (r"$\Rrank$: rank retention; $\Rord$: order retention. $\dQcr$: extra visible crossings relative to \m{B0}. $\Qad=|\log_2\Qarea|$. Calls: median \dotbin renders of the search; for \m{B6a} the count includes its seed \m{B4} render, which Table~\ref{tab:runtime} does not count, so it is one higher there. "
             r"\m{Static3} is the archive of \m{B1}, \m{B4}, and \m{B4_prefilt}.")
     write("tab_synth.tex", tab(cap, "tab:synth", "lrrrrrrrr", r"Method & $\Dpos$ & $\Rrank$ & $\Rord$ & $\dQcr$ & $\Qad$ & calls & HV & HV$_{\mathrm{hc}}$ \\", rows, foot))
 
@@ -71,13 +71,16 @@ def xver():
         return r[0]["value_or_wtl"] if r else DASH
     for m in ["B1", "B4", "B4_prefilt", "B6a", "B6c_best", "B6c_guard"]:
         r = raw(T4, scope="E2-E4", method=m)
-        rows.append(" & ".join([M(m), r["gv243_d_pos_med"], r["gv141_d_pos_med"], r["gv243_hv_med"], r["gv141_hv_med"], mean("2.43.0", m), mean("14.1.2", m)]) + r" \\")
+        m141 = mean("14.1.2", m)
+        if m == "B6a" and m141 == DASH:
+            m141 = raw(T2, slice="E2-E4", method="B6a")["norm_hv_mean"]  # same value as Table C.2.1
+        rows.append(" & ".join([M(m), r["gv243_d_pos_med"], r["gv141_d_pos_med"], r["gv243_hv_med"], r["gv141_hv_med"], mean("2.43.0", m), m141]) + r" \\")
     rows.append(r"\midrule")
     for m in ["B6a_arch", "B6c_arch"]:
         r = raw(T4, scope="E2-E4", method=m)
         rows.append(" & ".join([M(m), DASH, DASH, r["gv243_hv_med"], r["gv141_hv_med"], mean("2.43.0", m), mean("14.1.2", m)]) + r" \\")
     cap = (r"Cross-version check on the synthetic suite, E2--E4 ($n=90$; data: T3 and T4). Medians over pairs of drift and of HV, and mean HV; "
-           r"for archives, the HV of the archive. The ranking of methods by mean HV is the same on both Graphviz versions.")
+           r"for archives, the HV of the archive. The ranking of methods by mean HV is the same on both Graphviz versions, except that the mean HV of single \m{B6a} was only computed on 14.1.2 (``--'': not computed).")
     head = (r" & \multicolumn{2}{c}{$\Dpos$ (median)} & \multicolumn{2}{c}{HV (median)} & \multicolumn{2}{c}{HV (mean)} \\" "\n"
             r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}" "\n" r"Method & 2.43.0 & 14.1.2 & 2.43.0 & 14.1.2 & 2.43.0 & 14.1.2 \\")
     write("tab_xver.tex", tab(cap, "tab:xver", "lcccccc", head, rows))
@@ -96,7 +99,7 @@ def github():
         rows.append(" & ".join([M(label), DASH, DASH, DASH, DASH, DASH, DASH, DASH if label == "Static3" else raw(T5, slice="E2-E4", method=label)["dot_calls_med"], hv_all[key], hv_hc[key]]) + r" \\")
     cap = (r"GitHub corpus, edit classes E2--E4 ($n=123$, of which 46 hard conflicts; Graphviz 14.1.2; data: T5 and T6). Constrained methods are applied to the developer's own \DOT. "
            r"Medians over pairs, except HV, which is a mean (HV$_{\mathrm{hc}}$ over the 46 hard conflicts). Lower block: nondominated archives.")
-    foot = (r"fail: fraction of pairs where \dotbin exited with an error. $\dQcr$ is the 90th percentile (the median is 0 for every method). "
+    foot = (r"fail: fraction of pairs where \dotbin exited with an error. $\dQcr$ is the 90th percentile (the median is 0 for every method). Calls: median \dotbin renders of the search; for \m{B6a} the count includes its seed \m{B4} render, which Table~\ref{tab:runtime} does not count, so it is one higher there. "
             r"\m{Static3} is the archive of \m{B0}, \m{B4}, and \m{B4_prefilt}.")
     head = r"Method & fail & $\Dpos$ & $\Rrank$ & $\Rord$ & $\dQcr$ (p90) & $\Qad$ & calls & HV & HV$_{\mathrm{hc}}$ \\"
     write("tab_github.tex", tab(cap, "tab:github", "lrrrrrrrrr", head, rows, foot))
@@ -218,7 +221,7 @@ def runtime():
         rows.append(" & ".join([lab, g("B0")["n"], ms(g("B0")), ms(g("B4")), calls(g("B6a")), ms(g("B6a")), calls(g("B6c_guard")), ms(g("B6c_guard"))]) + r" \\")
     cap = (r"Uniform re-timing (Graphviz 14.1.2, median of three runs per pair; data: T9). Every timed block parses both graphs, emits \DOT, renders, and computes the measures. "
            r"Times are median / 90th percentile in ms for the deployed block, which includes the renders a standalone tool needs for the starting points. "
-           r"Calls are medians of search renders / deployed renders. \m{B6c_best} shares its measurement with \m{B6c_guard}.")
+           r"Calls are medians of search renders / deployed renders; the search count is the number of \dotbin invocations inside the search, so it excludes the seed \m{B4} render that Tables~\ref{tab:synth} and~\ref{tab:github} count for \m{B6a}. \m{B6c_best} shares its measurement with \m{B6c_guard}.")
     head = (r" & & \m{B0} & \m{B4} & \multicolumn{2}{c}{\m{B6a}} & \multicolumn{2}{c}{\m{B6c_guard}} \\" "\n" r"\cmidrule(lr){3-3}\cmidrule(lr){4-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}" "\n"
             r"Slice & $n$ & ms & ms & calls & ms & calls & ms \\")
     write("tab_runtime.tex", tab(cap, "tab:runtime", "lrcccccc", head, rows))

@@ -51,7 +51,7 @@ The turn types are, in order, \m{T1_add}, \m{T2_refactor}, \m{T3_feedback}, \m{T
 
 \subsection{Example transcripts}
 We chose three examples by fixed rules. Each shows the instruction, the lines the model changed, and the measures of five methods for that turn (step: from the previous turn; cumulative: from the first diagram).
-\paragraph{A formatting request that moves the raw layout.} Scenario \m{llm_seq_21} (os state machine), turn 2 (\m{T2_refactor}). The instruction was: ``Clean up and standardize the formatting, indentation, and styling of the DOT file for readability without changing the logical nodes or edges.''. Rule: the formatting turn with the largest step drift of \m{B0}. The nodes and edges are unchanged (edit class E1), but the model rewrote the node lines and dropped the default node attributes, as the first lines of the diff show. \m{B1} renders a canonical ordering of the same nodes and edges, so its drift here comes from the changed attributes and not from the topology. No method keeps the layout in this turn. The model's output differs from its input in 56 lines; the first 8 are:
+\paragraph{A formatting request that moves the raw layout.} Scenario \m{llm_seq_21} (os state machine), turn 2 (\m{T2_refactor}). The instruction was: ``Clean up and standardize the formatting, indentation, and styling of the DOT file for readability without changing the logical nodes or edges.'' Rule: the formatting turn with the largest step drift of \m{B0}. The nodes and edges are unchanged (edit class E1), but the model rewrote the node lines and dropped the default node attributes, as the first lines of the diff show. \m{B1} renders a canonical ordering of the same nodes and edges, so its drift here comes from the changed attributes and not from the topology. No method keeps the layout in this turn. The model's output differs from its input in 56 lines; the first 8 are:
 {\footnotesize\begin{verbatim}
 -  node [shape=box, fontsize=10];
 -  INIT [label=INIT];
@@ -70,7 +70,7 @@ We chose three examples by fixed rules. Each shows the instruction, the lines th
 \m{B6c_best} & 0.284 & 0.769 & 0.263 & 0.462 \\
 \m{B6c_guard} & 0.284 & 0.692 & 0.263 & 0.385 \\
 \bottomrule\end{tabular}\end{center}
-\paragraph{The label effect at turn 3.} Scenario \m{llm_seq_01} (cloud microservices), turn 3 (\m{T3_feedback}). The instruction was: ``Add a feedback/retry edge from 'notify\_svc' back to 'order\_svc' to handle transient failures.''. Rule: the cloud scenario in which the cumulative drift of \m{B0} falls most from turn 2 to turn 3. The new edge carries a label, which switches Graphviz to a different layout mode (Section~\ref{sec:llm}). The model's output differs from its input in 1 lines:
+\paragraph{The label effect at turn 3.} Scenario \m{llm_seq_01} (cloud microservices), turn 3 (\m{T3_feedback}). The instruction was: ``Add a feedback/retry edge from 'notify\_svc' back to 'order\_svc' to handle transient failures.'' Rule: the cloud scenario in which the cumulative drift of \m{B0} falls most from turn 2 to turn 3. The new edge carries a label, which switches Graphviz to a different layout mode (Section~\ref{sec:llm}). The model's output differs from its input in 1 line:
 {\footnotesize\begin{verbatim}
 +    notify_svc -> order_svc [constraint=false, style=dashed, label="retry"];
 \end{verbatim}}
@@ -82,7 +82,7 @@ We chose three examples by fixed rules. Each shows the instruction, the lines th
 \m{B6c_best} & 0.030 & 1.000 & 0.211 & 0.750 \\
 \m{B6c_guard} & 0.030 & 1.000 & 0.211 & 0.750 \\
 \bottomrule\end{tabular}\end{center}
-\paragraph{The guard's order loss at turn 1.} Scenario \m{llm_seq_25} (os state machine), turn 1 (\m{T1_add}). The instruction was: ``Add a new component 'THROTTLED' connected between 'READY' and 'RUNNABLE' (and add a monitoring edge from 'THROTTLED' to 'CLEANUP').''. Rule: among the scenarios where \m{B6c_guard} keeps less than all order at turn 1 and \m{B6c_best} keeps all of it, the one with the most same-rank pairs. The model's output differs from its input in 8 lines:
+\paragraph{The guard's order loss at turn 1.} Scenario \m{llm_seq_25} (os state machine), turn 1 (\m{T1_add}). The instruction was: ``Add a new component 'THROTTLED' connected between 'READY' and 'RUNNABLE' (and add a monitoring edge from 'THROTTLED' to 'CLEANUP').'' Rule: among the scenarios where \m{B6c_guard} keeps less than all order at turn 1 and \m{B6c_best} keeps all of it, the one with the most same-rank pairs. The model's output differs from its input in 8 lines:
 {\footnotesize\begin{verbatim}
 +  THROTTLED [label=THROTTLED];
 -  CLEANUP [label=CLEANUP];

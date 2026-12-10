@@ -12,6 +12,7 @@
 \usepackage{placeins}
 \usepackage{xcolor}
 \usepackage{microtype}
+\usepackage{upquote}
 \usepackage{xspace}
 \usepackage{enumitem}
 \usepackage[labelfont=bf,labelsep=colon,font=small]{caption}
@@ -115,7 +116,7 @@ Re-rendering the file is another matter. The picture is hard to read against the
 
 The reason is that \dotbin sees only the new graph. Its input is the edited file and nothing else, and it has no setting for staying close to an earlier drawing. It works in stages: it assigns each node to a rank (a row), orders the nodes within each rank to reduce crossings, and then assigns coordinates \citep{sugiyama1981,gansner1993}. Every stage is a heuristic over the whole graph, so a small change can alter an early decision and everything after it. What the reader loses is what graph-drawing research calls the \emph{mental map}, the internal picture of where things were \citep{misue1995}. How much this matters depends on the reader's task \citep{purchase2007,archambault2013}, but reviewing a change is a demanding case: the reader is comparing two versions and wants the unchanged parts to stay where they were.
 
-Keeping the old layout is straightforward if the engine can be changed. In practice the renderer is whatever binary the CI image, the documentation generator, or the editor plugin has installed. We therefore treat the engine as a black box whose only control is the \DOT text. \DOT offers a few controls over layout: groups of nodes forced onto one rank (\m{rank=same}), invisible zero-length edges that order nodes within a rank, and cluster scoping. The obvious use is to read the old positions off the previous layout and pin all of them. Figure~\ref{fig:teaser}(c) shows the cost. The edit contradicts some of the pins, so the old order is only partly kept, and the drawing gains crossings.
+Keeping the old layout is straightforward if the engine can be changed. In practice the renderer is whatever binary the CI image, the documentation generator, or the editor plugin has installed. We therefore treat the engine as a black box whose only control is the \DOT text. \DOT offers a few controls over layout: groups of nodes forced onto one rank (\m{rank=same}), invisible zero-length edges that order nodes within a rank, and cluster scoping. The obvious use is to read the old positions off the previous layout and pin all of them. Figure~\ref{fig:teaser}(c) shows the cost. The edit contradicts some of the pins, so the rows are rearranged: the left-to-right order survives, but some edges run upward and the drawing gains crossings.
 
 \textbf{Prior work.} Dynamic graph drawing has long studied how to keep successive drawings similar: layout adjustment that preserves the mental map \citep{misue1995}, incremental layered layouts such as DynaDAG \citep{north1996}, online layout of arbitrary graph sequences \citep{frishman2008}, and metrics for how much two drawings of one graph differ \citep{bridgeman2000}; Beck et al.\ survey the field \citep{beck2014}. Experiments on whether preservation helps readers depend on the task \citep{purchase2007,archambault2013}. Tools that compare diagram versions use relative re-layout and animation to show what changed \citep{zaman2011}. These approaches change or replace the layout algorithm. So do the white-box layered engines: ELK \citep{domros2023elk} has an interactive mode that starts from earlier positions, and it can use the order of the input model to steer crossing minimization \citep{domros2022,domros2023}. A black-box setting is different, because the engine cannot be touched. Recent work on language models generates and edits diagrams in several formats, including \DOT, TikZ, and Mermaid \citep{zala2023,wei2025,zou2024,garg2026,shbita2025,su2026}. It asks whether the diagram produced is correct. To our knowledge, none of it measures how far the layout moves between versions, or tries to limit that movement when the layout engine is fixed.
 
@@ -168,7 +169,7 @@ Three findings shape the method.
 
 \emph{Two idioms fail outright.} Without \m{newrank=true}, a \m{rank=same} group across clusters inverts the cluster rank order in 2.43.0 and crashes 14.1.2 with a segmentation fault (P4a, exit code $-11$); with \m{newrank=true} it behaves (P4b). A flat edge on record-shaped nodes (\m{shape=record} or \m{Mrecord}) makes \dotbin exit with code~1 and the message \m{lost a b edge} on both versions. That covers an invisible \m{minlen=0} edge (P5a) and also an existing edge that becomes flat because a \m{rank=same} group puts its two endpoints on one rank (P5c). A \m{rank=same} group of unconnected record nodes is accepted (P5b).
 
-\emph{These findings fix how \StableDOT writes constraints.} It puts \m{rank=same} inside a cluster when all members belong to it, and otherwise at top level with \m{newrank=true}. It chains order edges only within a cluster and never through a record-shaped node. It also does not emit empty clusters, as a precaution; we found no case where they alone cause a failure. The record rule does not remove P5c, so methods that pin every rank group still fail on some real files. On the GitHub corpus (Section~\ref{sec:github}), static pinning of ranks only (\m{B3}) fails on 8 of 201 pairs and static pinning of ranks and order (\m{B4}) on 7, both defined in Section~\ref{sec:method}. With the record rule switched off, \m{B4} fails on 47 of 201 pairs (23.4\%), every time with the P5a message. The pre-filter of Section~\ref{sec:method} (\m{B4_prefilt}) removes the P5c cases.
+\emph{These findings fix how \StableDOT writes constraints.} It puts \m{rank=same} inside a cluster when all members belong to it, and otherwise at top level with \m{newrank=true}. It chains order edges only within a cluster and never through a record-shaped node. It also does not emit empty clusters, as a precaution; we found no case where they alone cause a failure. The record rule does not remove P5c, so methods that pin every rank group still fail on some real files. On the GitHub corpus (Section~\ref{sec:github}), static pinning of ranks only (\m{B3}) fails on 8 of 201 pairs and static pinning of ranks and order (\m{B4}) on 7, both defined in Section~\ref{sec:method}. With the record rule switched off, \m{B4} fails on 47 of 201 pairs (23.4\%), every time with the record-shape message of probes P5a and P5c, which does not say which of the two applies. The pre-filter of Section~\ref{sec:method} (\m{B4_prefilt}) removes the P5c cases.
 
 
 \section{\StableDOT: Problem and Method}
@@ -238,7 +239,7 @@ We evaluate on three workloads and compare with one white-box engine. All Graphv
 
 \textbf{LLM benchmark.} We built 30 scenarios in three domains with ten each: cloud microservices, ML data pipelines, and OS state machines. Each starts from a seed graph of 12--19 nodes and runs five edit turns (add, formatting refactor, feedback-driven change, cluster move, deprecation), which gives 150 transitions. The edits come from \m{gemini-3.5-flash-lite} at temperature 0 with low thinking effort. Every method follows its own trajectory: at each turn it reads constraints off its own previous layout and applies them to the new graph, while \m{B0} is the model's raw output. We report each step ($t-1\to t$) and the cumulative change from the first diagram ($0\to t$). Prompts and turn types are in Appendix~D.
 
-\textbf{White-box reference.} We ran \m{elkjs} 0.12.2 \citep{domros2023elk} in three modes: stateless (\m{ELK_stateless}), model-order (\m{ELK_model_order}), and interactive (\m{ELK_interactive}), which reads previous positions. \DOT topology and node sizes map to ELK. The constraint attributes (\m{rank=same}, invisible edges, \m{minlen}, and others) have no counterpart there and are dropped, so this is not a like-for-like contest (Appendix~C).
+\textbf{White-box reference.} We ran \m{elkjs} 0.12.2 \citep{domros2023elk} in three modes: stateless (\m{ELK_stateless}), model-order (\m{ELK_model_order}), and interactive (\m{ELK_interactive}), which reads previous positions. \DOT topology and node sizes map to ELK. The constraint attributes (\m{rank=same}, invisible edges, \m{minlen}, and others) have no counterpart there and are dropped, so this is not a like-for-like contest (the full list is in Appendix~\ref{app:elkconf}).
 
 \textbf{Hard conflicts, collapse, and intermediate wins.} A pair is a \emph{hard conflict} if it is an E2--E4 pair in which the stateless layout is unstable ($\Dpos\ge0.10$ or $\Rord\le0.85$) and full pinning fails on readability: \m{B4} does not render, adds at least 3 crossings, or has $\Qad\ge0.25$ or $\Qlen\ge1.15$. That gives 47 of the 90 synthetic pairs (48 on Graphviz 2.43.0) and 46 of the 123 GitHub pairs. A pick \emph{collapses} if its layout has $\Dpos$ within 0.01 and crossings within 1 of the baseline. A \emph{genuine intermediate win} is a non-collapsed layout that keeps stability and recovers readability. With $g$ the stability gain of \m{B4} over the baseline, the layout must have $\Dpos\le\Dpos(\mathrm{baseline})-\rho\,g$, lie at least 0.015 below the baseline, and keep $\Rord\ge0.85$. It must also cut at least 40\% of the excess crossings, area-and-aspect distortion, or edge length of \m{B4} without worsening the other two beyond a small tolerance. The cutoff $\rho$ is a free choice, so we report 0.50, 0.60, and 0.70. The value 0.60 is also the floor inside \m{B6c_guard}, so that column favors the guard by construction; the other two do not share the constant.
 
@@ -287,7 +288,7 @@ Method & $\Dpos$ & $\dQcr$ & HV & $\Dpos$ & $\dQcr$ & HV & $\Dpos$ & HV \\
 
 The archive \m{B6c_arch} reaches a mean HV of 0.645, against 0.598 for \m{Static3}. It cannot score lower on any pair, so we report the size of its gain and not a significance test. It gains on 68 of 90 pairs (75.6\%), by at least 0.01 on 51 (56.7\%), and by at least 0.05 on 30 (33.3\%). The mean gain is 0.047 (95\% bootstrap interval 0.034 to 0.060) and the median is 0.027 (0.005 to 0.040).
 
-\textbf{Hard conflicts.} Pairs where static pinning fails are where search should matter (Table~\ref{tab:hard}). Of the 47 synthetic cases, \m{B6c_guard} collapses to the baseline on 4 (8.5\%), against 5 (10.6\%) for \m{B6c_best}. It finds a genuine intermediate layout on 18 (38.3\%) at the 60\% cutoff, against 14 for \m{B6c_best} and 12 for the pre-filter alone, and the archive \m{B6c_arch} finds one on 20 (42.6\%). The guard's lead depends on the cutoff: at 70\% it finds 13, \m{B6c_best} 12, and the pre-filter 9.
+\textbf{Hard conflicts.} Pairs where static pinning fails are where search should matter (Table~\ref{tab:hard}). Of the 47 synthetic cases, \m{B6c_guard} collapses to the baseline on 4 (8.5\%), against 5 (10.6\%) for \m{B6c_best}. It finds a genuine intermediate layout on 18 (38.3\%) at the 60\% cutoff, against 14 for \m{B6c_best} and 12 for the pre-filter alone, and the archive \m{B6c_arch} finds one on 20 (42.6\%). The guard's lead depends on the cutoff: at 70\% it finds 13, \m{B6c_best} 12, and the pre-filter 9. Appendix~B shows the guard's picks on three further synthetic pairs: a cyclic graph (Figure~\ref{fig:case052}), a pick that is neither collapsed nor fully pinned (Figure~\ref{fig:case102}), and a graph that full pinning flattens (Figure~\ref{fig:case024}).
 
 
 \begin{table}[tbp]
@@ -416,14 +417,14 @@ This appendix holds the details that Section~\ref{sec:method} leaves out: the ex
 \textbf{Reference layouts.} Stability is measured against the layout that the method's constraints are read from, and readability against the stateless layout of $G_{t+1}$ rendered as written (\m{B0}). \m{B0} itself is compared with the layout of the previous graph as written. For the other methods the reference is the canonical rendering of $G_t$ on synthetic pairs, the developer's raw rendering on GitHub pairs, and the method's own previous layout in the multi-turn LLM runs.
 
 \subsection{Hypervolume}
-The four scores are defined in Section~\ref{sec:metrics}. The hypervolume of one layout is the product of its four scores. For a nondominated archive it is the exact volume of the union of the members' boxes with respect to the origin $(0,0,0,0)$, computed by dimension slicing. $\spos$ is zero whenever $\Dpos\ge0.35$, and one zero score sets a layout's product to zero; Section~\ref{sec:sens} shows how many layouts this affects.
+The four scores are defined in Section~\ref{sec:metrics}. The hypervolume of one layout is the product of its four scores. For a nondominated archive it is the exact volume of the union of the members' boxes with respect to the origin $(0,0,0,0)$, computed by dimension slicing. $\spos$ is zero whenever $\Dpos\ge0.35$, and one zero score sets a layout's product to zero; Section~\ref{sec:threats} and Table~\ref{tab:cliff} give how many layouts this affects.
 
 \subsection{Safe constraint extraction}
 We cluster the primary-axis coordinates of $L_t$ into ranks $R_0,\dots,R_{K-1}$ and sort each rank by the other coordinate. Two sets are kept per rank. \m{rank_active}$[r]\subseteq R_r$ holds the nodes pinned by one \m{{rank=same}} group. A group goes inside \m{cluster_c} if all its members belong to that cluster, and otherwise at top level with \m{newrank=true}. \m{order_active}$[r]\subseteq R_r$ holds the nodes chained left to right by invisible \m{u -> v [minlen=0]} edges, with chains broken at cluster boundaries (probe P4c). Releasing a node from a chain links its left neighbor to its right neighbor. Following probes P5a--P5c, record and Mrecord nodes never enter an order chain, though they may stay in a \m{rank=same} group, and empty clusters are not emitted. The record rule does not prevent P5c, which needs two connected record nodes in one group. \m{B4_prefilt} drops such nodes (rule~(i) below); \m{B3} and \m{B4} do not.
 
 \subsection{\m{B4_prefilt}: one-call structural pre-filter}
 \label{app:prefilt}
-The four rules are listed in Section~\ref{sec:b6c}. Cycles in $G_t$ and $G_{t+1}$ are broken by a deterministic depth-first search that visits nodes in canonical order, and the longest-path ranks $\hat r_t(v)$ and $\hat r_{t+1}(v)$ are computed on the resulting acyclic graphs. Rule~(i) drops the head of the offending edge, and also its tail if the edge is new or the two nodes have different predicted ranks. A node dropped by rule~(ii) also leaves the order chains of the other ranks. The ``most common predicted rank'' of rule~(iii) is the mode over the nodes of $R_r$. The pre-filter then renders once.
+The four rules are listed in Section~\ref{sec:b6c}. Cycles in $G_t$ and $G_{t+1}$ are broken by a deterministic depth-first search that visits nodes in canonical order, and the longest-path ranks $\hat r_t(v)$ and $\hat r_{t+1}(v)$ are computed on the resulting acyclic graphs. Rule~(i) drops the head of the offending edge, and also its tail if the edge is new or the two nodes have different predicted ranks. A node dropped by rule~(ii) also leaves the order chains of the other ranks. The ``most common predicted rank'' of rule~(iii) is the mode over the nodes of $R_r$; if two predicted ranks tie, the one that occurs first when the nodes of $R_r$ are read in their sorted order (Appendix~A.3) is taken. The pre-filter then renders once.
 
 \subsection{\m{B6c}: coupled conflict-unit relaxation}
 \label{app:b6c}
@@ -552,7 +553,7 @@ Method & $\Dpos$ & $\Rrank$ & $\Rord$ & $\dQcr$ & $\Qad$ & calls & HV & HV$_{\ma
 \m{B6c_arch} & -- & -- & -- & -- & -- & 12.0 & 0.6445 & 0.5543 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\footnotesize $\Rrank$: rank retention; $\Rord$: order retention. $\dQcr$: extra visible crossings relative to \m{B0}. $\Qad=|\log_2\Qarea|$. Calls: median \dotbin renders of the search. \m{Static3} is the archive of \m{B1}, \m{B4}, and \m{B4_prefilt}.
+\par\smallskip\footnotesize $\Rrank$: rank retention; $\Rord$: order retention. $\dQcr$: extra visible crossings relative to \m{B0}. $\Qad=|\log_2\Qarea|$. Calls: median \dotbin renders of the search; for \m{B6a} the count includes its seed \m{B4} render, which Table~\ref{tab:runtime} does not count, so it is one higher there. \m{Static3} is the archive of \m{B1}, \m{B4}, and \m{B4_prefilt}.
 
 \end{table}
 
@@ -581,7 +582,7 @@ On the 47 synthetic hard conflicts, \m{B6c_guard} used its first tier on 32 pair
 \subsection{Cross-version check}
 
 \begin{table}[H]
-\caption{Cross-version check on the synthetic suite, E2--E4 ($n=90$; data: T3 and T4). Medians over pairs of drift and of HV, and mean HV; for archives, the HV of the archive. The ranking of methods by mean HV is the same on both Graphviz versions.}
+\caption{Cross-version check on the synthetic suite, E2--E4 ($n=90$; data: T3 and T4). Medians over pairs of drift and of HV, and mean HV; for archives, the HV of the archive. The ranking of methods by mean HV is the same on both Graphviz versions, except that the mean HV of single \m{B6a} was only computed on 14.1.2 (``--'': not computed).}
 \label{tab:xver}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lcccccc@{}}
@@ -593,7 +594,7 @@ Method & 2.43.0 & 14.1.2 & 2.43.0 & 14.1.2 & 2.43.0 & 14.1.2 \\
 \m{B1} & 0.1664 & 0.1707 & 0.2469 & 0.2281 & 0.3348 & 0.3196 \\
 \m{B4} & 0.053 & 0.0541 & 0.481 & 0.5029 & 0.4670 & 0.4671 \\
 \m{B4_prefilt} & 0.0905 & 0.0905 & 0.4587 & 0.4622 & 0.4350 & 0.4339 \\
-\m{B6a} & 0.0601 & 0.0598 & 0.5535 & 0.5532 & -- & -- \\
+\m{B6a} & 0.0601 & 0.0598 & 0.5535 & 0.5532 & -- & 0.5334 \\
 \m{B6c_best} & 0.0606 & 0.0594 & 0.6363 & 0.6303 & 0.5919 & 0.5920 \\
 \m{B6c_guard} & 0.0632 & 0.0645 & 0.58 & 0.5946 & 0.5502 & 0.5490 \\
 \midrule
@@ -629,7 +630,7 @@ Method & fail & $\Dpos$ & $\Rrank$ & $\Rord$ & $\dQcr$ (p90) & $\Qad$ & calls & 
 \m{B6c_arch} & -- & -- & -- & -- & -- & -- & 1.0 & 0.6724 & 0.4838 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\footnotesize fail: fraction of pairs where \dotbin exited with an error. $\dQcr$ is the 90th percentile (the median is 0 for every method). \m{Static3} is the archive of \m{B0}, \m{B4}, and \m{B4_prefilt}.
+\par\smallskip\footnotesize fail: fraction of pairs where \dotbin exited with an error. $\dQcr$ is the 90th percentile (the median is 0 for every method). Calls: median \dotbin renders of the search; for \m{B6a} the count includes its seed \m{B4} render, which Table~\ref{tab:runtime} does not count, so it is one higher there. \m{Static3} is the archive of \m{B0}, \m{B4}, and \m{B4_prefilt}.
 
 \end{table}
 
@@ -817,7 +818,7 @@ Method & $\Dpos$ & $\Rord$ & $\Qcr$ & $\dQcr$ & $\Qad$ & HV \\
 \subsection{Runtime}
 
 \begin{table}[H]
-\caption{Uniform re-timing (Graphviz 14.1.2, median of three runs per pair; data: T9). Every timed block parses both graphs, emits \DOT, renders, and computes the measures. Times are median / 90th percentile in ms for the deployed block, which includes the renders a standalone tool needs for the starting points. Calls are medians of search renders / deployed renders. \m{B6c_best} shares its measurement with \m{B6c_guard}.}
+\caption{Uniform re-timing (Graphviz 14.1.2, median of three runs per pair; data: T9). Every timed block parses both graphs, emits \DOT, renders, and computes the measures. Times are median / 90th percentile in ms for the deployed block, which includes the renders a standalone tool needs for the starting points. Calls are medians of search renders / deployed renders; the search count is the number of \dotbin invocations inside the search, so it excludes the seed \m{B4} render that Tables~\ref{tab:synth} and~\ref{tab:github} count for \m{B6a}. \m{B6c_best} shares its measurement with \m{B6c_guard}.}
 \label{tab:runtime}
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrcccccc@{}}
@@ -946,7 +947,7 @@ The turn types are, in order, \m{T1_add}, \m{T2_refactor}, \m{T3_feedback}, \m{T
 
 \subsection{Example transcripts}
 We chose three examples by fixed rules. Each shows the instruction, the lines the model changed, and the measures of five methods for that turn (step: from the previous turn; cumulative: from the first diagram).
-\paragraph{A formatting request that moves the raw layout.} Scenario \m{llm_seq_21} (os state machine), turn 2 (\m{T2_refactor}). The instruction was: ``Clean up and standardize the formatting, indentation, and styling of the DOT file for readability without changing the logical nodes or edges.''. Rule: the formatting turn with the largest step drift of \m{B0}. The nodes and edges are unchanged (edit class E1), but the model rewrote the node lines and dropped the default node attributes, as the first lines of the diff show. \m{B1} renders a canonical ordering of the same nodes and edges, so its drift here comes from the changed attributes and not from the topology. No method keeps the layout in this turn. The model's output differs from its input in 56 lines; the first 8 are:
+\paragraph{A formatting request that moves the raw layout.} Scenario \m{llm_seq_21} (os state machine), turn 2 (\m{T2_refactor}). The instruction was: ``Clean up and standardize the formatting, indentation, and styling of the DOT file for readability without changing the logical nodes or edges.'' Rule: the formatting turn with the largest step drift of \m{B0}. The nodes and edges are unchanged (edit class E1), but the model rewrote the node lines and dropped the default node attributes, as the first lines of the diff show. \m{B1} renders a canonical ordering of the same nodes and edges, so its drift here comes from the changed attributes and not from the topology. No method keeps the layout in this turn. The model's output differs from its input in 56 lines; the first 8 are:
 {\footnotesize\begin{verbatim}
 -  node [shape=box, fontsize=10];
 -  INIT [label=INIT];
@@ -965,7 +966,7 @@ We chose three examples by fixed rules. Each shows the instruction, the lines th
 \m{B6c_best} & 0.284 & 0.769 & 0.263 & 0.462 \\
 \m{B6c_guard} & 0.284 & 0.692 & 0.263 & 0.385 \\
 \bottomrule\end{tabular}\end{center}
-\paragraph{The label effect at turn 3.} Scenario \m{llm_seq_01} (cloud microservices), turn 3 (\m{T3_feedback}). The instruction was: ``Add a feedback/retry edge from 'notify\_svc' back to 'order\_svc' to handle transient failures.''. Rule: the cloud scenario in which the cumulative drift of \m{B0} falls most from turn 2 to turn 3. The new edge carries a label, which switches Graphviz to a different layout mode (Section~\ref{sec:llm}). The model's output differs from its input in 1 lines:
+\paragraph{The label effect at turn 3.} Scenario \m{llm_seq_01} (cloud microservices), turn 3 (\m{T3_feedback}). The instruction was: ``Add a feedback/retry edge from 'notify\_svc' back to 'order\_svc' to handle transient failures.'' Rule: the cloud scenario in which the cumulative drift of \m{B0} falls most from turn 2 to turn 3. The new edge carries a label, which switches Graphviz to a different layout mode (Section~\ref{sec:llm}). The model's output differs from its input in 1 line:
 {\footnotesize\begin{verbatim}
 +    notify_svc -> order_svc [constraint=false, style=dashed, label="retry"];
 \end{verbatim}}
@@ -977,7 +978,7 @@ We chose three examples by fixed rules. Each shows the instruction, the lines th
 \m{B6c_best} & 0.030 & 1.000 & 0.211 & 0.750 \\
 \m{B6c_guard} & 0.030 & 1.000 & 0.211 & 0.750 \\
 \bottomrule\end{tabular}\end{center}
-\paragraph{The guard's order loss at turn 1.} Scenario \m{llm_seq_25} (os state machine), turn 1 (\m{T1_add}). The instruction was: ``Add a new component 'THROTTLED' connected between 'READY' and 'RUNNABLE' (and add a monitoring edge from 'THROTTLED' to 'CLEANUP').''. Rule: among the scenarios where \m{B6c_guard} keeps less than all order at turn 1 and \m{B6c_best} keeps all of it, the one with the most same-rank pairs. The model's output differs from its input in 8 lines:
+\paragraph{The guard's order loss at turn 1.} Scenario \m{llm_seq_25} (os state machine), turn 1 (\m{T1_add}). The instruction was: ``Add a new component 'THROTTLED' connected between 'READY' and 'RUNNABLE' (and add a monitoring edge from 'THROTTLED' to 'CLEANUP').'' Rule: among the scenarios where \m{B6c_guard} keeps less than all order at turn 1 and \m{B6c_best} keeps all of it, the one with the most same-rank pairs. The model's output differs from its input in 8 lines:
 {\footnotesize\begin{verbatim}
 +  THROTTLED [label=THROTTLED];
 -  CLEANUP [label=CLEANUP];
@@ -1012,6 +1013,7 @@ The licenses of the 201 pairs are NOASSERTION 163, MIT 29, BSD-2-Clause 4, BSD-3
 All runs used Graphviz 14.1.2 (build 20260126.1125) and, for the cross-version check, Graphviz 2.43.0, on Linux 5.15 under WSL2 (glibc 2.35) with Python 3.10.12, NumPy 1.26.4, SciPy 1.15.1, and Matplotlib 3.10.0. The synthetic suite uses seed 20261207, and the bootstrap intervals use seed 20260607. The full synthetic suite ran in 155.96\,s on Graphviz 2.43.0 and 178.5\,s on 14.1.2. Timings in Section~\ref{sec:runtime} come from one harness on Graphviz 14.1.2. Each timed block parses $G_t$ and $G_{t+1}$, canonicalizes where the method does, emits \DOT, renders with \dotbin, and computes the measures. We time every pair three times after three warm-up pairs and keep the median. The layouts $L_t$ and the starting renders of the search methods (the \m{B0} reference, the \m{B1} anchor, and \m{B4}) are made before the timer starts in the \emph{uniform} block, and they are counted in the \emph{deployed} block.
 
 \subsection{ELK configuration}
+\label{app:elkconf}
 We ran \m{elkjs} 0.12.2 in three modes. \DOT topology, node sizes, and clusters are mapped to ELK, and every attribute without an ELK counterpart is dropped: \m{rank=same}, \m{style=invis}, \m{minlen}, \m{weight}, \m{constraint}, \m{newrank}, \m{shape}, \m{fontsize}, and ports. With \m{hierarchyHandling=INCLUDE_CHILDREN}, the model-order mode throws an \m{UnsupportedConfigurationException} if the strategy is also set on the child clusters, and the interactive mode throws an \m{UnsupportedGraphException} unless the child clusters set the interactive strategy too. We configured both accordingly, and all ELK runs completed. ELK timings in the evidence bundle time the layout call only and are not comparable with Table~\ref{tab:runtime}.
 
 \subsection{Artifact}

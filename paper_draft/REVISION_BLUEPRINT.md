@@ -477,3 +477,15 @@ Files: `figures/fig1_illustration.pdf` (+ `.png` preview, plus the exact DOT sou
 - **App. C.6 "Guard tiers"** (one sentence) merged into C.2; C subsections now C.1-C.10.
 - **Algorithm 1** uses the `ruled` float style, bold Input/Output/keywords, numbered lines `n:` with indentation per nesting level, 13 lines instead of 11 dense ones.
 - **Appendix float numbering (follow-up):** tables and figures in Appendices C and D are numbered within their subsection (`\numberwithin`), e.g. Table C.8.1 sits in C.8, Table D.3.1 in D.3; no table number can now be mistaken for a section number. All references use `\ref`, so none needed editing. Appendix B figures stay B.1-B.4 (one per subsection).
+
+## 19. Audit fixes (external audit report)
+
+Validated against the sources, data and rendered PDF; fixed where the finding held.
+- **Bibliography:** added Ellson pages 483--484, Schulze 25(2):89--106 (Crossref), LNCS volume 14981 for Domros and von Hanxleden 2024; protected "Eclipse Layout Kernel", "Sugiyama" (3 entries) and "VCG-Bench" from BibTeX lowercasing; removed the informal "v1 title" note from the MermaidSeqBench entry.
+- **Cross-references:** App. A.2 now points to Sec. 6.2 and Table C.10.3 (not Sec. 5.6); A.4 now states the tie-break for rule (iii)'s mode (first predicted rank in the sorted order of R_r, as in `methods.py`); Sec. 4 points to Appendix E.4 for the dropped ELK attributes; Figures B.1--B.3 are cited from Sec. 5.1.
+- **B6a call counts (C.2.1/C.4.1 vs C.9.1):** not a data error. T2 `dot_calls` for `B6a` starts at 1 for the seed `B4` render; T9 counts real `dot` invocations inside the search block. The captions of C.2.1, C.4.1 and C.9.1 now say so.
+- **Table C.3.1:** `B6a` mean HV on 14.1.2 filled from T2 (0.5334, same as C.2.1); the 2.43.0 mean was never computed (not in the evidence), so it stays a dash, explained in the caption.
+- **Sec. 1 / Fig. 1(c):** the prose said pinning keeps the order only partly; the figure and caption say 6 of 6 pairs are kept. Prose now matches the figure.
+- **Sec. 2:** "every time with the P5a message" replaced by the record-shape message shared by P5a and P5c (the evidence does not tell the two apart).
+- **Appendix D:** `upquote` so the ```dot fences print as straight backticks; "1 line" singular; doubled periods after quoted instructions removed.
+- **Not reproduced:** clipped text in Fig. 1(d) and clipped header in Fig. 2 (both render completely in the PDF); "turn 2" in Sec. 5.3 is present in the source and in the PDF.
