@@ -519,8 +519,7 @@ We enumerated one-line edits of two small service graphs of 7 and 8 nodes: one a
 
 \section{Extended Results}
 \label{app:tables}
-\setcounter{table}{0}\renewcommand{\thetable}{C.\arabic{table}}
-\setcounter{figure}{0}\renewcommand{\thefigure}{C.\arabic{figure}}
+\numberwithin{table}{subsection}\numberwithin{figure}{subsection}
 This appendix holds the tables behind Section~\ref{sec:results}. All numbers come from the evidence bundle (\texttt{T1}--\texttt{T10}); medians are over pairs unless stated.
 
 \subsection{Probe outputs}
@@ -896,7 +895,7 @@ scale 0.50 & 0.0 & 2.2 & 0.0 & 2.2 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
 
 \section{LLM Benchmark Details}
 \label{app:llm}
-\setcounter{table}{0}\renewcommand{\thetable}{D.\arabic{table}}
+\numberwithin{table}{subsection}
 
 \subsection{Scenarios}
 There are 30 scenarios in three domains, ten per domain, and each runs five edit turns, which gives 150 transitions. The seed graphs have 12--19 nodes (median 15). The ten seeds of a domain differ in a few optional nodes.

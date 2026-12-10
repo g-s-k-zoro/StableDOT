@@ -77,7 +77,7 @@ def example(i, t, title, note, methods=("B0", "B1", "B4", BEST, "B6c_guard")):
 
 tex = r"""\section{LLM Benchmark Details}
 \label{app:llm}
-\setcounter{table}{0}\renewcommand{\thetable}{D.\arabic{table}}
+\numberwithin{table}{subsection}
 
 \subsection{Scenarios}
 There are 30 scenarios in three domains, ten per domain, and each runs five edit turns, which gives 150 transitions. The seed graphs have """ + f"{min(seed_nodes)}--{max(seed_nodes)} nodes (median {int(statistics.median(seed_nodes))}). " + r"""The ten seeds of a domain differ in a few optional nodes.
