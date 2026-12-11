@@ -1,7 +1,7 @@
 \section{Extended Results}
 \label{app:tables}
 \numberwithin{table}{subsection}\numberwithin{figure}{subsection}
-This appendix holds the tables behind Section~\ref{sec:results}. All numbers come from the evidence bundle (\texttt{T1}--\texttt{T10}); medians are over pairs unless stated.
+This appendix holds the tables behind Section~\ref{sec:results}. All numbers come from the evidence bundle (\texttt{T1}--\texttt{T12}); medians are over pairs unless stated.
 
 \subsection{Probe outputs}
 \label{app:probes}
@@ -16,6 +16,7 @@ On the 47 synthetic hard conflicts, \m{B6c_guard} used its first tier on 32 pair
 \input{tables/tab_xver}
 \subsection{GitHub corpus}
 \input{tables/tab_github}
+\input{tables/tab_github_shuf}
 \subsection{Render failures on the GitHub corpus}
 On the full corpus, static \m{B4} fails on 7 of 201 pairs (3.48\%; all 7 are E2--E4, so 5.69\% of 123) and static \m{B3} on 8 (3.98\%). The pre-filtered and searched methods fail on none. Seven pairs fail in both \m{B3} and \m{B4}, each because a \m{rank=same} group holds two record-shaped nodes joined by an existing edge (probe P5c). The eighth pair, \m{gh_0051} (96 nodes, one cycle, no record shapes), fails only in \m{B3}: its twelve \m{rank=same} groups and the graph's own edges form a cycle over rank sets, and \dotbin exits with \m{trouble in init_rank} on both versions. \m{B4} renders the same pair, with a spline-routing warning, after its 70 extra order edges are added. We report that outcome and do not claim that \m{B4} repairs the cycle.
 
@@ -23,6 +24,7 @@ On the full corpus, static \m{B4} fails on 7 of 201 pairs (3.48\%; all 7 are E2-
 \input{tables/tab_wilcoxon}
 \subsection{Multi-turn LLM edits}
 \input{tables/tab_llm}
+\input{tables/tab_turn1}
 \subsection{ELK comparison}
 Figure~\ref{fig:elk} and Table~\ref{tab:elk} compare the Graphviz methods with ELK Layered. Each engine's measures are taken against its own stateless layout, so drift is comparable across methods of one engine but not across engines. On synthetic E2--E4, \m{ELK_interactive} matches the stability of \m{B6c_guard} (median drift 0.0645, $\Rord=1.0$) but has a median of 59.0 crossings, against 38.5 for stateless ELK (18.5 more per pair at the median), and an area distortion of 0.290. On GitHub E2--E4 it adds 8.0 crossings at the median and has an area distortion of 0.439. \m{ELK_model_order} adds no crossings at the median but drifts far more (0.164 on synthetic, 0.153 on GitHub).
 

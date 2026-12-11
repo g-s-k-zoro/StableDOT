@@ -39,6 +39,8 @@ FINAL_ALLOWLIST: Set[str] = STAGE0_ALLOWLIST | {
     "tables/T8_elk_comparison.csv",
     "tables/T9_runtime_and_ablation.csv",
     "tables/T10_sensitivity.csv",
+    "tables/T11_llm_turn1_diagnosis.csv",
+    "tables/T12_github_shuffle_control.csv",
     "figures/fig6_github_pareto.svg",
     "figures/fig7_llm_drift_curve.svg",
     "figures/fig8_elk_vs_stabledot.svg",
@@ -318,6 +320,88 @@ def _check_revision_tables(loaded_tables: Dict[str, List[Dict[str, str]]], error
                 _assert_close(ref["collapse_hard"], _frac_count(t3_guard["b6c_guard_collapse_to_B1"]), "T10/T3 guard collapse", errors)
             if "b6c_guard_inter_win" in t3_guard:
                 _assert_close(ref["inter_win_060"], _frac_count(t3_guard["b6c_guard_inter_win"]), "T10/T3 guard inter_win", errors)
+
+        # Expanded T10 cross-checks: GitHub, LLM, and synthetic search ablation
+        t5 = _index_rows(loaded_tables.get("tables/T5_github_stratified.csv", []), ["slice", "method"])
+        t7 = _index_rows(loaded_tables.get("tables/T7_llm_multiturn.csv", []), ["turn_scope", "method"])
+        if t5 and t6_rows:
+            t6_idx = _index_rows(t6_rows, ["scope", "category", "comparison_or_metric"])
+            for r in t10:
+                if r["sweep"] == "github_hv_drift_map" and r["setting"] == "D_cap=0.35 (default)":
+                    if r["group"] == "single":
+                        src = t5.get(("E2-E4", r["method"]))
+                        if src:
+                            _assert_close(r["mean_hv"], src["norm_hv_mean"], f"T10/T5 GH D_cap {r['method']}.mean_hv", errors)
+                    else:
+                        k_t6 = "Static3_{B0,B4,PF}" if r["method"] == "Static3" else r["method"]
+                        src6 = t6_idx.get(("E2-E4", "hv_mean", k_t6))
+                        if src6:
+                            _assert_close(r["mean_hv"], src6["value_or_wtl"], f"T10/T6 GH D_cap {r['method']}.mean_hv", errors)
+            for key in (("github_guard_floor", "0.60g (default)", "B6c_guard"), ("github_guard_dist_cap", "0.35 (default)", "B6c_guard")):
+                row = by.get(key)
+                src5 = t5.get(("E2-E4", "B6c_guard"))
+                src6_hc = t6_idx.get(("HardConflicts", "hv_mean", "B6c_guard"))
+                src6_col = t6_idx.get(("HardConflicts", "anti_collapse", "b6c_guard_collapse_to_B0"))
+                src6_win = t6_idx.get(("HardConflicts", "anti_collapse", "b6c_guard_inter_win"))
+                if row and src5 and src6_hc and src6_col and src6_win:
+                    _assert_close(row["mean_hv"], src5["norm_hv_mean"], f"T10/T5 {key[0]}.mean_hv", errors)
+                    _assert_close(row["mean_hv_hard"], src6_hc["value_or_wtl"], f"T10/T6 {key[0]}.mean_hv_hard", errors)
+                    _assert_close(row["collapse_hard"], _frac_count(src6_col["value_or_wtl"]), f"T10/T6 {key[0]}.collapse", errors)
+                    _assert_close(row["inter_win_060"], _frac_count(src6_win["value_or_wtl"]), f"T10/T6 {key[0]}.win60", errors)
+                else:
+                    errors.append(f"T10: missing GitHub default guard row {key}")
+
+        if t7:
+            for r in t10:
+                if r["sweep"] == "llm_hv_drift_map" and r["setting"] == "D_cap=0.35 (default)":
+                    src7 = t7.get(("ALL_TURNS", r["method"]))
+                    if src7:
+                        _assert_close(r["mean_hv"], src7["cum_norm_hv_mean"], f"T10/T7 LLM D_cap {r['method']}.mean_hv", errors)
+
+        if t2 and t3_rows:
+            t3_idx = _index_rows(t3_rows, ["gv_version", "scope", "category", "comparison_or_metric"])
+            for m in ("B6c_best", "B6c_guard", "B6c_arch"):
+                row = by.get(("synth_search_ablation", "default", m))
+                src2 = t2.get(("E2-E4", m))
+                src3_hc = t3_idx.get(("14.1.2", "HardConflicts", "hv_mean", m))
+                if row and src2 and src3_hc:
+                    _assert_close(row["mean_hv"], src2["norm_hv_mean"], f"T10/T2 ablation default {m}.mean_hv", errors)
+                    _assert_close(row["mean_hv_hard"], src3_hc["value_or_wtl"], f"T10/T3 ablation default {m}.mean_hv_hard", errors)
+                    _assert_close(row["dot_calls_med"], src2["dot_calls_med"], f"T10/T2 ablation default {m}.dot_calls_med", errors)
+                else:
+                    errors.append(f"T10: missing synth_search_ablation default row for {m}")
+
+    # T11 cross-checks against T7 Turn 1
+    t11 = loaded_tables.get("tables/T11_llm_turn1_diagnosis.csv", [])
+    if t11:
+        if len(t11) != 30:
+            errors.append(f"T11: expected 30 Turn-1 scenarios, found {len(t11)}")
+        t7 = _index_rows(loaded_tables.get("tables/T7_llm_multiturn.csv", []), ["turn_scope", "method"])
+        if t7:
+            import statistics
+            g_ro = statistics.median(float(r["guard_r_order"]) for r in t11)
+            b_ro = statistics.median(float(r["best_r_order"]) for r in t11)
+            g_dp = statistics.median(float(r["guard_d_pos"]) for r in t11)
+            _assert_close(f"{g_ro}", t7[("T1", "B6c_guard")]["step_r_order_med"], "T11/T7 T1 guard step_r_order_med", errors)
+            _assert_close(f"{b_ro}", t7[("T1", "B6c_best")]["step_r_order_med"], "T11/T7 T1 best step_r_order_med", errors)
+            _assert_close(f"{g_dp}", t7[("T1", "B6c_guard")]["step_d_pos_med"], "T11/T7 T1 guard step_d_pos_med", errors)
+
+    # T12 hygiene & internal consistency
+    t12 = loaded_tables.get("tables/T12_github_shuffle_control.csv", [])
+    if t12:
+        t12_idx = _index_rows(t12, ["section", "scope", "method_or_comparison"])
+        b0s = t12_idx.get(("stratified", "E2-E4", "B0_shuf"))
+        if not b0s or b0s["n"] != "123" or float(b0s["fail_rate"]) != 0.0:
+            errors.append("T12: B0_shuf must have n=123 and fail_rate=0.0")
+        for r in t12:
+            if r["section"] == "nested_gain" and r["method_or_comparison"].endswith("_negative_diffs"):
+                if _frac_count(r["value_or_wtl"]) != "0":
+                    errors.append(f"T12 nested archive has negative HV differences: {r['value_or_wtl']}")
+        for mk in ("b4_prefilt", "b6a", "b6c_best", "b6c_guard", "b6c_arch"):
+            r_leg = t12_idx.get(("anti_collapse", "HardConflicts", "b4_prefilt_inter_win" if mk == "b4_prefilt" else f"{mk}_inter_win"))
+            r_cut = t12_idx.get(("inter_win_cutoff", "HardConflicts", f"{mk}@0.60"))
+            if not r_leg or not r_cut or _frac_count(r_leg["value_or_wtl"]) != _frac_count(r_cut["value_or_wtl"]):
+                errors.append(f"T12: mismatch between legacy inter_win and @0.60 for {mk}")
 
 
 def _check_json_no_nan(obj, path_str: str, errors: List[str]) -> None:

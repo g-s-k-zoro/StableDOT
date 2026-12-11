@@ -16,14 +16,14 @@ n_ok = 0
 
 
 PROSE = "".join((Path(__file__).resolve().parents[1] / "sections" / fn).read_text(encoding="utf-8") for fn in ("sec1_intro.tex", "sec2_background.tex", "sec3_method.tex", "sec4_setup.tex", "sec5_results.tex", "sec6_limits.tex", "appB_cases.tex", "appC_tables.tex", "appD_llm.tex", "appE_provenance.tex", "abstract.tex", "sec8_conclusion.tex"))
-for _t in ("tab_headline.tex",):
+for _t in ("tab_headline.tex", "tab_github_shuf.tex", "tab_sens.tex"):
     PROSE += (Path(__file__).resolve().parents[1] / "tables" / _t).read_text(encoding="utf-8")
 
 
 def in_prose(tok):
     m = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)e-([0-9]+)", tok)
     if m:
-        return rf"{m.group(1)}\times10^{{-{m.group(2)}}}" in PROSE
+        return re.search(rf"{re.escape(m.group(1))}[0-9]*(?:\{{\\times\}}|\\times)10\^\{{-{m.group(2)}\}}", PROSE) is not None
     return tok in PROSE
 
 
@@ -211,7 +211,33 @@ chk("ranking identical in all drift mappings", True, ok_rank)
 chk("collapse 4/47 for all floors and caps", True, all(r["collapse_hard"] == "4" and r["n_hard"] == "47" for r in T10 if r["sweep"] in ("guard_floor", "guard_dist_cap")))
 fl = t10("guard_floor", "0.70g", "B6c_guard"); df = t10("guard_floor", "0.60g (default)", "B6c_guard")
 chk("floor 0.70g wins", "16 16 16", f"{fl['inter_win_050']} {fl['inter_win_060']} {fl['inter_win_070']}")
-chk("default wins", "18 18 13", f"{df['inter_win_050']} {df['inter_win_060']} {df['inter_win_070']}")
+chk("T10 default wins", "18 18 13", f"{df['inter_win_050']} {df['inter_win_060']} {df['inter_win_070']}")
+
+# ---------------- 5.2 GitHub shuffle control (T12)
+t12 = lambda sec, sc, m: [r for r in T12 if r["section"] == sec and r["scope"] == sc and r["method_or_comparison"] == m][0]
+chk("GH shuf B0_shuf drift/Rord/HV", "0.199 0.667 0.329", f"{fmt(t12('stratified','E2-E4','B0_shuf')['d_pos_med'])} {fmt(t12('stratified','E2-E4','B0_shuf')['r_order_med'])} {fmt(t12('stratified','E2-E4','B0_shuf')['norm_hv_mean'])}")
+chk("GH original B0 Rord", "0.905", fmt(G("B0", "r_order_med")))
+chk("GH shuf B6c_guard/B6c_best/B4 HV", "0.458 0.500 0.381", f"{fmt(t12('stratified','E2-E4','B6c_guard')['norm_hv_mean'])} {fmt(t12('stratified','E2-E4','B6c_best')['norm_hv_mean'])} {fmt(t12('stratified','E2-E4','B4')['norm_hv_mean'])}")
+chk("GH shuf hard count", "62/123", t12("anti_collapse", "HardConflicts", "hard_conflict_count")["value_or_wtl"])
+chk("GH shuf guard collapse/win60", "29/62 (46.8%) 9/62 (14.5%)", f"{t12('anti_collapse','HardConflicts','b6c_guard_collapse_to_B0_shuf')['value_or_wtl']} {t12('anti_collapse','HardConflicts','b6c_guard_inter_win')['value_or_wtl']}")
+chk("GH shuf guard vs B0_shuf WTL/r/p", "60/47/16 +0.579 8.63e-8", f"{t12('wilcoxon_hv','E2-E4','B6c_guard_vs_B0_shuf')['value_or_wtl']} {t12('wilcoxon_hv','E2-E4','B6c_guard_vs_B0_shuf')['rank_biserial']} {sci(t12('wilcoxon_hv','E2-E4','B6c_guard_vs_B0_shuf')['p_value'],3)}")
+chk("GH shuf best vs B0_shuf WTL/r/p", "69/52/2 +0.944 3.27e-13", f"{t12('wilcoxon_hv','E2-E4','B6c_best_vs_B0_shuf')['value_or_wtl']} {t12('wilcoxon_hv','E2-E4','B6c_best_vs_B0_shuf')['rank_biserial']} {sci(t12('wilcoxon_hv','E2-E4','B6c_best_vs_B0_shuf')['p_value'],3)}")
+chk("GH shuf arch vs Static3 HV", "0.554 0.528", f"{fmt(t12('stratified','E2-E4','B6c_arch')['norm_hv_mean'])} {fmt(t12('stratified','E2-E4','Static3')['norm_hv_mean'])}")
+chk("GH shuf nested strict/mean/ci", "46/123 (37.4%) 0.026 0.017 0.037", f"{t12('nested_gain','E2-E4','B6c_arch_vs_Static3_strict_gain_frac')['value_or_wtl']} {fmt(t12('nested_gain','E2-E4','B6c_arch_vs_Static3_mean_dHV')['value_or_wtl'])} {fmt(t12('nested_gain','E2-E4','B6c_arch_vs_Static3_mean_dHV')['ci95_lo'])} {fmt(t12('nested_gain','E2-E4','B6c_arch_vs_Static3_mean_dHV')['ci95_hi'])}")
+
+# ---------------- 5.3 LLM Turn-1 diagnosis (T11)
+chk("T11 total/lt_0.03/ge_0.03", "30 28 2", f"{len(T11)} {sum(1 for r in T11 if r['g_regime']=='lt_0.03')} {sum(1 for r in T11 if r['g_regime']=='ge_0.03')}")
+chk("T11 tiers 28/2", "28 2", f"{sum(1 for r in T11 if r['guard_tier']=='tier1')} {sum(1 for r in T11 if r['guard_tier']=='tier2')}")
+chk("T11 guard_lt_best 9 all OS", "9 9", f"{sum(int(r['guard_lt_best_r_order']) for r in T11)} {sum(int(r['guard_lt_best_r_order']) for r in T11 if r['domain']=='os_state_machine')}")
+chk("T11 best_in_tier1 for all 9", "9", str(sum(int(r['best_in_tier1']) for r in T11 if int(r['guard_lt_best_r_order']))))
+
+# ---------------- 5.6 Out-of-sample & internal sensitivity (T10)
+chk("T10 GH B6c_best rank 1 on all 4", True, all(t10("github_hv_drift_map", st, "B6c_best")["rank_in_group"] == "1" for st in ("D_cap=0.25", "D_cap=0.35 (default)", "D_cap=0.50", "exp(-D_pos/0.20)")))
+chk("T10 GH scale 0.50 guard/B6a/B0", "0.659 0.661 0.642", f"{fmt(t10('github_hv_drift_map','D_cap=0.50','B6c_guard')['mean_hv'])} {fmt(t10('github_hv_drift_map','D_cap=0.50','B6a')['mean_hv'])} {fmt(t10('github_hv_drift_map','D_cap=0.50','B0')['mean_hv'])}")
+chk("T10 GH guard collapse 24/46 wins 3/46", True, all(r["collapse_hard"] == "24" and r["inter_win_060"] == "3" for r in T10 if r["sweep"] in ("github_guard_floor", "github_guard_dist_cap")))
+chk("T10 LLM rank identical all 4", True, len({tuple(sorted([r["method"] for r in T10 if r["sweep"]=="llm_hv_drift_map" and r["setting"]==st], key=lambda m: int(t10("llm_hv_drift_map",st,m)["rank_in_group"]))) for st in ("D_cap=0.25","D_cap=0.35 (default)","D_cap=0.50","exp(-D_pos/0.20)")}) == 1)
+chk("T10 ablation uniform", "0.593 0.550 0.645", f"{fmt(t10('synth_search_ablation','uniform_unit_scores','B6c_best')['mean_hv'])} {fmt(t10('synth_search_ablation','uniform_unit_scores','B6c_guard')['mean_hv'])} {fmt(t10('synth_search_ablation','uniform_unit_scores','B6c_arch')['mean_hv'])}")
+chk("T10 ablation equal_SR", "0.594 0.549 0.645", f"{fmt(t10('synth_search_ablation','equal_SR_weights','B6c_best')['mean_hv'])} {fmt(t10('synth_search_ablation','equal_SR_weights','B6c_guard')['mean_hv'])} {fmt(t10('synth_search_ablation','equal_SR_weights','B6c_arch')['mean_hv'])}")
 
 
 # ---------------- 6 limitations, threats
@@ -257,7 +283,7 @@ chk("environment versions", "3.10.12 1.26.4 1.15.1 3.10.0", f"{env['python']} {e
 chk("OS string", True, "5.15" in env["os"] and "glibc2.35" in env["os"])
 chk("graphviz builds", True, "14.1.2 (20260126.1125)" in env["graphviz_modern"] and "2.43.0" in env["graphviz_legacy"])
 chk("suite runtimes", "155.96 178.5", f"{env['runtime_seconds']['gv_2_43_0']} {env['runtime_seconds']['gv_14_1_2']}")
-chk("seeds", "20261207 20260607", f"{env['synthetic_seed']} 20260607")
+chk("seeds", "20261207 20260607 20261211", f"{env['synthetic_seed']} 20260607 20261211")
 chk("LLM tokens / retries in D", True, all(x in PROSE for x in ("93,456", "84,535", "177,991", "2 syntax retries")))
 chk("LLM domain node ranges in D", True, all(x in PROSE for x in ("12--15 nodes", "14--18 nodes", "14--19 nodes", "12--19 nodes (median 15)")))
 chk("Table D.1 edit classes", True, "E4 105, E1 39, E2 6" in PROSE)

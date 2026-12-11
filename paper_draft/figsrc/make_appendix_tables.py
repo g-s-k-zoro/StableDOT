@@ -4,7 +4,7 @@ nothing is typed by hand."""
 import re
 from pathlib import Path
 
-from evidence import T2, T3, T4, T5, T6, T7, T8, T9, T10, fmt, f
+from evidence import T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, fmt, f
 
 OUT = Path(__file__).resolve().parents[1] / "tables"
 M = lambda n: r"\m{" + n + "}"
@@ -103,6 +103,61 @@ def github():
             r"\m{Static3} is the archive of \m{B0}, \m{B4}, and \m{B4_prefilt}.")
     head = r"Method & fail & $\Dpos$ & $\Rrank$ & $\Rord$ & $\dQcr$ (p90) & $\Qad$ & calls & HV & HV$_{\mathrm{hc}}$ \\"
     write("tab_github.tex", tab(cap, "tab:github", "lrrrrrrrrr", head, rows, foot))
+
+
+def github_shuf():
+    t12 = lambda sec, sc, m: raw(T12, section=sec, scope=sc, method_or_comparison=m)
+    rows = []
+    for m in ["B0_shuf", "B1", "B1_vs_raw_Lt", "B2", "B3", "B4", "B4_prefilt", "B6a", "B6c_best", "B6c_guard"]:
+        r = t12("stratified", "E2-E4", m)
+        rh = t12("stratified", "HardConflicts", m)
+        rows.append(" & ".join([M(m), r["fail_rate"], r["d_pos_med"], r["r_order_med"], r["q_cross_abs_med"], r["delta_cross_p90"], r["q_area_dist_med"], r["norm_hv_mean"], rh["norm_hv_mean"]]) + r" \\")
+    rows.append(r"\midrule")
+    for m in ["Static3", "B6a_arch", "B6c_arch"]:
+        r = t12("stratified", "E2-E4", m)
+        rh = t12("stratified", "HardConflicts", m)
+        rows.append(" & ".join([M(m), DASH, DASH, DASH, DASH, DASH, DASH, r["norm_hv_mean"], rh["norm_hv_mean"]]) + r" \\")
+    cap = (r"GitHub declaration-order shuffle control, edit classes E2--E4 ($n=123$, of which 62 hard conflicts anchored on \m{B0_shuf}; seed 20261211, Graphviz 14.1.2; data: T12). "
+           r"$G_t$ and $L_t$ are unchanged; top-level nodes, edges, and intra-cluster statements of $G_{t+1}$ are shuffled, except that blocks that set \m{node} defaults stay in place; the shuffled file is checked to have the same nodes, edges, clusters, and attributes as the original. "
+           r"\m{B1} compares canonical $G_{t+1}$ against canonical $L_t$ (as in Table~\ref{tab:github}); \m{B1_vs_raw_Lt} compares it against the unchanged developer $L_t$.")
+    num = lambda s_: s_.split("/")[0]
+    pct = lambda s_: s_[s_.index("(") + 1:s_.index(")")].replace("%", r"\%")
+    cut = lambda m, c: num(t12("inter_win_cutoff", "HardConflicts", f"{m}@{c}")["value_or_wtl"])
+    col = lambda m: t12("anti_collapse", "HardConflicts", f"{m}_collapse_to_B0_shuf")["value_or_wtl"]
+    wx = lambda k: t12("wilcoxon_hv", "E2-E4", k)
+    ng = lambda k: t12("nested_gain", "E2-E4", f"B6c_arch_vs_Static3_{k}")
+    foot = (rf"On the 62 hard conflicts, \m{{B6c_guard}} collapses to \m{{B0_shuf}} on {num(col('b6c_guard'))} ({pct(col('b6c_guard'))}) vs.\ {num(col('b6c_best'))} ({pct(col('b6c_best'))}) for \m{{B6c_best}}, "
+            rf"and wins at the 50/60/70\% cutoffs on {cut('b6c_guard','0.50')} / {cut('b6c_guard','0.60')} / {cut('b6c_guard','0.70')} pairs "
+            rf"(vs.\ {cut('b6c_best','0.50')} / {cut('b6c_best','0.60')} / {cut('b6c_best','0.70')} for \m{{B6c_best}} and {cut('b6c_arch','0.50')} / {cut('b6c_arch','0.60')} / {cut('b6c_arch','0.70')} for \m{{B6c_arch}}). "
+            rf"Wilcoxon on all 123 pairs: \m{{B6c_best}} vs.\ \m{{B0_shuf}} {wx('B6c_best_vs_B0_shuf')['value_or_wtl']} ($r_{{\mathrm{{rb}}}}={wx('B6c_best_vs_B0_shuf')['rank_biserial']}$, $p={pval(wx('B6c_best_vs_B0_shuf')['p_value'])}$), "
+            rf"\m{{B6c_guard}} vs.\ \m{{B0_shuf}} {wx('B6c_guard_vs_B0_shuf')['value_or_wtl']} ($r_{{\mathrm{{rb}}}}={wx('B6c_guard_vs_B0_shuf')['rank_biserial']}$, $p={pval(wx('B6c_guard_vs_B0_shuf')['p_value'])}$). "
+            rf"\m{{B6c_arch}} beats \m{{Static3}} on {ng('strict_gain_frac')['value_or_wtl'].replace('%)', chr(92) + '%)')} pairs (mean $\Delta\mathrm{{HV}}={ng('mean_dHV')['value_or_wtl']}$, 95\% CI [{ng('mean_dHV')['ci95_lo']}, {ng('mean_dHV')['ci95_hi']}]).")
+    head = r"Method & fail & $\Dpos$ & $\Rord$ & $\Qcr$ & $\dQcr$ (p90) & $\Qad$ & HV & HV$_{\mathrm{hc}}$ \\"
+    write("tab_github_shuf.tex", tab(cap, "tab:github_shuf", "lrrrrrrrr", head, rows, foot))
+
+def llm_turn1():
+    import statistics as st
+    doms = [("cloud_microservices", "Cloud microservices"), ("ml_data_pipeline", "ML data pipelines"), ("os_state_machine", "OS state machines"), (None, "All")]
+    rows = []
+    for key, lab in doms:
+        R = [r for r in T11 if key is None or r["domain"] == key]
+        med = lambda c: f"{st.median(float(r[c]) for r in R):.2f}"
+        rows.append(" & ".join([lab, str(len(R)), str(sum(float(r["g"]) < 0.03 for r in R)), str(sum(float(r["g"]) < 0 for r in R)),
+                                f"{sum(r['guard_tier'] == 'tier1' for r in R)} / {sum(r['guard_tier'] == 'tier2' for r in R)}",
+                                med("b1_r_order"), med("best_r_order"), med("guard_r_order"),
+                                str(sum(r["guard_lt_best_r_order"] == "1" for r in R))]) + r" \\")
+        if key == "os_state_machine":
+            rows.append(r"\midrule")
+    n_dx = sum(r["guard_lt_best_r_order"] == "1" and "lower_delta_cross" in r["guard_reason"] for r in T11)
+    n_dl = sum(r["guard_lt_best_r_order"] == "1" and "lower_dist_plus_len" in r["guard_reason"] for r in T11)
+    cap = (r"Turn-1 diagnosis of the guard's order loss on the LLM benchmark (30 scenarios, saved turn-1 outputs re-scored on Graphviz 14.1.2; data: T11). "
+           r"$g=\Dpos(\m{B1})-\Dpos(\m{B4})$; tier: the guard's selection tier; $\Rord$: median step-wise order retention of the baseline \m{B1} and of the two picks; "
+           r"guard $<$ best: scenarios where the guard's pick has lower $\Rord$ than \m{B6c_best}'s.")
+    foot = (rf"All {n_dx + n_dl} such cases are OS state machines, and \m{{B6c_best}} lies in the guard's first tier with $\Rord=1.0$ in each. "
+            rf"The guard prefers a lower $\dQcr$ in {n_dx} of them and, at equal crossings, lower area distortion plus length excess in {n_dl}. "
+            r"The 30 scenarios start from only 20 distinct seed diagrams (Appendix~D.1), and these cases come from 5 of them.")
+    head = r"Domain & $n$ & $g<0.03$ & $g<0$ & tier 1 / 2 & \m{B1} & \m{B6c_best} & \m{B6c_guard} & guard $<$ best \\"
+    write("tab_turn1.tex", tab(cap, "tab:turn1", "lrrrcrrrr", head, rows, foot))
 
 
 # ---------------------------------------------------------------- C.5 paired statistics
@@ -247,9 +302,57 @@ def sens():
     rows3 = [" & ".join([lab] + [fmt(f(t10("hv_drift_map", st, m)["zero_hv_frac"]) * 100, 1) for m in ms]) + r" \\" for st, lab in settings[:3]]
     cap3 = r"Percentage of the 90 synthetic E2--E4 pairs on which a method's hypervolume is zero, because $\spos=0$ (drift at or above the scale), by drift scale (data: T10)."
     t3 = tab(cap3, "tab:cliff", "l" + "r" * 9, "Scale & " + " & ".join(M(m) for m in ms) + r" \\", rows3)
-    write("tab_sens.tex", t1 + "\n" + t2 + "\n" + t3)
+
+    # GitHub out-of-sample drift mapping (n=123)
+    gh_meths = ["B0", "B1", "B4", "B4_prefilt", "B6c_best", "B6c_guard", "Static3", "B6c_arch"]
+    gh_rows = [" & ".join([lab] + [t10("github_hv_drift_map", st, m)["mean_hv"] for m in gh_meths]) + r" \\" for st, lab in settings]
+    cap_gh1 = (r"Out-of-sample sensitivity on GitHub E2--E4 ($n=123$) to the drift mapping, by deterministic re-scoring of the saved archives (data: T10). "
+               r"\m{B6c_best} ranks first and \m{B6c_guard} beats \m{B0} and \m{B4} across all four mappings.")
+    t_gh1 = tab(cap_gh1, "tab:sens_gh", "lrrrrrrrr", r"Drift mapping & " + " & ".join(M(m) for m in gh_meths) + r" \\", gh_rows)
+
+    # GitHub guard threshold sensitivity (n=123, 46 hard conflicts)
+    gh_grows = []
+    for sweep, st, lab in (("github_guard_floor", "0.50g", r"floor $0.50\,g$"), ("github_guard_floor", "0.60g (default)", r"floor $0.60\,g$ (default)"), ("github_guard_floor", "0.70g", r"floor $0.70\,g$"),
+                           ("github_guard_dist_cap", "0.25", "limit 0.25"), ("github_guard_dist_cap", "0.35 (default)", "limit 0.35 (default)"), ("github_guard_dist_cap", "0.45", "limit 0.45")):
+        r = t10(sweep, st, "B6c_guard")
+        gh_grows.append(" & ".join([lab, r["mean_hv"], r["mean_hv_hard"], f"{r['collapse_hard']}/{r['n_hard']}", f"{r['inter_win_050']} / {r['inter_win_060']} / {r['inter_win_070']}"]) + r" \\")
+    cap_gh2 = r"Out-of-sample sensitivity of \m{B6c_guard} to its stability floor and distortion limit on GitHub E2--E4 ($n=123$, 46 hard conflicts; data: T10). Collapse: fallbacks to \m{B0}."
+    t_gh2 = tab(cap_gh2, "tab:sens_gh2", "lrrcc", r"Setting & mean HV (123) & mean HV$_{\mathrm{hc}}$ (46) & collapse & wins@50/60/70 \\", gh_grows)
+
+    # LLM fixed-trajectory drift mapping (n=150 transitions)
+    llm_meths = ["B0", "B1", "B2", "B4", "B4_prefilt", "B6c_best", "B6c_guard"]
+    llm_rows = [" & ".join([lab] + [t10("llm_hv_drift_map", st, m)["mean_hv"] for m in llm_meths]) + r" \\" for st, lab in settings]
+    cap_llm = (r"Out-of-sample sensitivity on the LLM multi-turn benchmark ($n=150$ transitions; data: T10). "
+               r"Multi-turn trajectories are fixed from the saved run and only cumulative HV scoring is varied, rather than re-branching trajectories. "
+               r"The ranking of all nine evaluated methods is identical across all four mappings.")
+    t_llm = tab(cap_llm, "tab:sens_llm", "lrrrrrrr", r"Drift mapping & " + " & ".join(M(m) for m in llm_meths) + r" \\", llm_rows)
+
+    # Internal B6c search weight & gate ablation (Synthetic E2-E4, n=90)
+    abl_cfgs = [
+        ("default", r"default"),
+        ("uniform_unit_scores", r"uniform unit weights $(1,1,1,1)$"),
+        ("equal_SR_weights", r"equal $\Sstab/\Sread$ weights $(0.50,0.50)$"),
+        ("gate_looser_0.50", r"looser gate $\Sstab \ge 0.50$"),
+        ("gate_tighter_0.70", r"tighter gate $\Sstab \ge 0.70$"),
+    ]
+    abl_rows = []
+    for st, lab in abl_cfgs:
+        rb = t10("synth_search_ablation", st, "B6c_best")
+        rg = t10("synth_search_ablation", st, "B6c_guard")
+        ra = t10("synth_search_ablation", st, "B6c_arch")
+        abl_rows.append(" & ".join([
+            lab, rb["mean_hv"], rg["mean_hv"], ra["mean_hv"],
+            f"{rg['collapse_hard']}/{rg['n_hard']}",
+            f"{rg['inter_win_050']} / {rg['inter_win_060']} / {rg['inter_win_070']}",
+            rg["dot_calls_med"],
+        ]) + r" \\")
+    cap_abl = (r"Isolated single-factor ablation of internal \m{B6c} search constants on synthetic E2--E4 ($n=90$, Graphviz 14.1.2; data: T10). "
+               r"Collapse and wins@50/60/70 are reported for \m{B6c_guard} on the 47 hard conflicts; calls are median \dotbin search renders.")
+    t_abl = tab(cap_abl, "tab:sens_abl", "lrrrccc", r"Search variant & \m{B6c_best} HV & \m{B6c_guard} HV & \m{B6c_arch} HV & collapse & wins@50/60/70 & calls \\", abl_rows)
+
+    write("tab_sens.tex", t1 + "\n" + t2 + "\n" + t3 + "\n" + t_gh1 + "\n" + t_gh2 + "\n" + t_llm + "\n" + t_abl)
 
 
 if __name__ == "__main__":
-    synth(); xver(); github(); wilcoxon(); llm_tabs(); elk(); runtime(); sens()
+    synth(); xver(); github(); github_shuf(); wilcoxon(); llm_tabs(); llm_turn1(); elk(); runtime(); sens()
     print("appendix tables written")

@@ -1,0 +1,27 @@
+\begin{table}[H]
+\caption{GitHub declaration-order shuffle control, edit classes E2--E4 ($n=123$, of which 62 hard conflicts anchored on \m{B0_shuf}; seed 20261211, Graphviz 14.1.2; data: T12). $G_t$ and $L_t$ are unchanged; top-level nodes, edges, and intra-cluster statements of $G_{t+1}$ are shuffled, except that blocks that set \m{node} defaults stay in place; the shuffled file is checked to have the same nodes, edges, clusters, and attributes as the original. \m{B1} compares canonical $G_{t+1}$ against canonical $L_t$ (as in Table~\ref{tab:github}); \m{B1_vs_raw_Lt} compares it against the unchanged developer $L_t$.}
+\label{tab:github_shuf}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Method & fail & $\Dpos$ & $\Rord$ & $\Qcr$ & $\dQcr$ (p90) & $\Qad$ & HV & HV$_{\mathrm{hc}}$ \\
+\midrule
+\m{B0_shuf} & 0.0 & 0.1988 & 0.6667 & 1.0 & 0.0 & 0.0 & 0.329 & 0.2814 \\
+\m{B1} & 0.0 & 0.1083 & 0.8778 & 1.0 & 2.0 & 0.0656 & 0.4476 & 0.3177 \\
+\m{B1_vs_raw_Lt} & 0.0 & 0.1881 & 0.658 & 1.0 & 2.0 & 0.0656 & 0.2747 & 0.2277 \\
+\m{B2} & 0.0 & 0.1164 & 1.0 & 2.0 & 9.6 & 0.0156 & 0.4377 & 0.2837 \\
+\m{B3} & 0.065 & 0.1986 & 0.6667 & 2.0 & 8.0 & 0.0314 & 0.2431 & 0.143 \\
+\m{B4} & 0.065 & 0.0909 & 1.0 & 2.0 & 24.0 & 0.0888 & 0.3809 & 0.1763 \\
+\m{B4_prefilt} & 0.0 & 0.1385 & 0.9177 & 2.0 & 11.4 & 0.0114 & 0.4051 & 0.2696 \\
+\m{B6a} & 0.0 & 0.1042 & 0.9429 & 1.0 & 0.0 & 0.015 & 0.4808 & 0.342 \\
+\m{B6c_best} & 0.0 & 0.1037 & 0.9445 & 1.0 & 0.0 & 0.0 & 0.4998 & 0.3633 \\
+\m{B6c_guard} & 0.0 & 0.1026 & 0.9341 & 1.0 & 2.8 & 0.001 & 0.4575 & 0.3176 \\
+\midrule
+\m{Static3} & -- & -- & -- & -- & -- & -- & 0.5282 & 0.3886 \\
+\m{B6a_arch} & -- & -- & -- & -- & -- & -- & 0.5212 & 0.4042 \\
+\m{B6c_arch} & -- & -- & -- & -- & -- & -- & 0.5542 & 0.4316 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize On the 62 hard conflicts, \m{B6c_guard} collapses to \m{B0_shuf} on 29 (46.8\%) vs.\ 37 (59.7\%) for \m{B6c_best}, and wins at the 50/60/70\% cutoffs on 9 / 9 / 6 pairs (vs.\ 6 / 5 / 4 for \m{B6c_best} and 11 / 9 / 7 for \m{B6c_arch}). Wilcoxon on all 123 pairs: \m{B6c_best} vs.\ \m{B0_shuf} 69/52/2 ($r_{\mathrm{rb}}=+0.944$, $p=3.274{\times}10^{-13}$), \m{B6c_guard} vs.\ \m{B0_shuf} 60/47/16 ($r_{\mathrm{rb}}=+0.579$, $p=8.633{\times}10^{-8}$). \m{B6c_arch} beats \m{Static3} on 46/123 (37.4\%) pairs (mean $\Delta\mathrm{HV}=0.0260$, 95\% CI [0.0165, 0.0368]).
+
+\end{table}

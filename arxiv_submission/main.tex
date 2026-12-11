@@ -86,7 +86,7 @@
 \textbf{Abstract}\\[4pt]
 \begin{minipage}{0.88\linewidth}
 \small
-Diagrams written as Graphviz \DOT live in version control, are edited by people, scripts, and language models, and are reviewed as text diffs. A one-line edit reads easily in the diff, but re-rendering can reorder nodes and shift whole subtrees, so readers lose the layout they knew. We ask how much layout continuity \DOT constraints alone can recover when the layout engine, \dotbin, is a black box. We find two hard failures in Graphviz and no \DOT control that orders clusters. \StableDOT reads constraints off the previous layout, drops those the edit contradicts, relaxes the rest, and picks one layout, a balanced one or a guarded one. On 120 synthetic edit pairs, 201 GitHub commit pairs, and 150 multi-turn LLM edits, layouts stay closer to the previous version than with default rendering, with fewer added crossings than pinning every position. On real commits the gain is small, because the default layout is already close: the balanced pick beats the developer's own layout on 34 of 123 structural commits and loses on 4, and the guarded pick does not beat it significantly. Compound graphs remain a failure case. We measure geometric proxies and ran no user study.
+Graphviz \DOT diagrams live in version control, are edited by people, scripts, and language models, and are reviewed as text diffs. A one-line edit reads easily in a diff, but re-rendering can reorder nodes and shift subtrees, so readers lose the layout they knew. We ask how much layout continuity \DOT constraints alone can recover when \dotbin is a black box. We find two hard Graphviz failures and no \DOT control that orders clusters. \StableDOT reads constraints off the previous layout, drops those the edit contradicts, relaxes the rest, and picks a balanced or a guarded layout. On 120 synthetic edit pairs, 201 GitHub commit pairs, and 150 multi-turn LLM edits, layouts stay closer to the previous version than default rendering, with fewer added crossings than pinning every position. On real commits the gain is small, because the default layout is already close: the balanced pick beats the developer's own layout on 34 of 123 structural commits and loses on 4, and the guarded pick does not beat it significantly. A shuffle control shows preserved declaration order is one reason: shuffling nearly doubles default drift. Compound graphs remain a failure case. We measure geometric proxies; there was no user study.
 
 \end{minipage}
 \end{center}
@@ -126,7 +126,7 @@ Keeping the old layout is straightforward if the engine can be changed. In pract
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
 \item \emph{Constraint semantics.} We probed Graphviz 2.43.0 and 14.1.2 with small test graphs and found two hard failures: flat edges on record-shaped nodes make \dotbin exit with an error, and \m{rank=same} across clusters without \m{newrank=true} crashes 14.1.2. No \DOT control we tried can order clusters against each other (Section~\ref{sec:background}).
 \item \emph{\StableDOT.} Safe constraint emission, a one-call pre-filter (\m{B4_prefilt}), the coupled relaxation \m{B6c} that returns a set of layouts, and two ways to pick from it (Section~\ref{sec:method}).
-\item \emph{Evidence, including what failed.} We evaluate 120 synthetic edit pairs, 201 commit pairs from 43 GitHub repositories, 150 multi-turn LLM edits, and the ELK engine (Sections~\ref{sec:setup}--\ref{sec:results}). The benefit is clear on synthetic and multi-turn edits and small on real commits, where the default layout is already close: \m{B6c_best} beats the developer's own layout on a combined hypervolume score and \m{B6c_guard} does not. Pre-filtering alone and forward constraint selection do not work, and compound graphs remain a failure case (Section~\ref{sec:limits}).
+\item \emph{Evidence, including what failed.} We evaluate 120 synthetic edit pairs, 201 commit pairs from 43 GitHub repositories, 150 multi-turn LLM edits, and the ELK engine (Sections~\ref{sec:setup}--\ref{sec:results}). The benefit is clear on synthetic and multi-turn edits and small on real commits, where the default layout is already close: \m{B6c_best} beats the developer's own layout on a combined hypervolume score and \m{B6c_guard} does not. A declaration-order shuffle control shows that the order developers keep in their files is one reason the default layout stays close, and sensitivity checks on all three workloads leave the rankings unchanged. Pre-filtering alone and forward constraint selection do not work, and compound graphs remain a failure case (Section~\ref{sec:limits}).
 \end{itemize}
 All measures are geometric continuity and static readability proxies. We ran no user study. Code and the corpus manifest are at \url{https://github.com/g-s-k-zoro/StableDOT}.
 
@@ -329,7 +329,7 @@ The archive \m{B6c_arch} reaches 0.672 against 0.663 for \m{Static3}. It gains o
 
 \textbf{Hard conflicts.} The 46 GitHub hard conflicts behave differently from the 47 synthetic ones (Table~\ref{tab:hard}). \m{B6c_guard} falls back to the developer's layout in 24 of 46 cases (52.2\%), and \m{B6c_best} in 30 (65.2\%). The guard finds a genuine intermediate layout in only 3 (6.5\%) at all three cutoffs, against 18 of 47 (38.3\%) on synthetic pairs. On this subset the guard's mean HV (0.355) is below that of \m{B0} (0.384; $p=0.094$; 8 wins, 23 ties, 15 losses), while \m{B6c_best} is above it (0.422; 15 wins, 29 ties, 2 losses; $p=8.5\times10^{-4}$). The archive still gains over \m{Static3} on 20 of the 46 pairs (43.5\%), by at least 0.05 on 8 (17.4\%), with a mean gain of 0.023 (0.011 to 0.038).
 
-We do not know why the two datasets differ. Two things set them apart. Real commits keep the developer's declaration order, and there \m{B0} stays close to the previous layout (median drift 0.108, against 0.202 on synthetic E2--E4). The GitHub graphs are also sparser: the median \m{B0} layout has 1.0 visible crossing, against 40.5 on synthetic, and the median graph has 18 nodes and 20 edges, against 30 and 56. Declaration order and sparsity are confounded in our data, and we ran no shuffle control or curated-order control, so we cannot separate them. When the default layout is already stable, a pick that must stay near it has little to gain, and falling back to it is often right. The practical value of \m{B6c_guard} on real files is then risk control: its mean HV on E2--E4 is 0.607 against 0.575 for \m{B0} and 0.439 for \m{B4}, and it never fails to render. Static \m{B4} fails on 7 of the 201 pairs (all in E2--E4, so 5.69\% of 123) and static \m{B3} on 8; the pre-filtered and searched methods fail on none (Appendix~C lists the causes).
+\textbf{Declaration order versus sparsity.} Real commits differ from the synthetic pairs in two ways: they keep the developer's declaration order (median \m{B0} drift 0.108, against 0.202 on synthetic E2--E4), and their graphs are sparser (the median \m{B0} layout has 1.0 visible crossing, against 40.5). To separate the two, we shuffled the order of the node declarations, edge declarations, and statements inside clusters of $G_{t+1}$ on all 123 E2--E4 pairs and left $G_t$ and $L_t$ unchanged (seed 20261211; a check against Graphviz's own parse confirms that the shuffled file has the same nodes, edges, clusters, and attributes, and all 123 render; Table~\ref{tab:github_shuf}). The stateless baseline (\m{B0_shuf}) then drifts 0.199, almost twice as far, its order retention falls from 0.905 to 0.667, its mean HV from 0.575 to 0.329, and the hard conflicts rise from 46 to 62 of 123 (37.4\% to 50.4\%). Both picks now beat it clearly: \m{B6c_best} reaches 0.500 ($p=3.3\times10^{-13}$) and \m{B6c_guard} 0.458 ($p=8.6\times10^{-8}$; \m{B4}: 0.381), and the archive \m{B6c_arch} reaches 0.554 against 0.528 for \m{Static3} (mean gain 0.026, 95\% interval 0.017 to 0.037). Preserved declaration order is therefore why the default layout is hard to beat on real commits. It does not explain the hard conflicts. On the 62 shuffled hard conflicts, \m{B6c_guard} still falls back to \m{B0_shuf} on 29 (46.8\%, against 52.2\% before shuffling and 8.5\% on synthetic) and finds an intermediate layout on 9 (14.5\% at the 60\% cutoff, against 6.5\% before and 38.3\% on synthetic). Shuffling leaves the graphs' sparsity unchanged, and sparsity is the other difference we measured, so we read the remaining gap as consistent with sparsity; we did not vary it directly. When the default layout is already stable, falling back to it is often right, and the practical value of \m{B6c_guard} on real files is risk control: its mean HV on E2--E4 is 0.607 against 0.575 for \m{B0} and 0.439 for \m{B4}, and it never fails to render. Static \m{B4} fails on 7 of the 201 pairs (all in E2--E4, so 5.69\% of 123) and static \m{B3} on 8; the pre-filtered and searched methods fail on none (Appendix~C lists the causes).
 
 \subsection{Multi-turn LLM edits}
 \label{sec:llm}
@@ -346,7 +346,7 @@ On this workload \m{B6c_best} is the stronger pick. It also beats the guard on t
 
 \textbf{Turn 3.} In Figure~\ref{fig:llm} the cumulative drift of \m{B0} falls at turn 3 (median 0.137 at turn 2, 0.046 at turn 3), and its order retention returns to 1.0. This is not a stability gain. Turn 3 is the first turn that adds a labelled edge, and Graphviz doubles the rank separation and re-runs the layout globally when any edge carries a label. The dip sits in the ten cloud-microservice scenarios. When we re-render the turn-3 output of each scenario with only that one label removed, the median cumulative drift of \m{B0} is 0.128, back at the turn-2 level. We did not repeat the test for other methods, so we read the dip as a layout-mode artifact and not as evidence for any method.
 
-\textbf{The 0.80 plateau.} The cumulative order retention of \m{B6c_guard} sits near 0.80 from turn 1 on, because its step-wise median at turn 1 is 0.80 (1.0 for \m{B6c_best}, \m{B2}, \m{B4}, and \m{B4_prefilt}) and 1.0 afterwards. We did not isolate why the guard's turn-1 pick gives up one fifth of the same-rank pairs.
+\textbf{The 0.80 plateau.} The cumulative order retention of \m{B6c_guard} sits near 0.80 from turn 1 on, because its step-wise median at turn 1 is 0.80 (1.0 for \m{B6c_best}, \m{B2}, \m{B4}, and \m{B4_prefilt}) and 1.0 afterwards. Re-scoring the saved turn-1 runs (Table~\ref{tab:turn1}) shows why. On 28 of the 30 scenarios, full pinning gains less than 0.03 in drift over \m{B1} ($g<0.03$, and $g<0$ on 17), so the guard uses its relaxed stability floor, which lets \m{B1}-like layouts into its first tier. On the 20 cloud and ML scenarios both picks have the same order retention. All 9 scenarios where the guard's pick keeps less order than \m{B6c_best}'s are OS state machines: \m{B6c_best} has $\Rord=1.0$ there, and the guard chooses a layout with fewer extra crossings (6 cases) or lower distortion (3 cases, including \m{llm_seq_25}), because its first tier ignores $\Rord$ once the floor is met. The median follows from the counts: 20 of the 30 \m{B6c_best} picks have $\Rord=1.0$ and the other 10 (cloud) are at most 0.80, so its median is 1.0, whereas the guard has 11 picks at 1.0 and 16 at most 0.80, so its median is 0.80.
 
 \subsection{Comparison with ELK}
 \label{sec:elk}
@@ -358,7 +358,9 @@ In a uniform timing harness (Appendix~E), \m{B6c_guard} makes a median of 12 sea
 
 \subsection{Sensitivity to the fixed constants}
 \label{sec:sens}
-The drift scale 0.35 in the hypervolume, the guard's stability floor of $0.60\,g$, and its distortion limit of 0.35 are constants we chose. We re-scored the saved synthetic E2--E4 archives with other values (Appendix~C). The method ranking does not change. Under drift scales of 0.25, 0.35, and 0.50, and under an exponential mapping of drift, \m{B6c_best} ranks first and \m{B6c_guard} second among single layouts, and \m{B6c_arch} first and \m{Static3} second among archives. Absolute values move: the mean HV of \m{B6c_guard} runs from 0.492 at a scale of 0.25 to 0.592 at 0.50. The guard's collapse count stays at 4 of 47 for every floor and limit we tried. Intermediate-win counts follow the floor: raising it to $0.70\,g$ gives 16 wins at every cutoff, against 18, 18, and 13 at the default, which is why we report all three cutoffs.
+The drift scale 0.35 in the hypervolume, the guard's stability floor of $0.60\,g$, its distortion limit of 0.35, and the internal weights and gate of \m{B6c} are constants we chose. We re-scored the saved results under other values and re-ran the search with other internal constants (Appendix~C.10). On synthetic E2--E4 the method ranking does not change under drift scales of 0.25, 0.35, and 0.50, or under an exponential mapping: \m{B6c_best} ranks first and \m{B6c_guard} second among single layouts, and \m{B6c_arch} first and \m{Static3} second among archives. Absolute values move (the mean HV of \m{B6c_guard} runs from 0.492 at scale 0.25 to 0.592 at 0.50). The guard's collapse count stays at 4 of 47 for every floor and limit we tried, while intermediate-win counts follow the floor: at $0.70\,g$ it wins 16 at every cutoff, against 18, 18, and 13 at the default.
+
+The rankings also hold out of sample. On GitHub E2--E4, \m{B6c_best} ranks first under all four drift mappings, and \m{B6c_guard} beats \m{B0} and \m{B4} under all four, ranking second on three and third at scale 0.50, where \m{B6a} is ahead by 0.0015 (0.661 against 0.659); changing the guard's floor and limit leaves its collapse at 24 of 46 and its wins at 3 of 46. On the 150 LLM transitions, the order of all nine methods is identical under all four mappings; this re-scores the fixed trajectories and does not re-branch them. Inside \m{B6c}, replacing the unit-ranking weights with uniform ones, or giving $\Sstab$ and $\Sread$ equal weights, moves the mean HV by at most 0.0016 (\m{B6c_best}: 0.592 to 0.594) and leaves the guard's collapse at 4 of 47, its wins at 18, 18, and 13, and the median at 12 renders. Moving the acceptance gate between 0.50 and 0.70 reproduces the default results exactly, so the gate does not bind on these pairs.
 
 
 \section{Limitations and Related Work}
@@ -380,7 +382,7 @@ We list how \m{B6c_guard} fails on the 47 synthetic hard conflicts, and what the
 \label{sec:threats}
 \textbf{Construct validity.} $\Dpos$, $\Rord$, crossings, and distortion are proxies for mental-map preservation and readability. Archambault and Purchase examined experimentally how well the map-preservation assumptions hold for human readers of dynamic graphs \citep{archambault2013}, and geometric measures like ours need not predict human performance. We ran no user study, so we claim geometric continuity and static readability proxies only, not faster or better comprehension. The hypervolume also depends on our normalization and reference point.
 
-\textbf{Internal validity.} The LLM benchmark uses one model with one decoding setting, so we cannot separate effects of the method from that model's edit style. We designed \m{B6c} and the guard after inspecting failures of an earlier version on five pairs of the synthetic suite itself (for example \m{pair_102}, \m{pair_099}, \m{pair_024}), so the synthetic results are development-set results. We fixed the constants before the GitHub and LLM runs, so those runs are out of sample for the design. The hypervolume mapping is our choice, and its drift term has a cliff: $\spos$ is zero whenever $\Dpos\ge0.35$, and one zero score sets the whole product to zero. At the default scale this affects 2.2\% of synthetic pairs for \m{B1} and for \m{B3}, and none for the other methods. At a scale of 0.25 it affects 11\% to 23\% of pairs for \m{B0}, \m{B1}, \m{B3}, and \m{B4_prefilt}; the ranking of \m{B6c_best} and \m{B6c_guard} over \m{B4} survives that scale (Section~\ref{sec:sens}). The utility of \m{B6c_best} and the hypervolume share their four scores, so the metric favors \m{B6c_best} to some degree. Our tests are uncorrected for multiple comparisons, and pairs from one repository or one generator template are not independent, which the Wilcoxon tests ignore.
+\textbf{Internal validity.} The LLM benchmark uses one model with one decoding setting, so we cannot separate effects of the method from that model's edit style, the 30 scenarios start from only 20 distinct seed diagrams, and our LLM sensitivity check re-scores the fixed 150-turn trajectories without re-branching. The shuffle control varies declaration order only; graph sparsity was not varied, so its role is inferred. We designed \m{B6c} and the guard after inspecting failures of an earlier version on five pairs of the synthetic suite itself (for example \m{pair_102}, \m{pair_099}, \m{pair_024}), so the synthetic results are development-set results. We fixed the constants before the GitHub and LLM runs, so those runs are out of sample for the design. The hypervolume mapping is our choice, and its drift term has a cliff: $\spos$ is zero whenever $\Dpos\ge0.35$, and one zero score sets the whole product to zero. At the default scale this affects 2.2\% of synthetic pairs for \m{B1} and for \m{B3}, and none for the other methods. At a scale of 0.25 it affects 11\% to 23\% of pairs for \m{B0}, \m{B1}, \m{B3}, and \m{B4_prefilt}; the ranking of \m{B6c_best} and \m{B6c_guard} over \m{B4} survives that scale (Section~\ref{sec:sens}). The utility of \m{B6c_best} and the hypervolume share their four scores, so the metric favors \m{B6c_best} to some degree. Our tests are uncorrected for multiple comparisons, and pairs from one repository or one generator template are not independent, which the Wilcoxon tests ignore.
 
 \textbf{External validity.} All Graphviz results come from one engine in two versions. The GitHub corpus has 43 repositories, mostly with licenses that state no terms (163 of 201 pairs), and is limited to files that parse and render. The ELK comparison drops every \DOT attribute that ELK cannot express. The findings may not carry over to other \DOT consumers, to Mermaid or PlantUML, or to graphs much larger than ours (the largest has 104 nodes).
 
@@ -390,7 +392,7 @@ Besides the work discussed in Section~\ref{sec:intro}, Cohen et al.\ gave an ear
 
 \section{Conclusion}
 \label{sec:conclusion}
-Re-rendering a \DOT file can move a diagram much more than the edit that caused it. We asked how much of the old layout native \DOT constraints can keep when the layout engine is a black box. \StableDOT reads constraints off the previous layout, drops the ones the edit contradicts, and relaxes the rest through at most 20 renders. Its two picks keep layouts closer to the previous version than default rendering does, and they add fewer crossings than pinning every position. The benefit is clearest on synthetic and multi-turn edits. On real commits, where the default layout is already close to the previous one, only the balanced pick beats the developer's layout, and on hard conflicts the guarded pick falls back to it in 24 of 46 cases. \DOT cannot order clusters against each other, so compound graphs remain a failure case, and forward constraint selection and the pre-filter alone do not work. Our evidence is geometric proxies on one engine, one LLM, and 201 commit pairs, with no user study. The next steps are a controlled experiment that separates declaration order from graph sparsity, a user study of the mental-map claim, a sensitivity study on the real-commit and LLM data, and the same protocol on other \DOT consumers and diagram languages.
+Re-rendering a \DOT file can move a diagram much more than the edit that caused it. We asked how much of the old layout native \DOT constraints can keep when the layout engine is a black box. \StableDOT reads constraints off the previous layout, drops the ones the edit contradicts, and relaxes the rest through at most 20 renders. Its two picks keep layouts closer to the previous version than default rendering does, and they add fewer crossings than pinning every position. The benefit is clearest on synthetic and multi-turn edits. On real commits, where the default layout is already close to the previous one, only the balanced pick beats the developer's layout, and on hard conflicts the guarded pick falls back to it in 24 of 46 cases; a declaration-order shuffle control shows that preserved order is one reason the default layout is hard to beat, and the remaining gap on hard conflicts is consistent with graph sparsity, which we did not vary. \DOT cannot order clusters against each other, so compound graphs remain a failure case, and forward constraint selection and the pre-filter alone do not work. Our evidence is geometric proxies on one engine, one LLM, and 201 commit pairs, with no user study and fixed-trajectory LLM sensitivity. The next steps are a user study of the mental-map claim, multi-model LLM evaluation with trajectory re-branching, and the same protocol on other \DOT consumers and diagram languages.
 
 
 \FloatBarrier
@@ -521,7 +523,7 @@ We enumerated one-line edits of two small service graphs of 7 and 8 nodes: one a
 \section{Extended Results}
 \label{app:tables}
 \numberwithin{table}{subsection}\numberwithin{figure}{subsection}
-This appendix holds the tables behind Section~\ref{sec:results}. All numbers come from the evidence bundle (\texttt{T1}--\texttt{T10}); medians are over pairs unless stated.
+This appendix holds the tables behind Section~\ref{sec:results}. All numbers come from the evidence bundle (\texttt{T1}--\texttt{T12}); medians are over pairs unless stated.
 
 \subsection{Probe outputs}
 \label{app:probes}
@@ -631,6 +633,35 @@ Method & fail & $\Dpos$ & $\Rrank$ & $\Rord$ & $\dQcr$ (p90) & $\Qad$ & calls & 
 \bottomrule
 \end{tabular}
 \par\smallskip\footnotesize fail: fraction of pairs where \dotbin exited with an error. $\dQcr$ is the 90th percentile (the median is 0 for every method). Calls: median \dotbin renders of the search; for \m{B6a} the count includes its seed \m{B4} render, which Table~\ref{tab:runtime} does not count, so it is one higher there. \m{Static3} is the archive of \m{B0}, \m{B4}, and \m{B4_prefilt}.
+
+\end{table}
+
+
+\begin{table}[H]
+\caption{GitHub declaration-order shuffle control, edit classes E2--E4 ($n=123$, of which 62 hard conflicts anchored on \m{B0_shuf}; seed 20261211, Graphviz 14.1.2; data: T12). $G_t$ and $L_t$ are unchanged; top-level nodes, edges, and intra-cluster statements of $G_{t+1}$ are shuffled, except that blocks that set \m{node} defaults stay in place; the shuffled file is checked to have the same nodes, edges, clusters, and attributes as the original. \m{B1} compares canonical $G_{t+1}$ against canonical $L_t$ (as in Table~\ref{tab:github}); \m{B1_vs_raw_Lt} compares it against the unchanged developer $L_t$.}
+\label{tab:github_shuf}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Method & fail & $\Dpos$ & $\Rord$ & $\Qcr$ & $\dQcr$ (p90) & $\Qad$ & HV & HV$_{\mathrm{hc}}$ \\
+\midrule
+\m{B0_shuf} & 0.0 & 0.1988 & 0.6667 & 1.0 & 0.0 & 0.0 & 0.329 & 0.2814 \\
+\m{B1} & 0.0 & 0.1083 & 0.8778 & 1.0 & 2.0 & 0.0656 & 0.4476 & 0.3177 \\
+\m{B1_vs_raw_Lt} & 0.0 & 0.1881 & 0.658 & 1.0 & 2.0 & 0.0656 & 0.2747 & 0.2277 \\
+\m{B2} & 0.0 & 0.1164 & 1.0 & 2.0 & 9.6 & 0.0156 & 0.4377 & 0.2837 \\
+\m{B3} & 0.065 & 0.1986 & 0.6667 & 2.0 & 8.0 & 0.0314 & 0.2431 & 0.143 \\
+\m{B4} & 0.065 & 0.0909 & 1.0 & 2.0 & 24.0 & 0.0888 & 0.3809 & 0.1763 \\
+\m{B4_prefilt} & 0.0 & 0.1385 & 0.9177 & 2.0 & 11.4 & 0.0114 & 0.4051 & 0.2696 \\
+\m{B6a} & 0.0 & 0.1042 & 0.9429 & 1.0 & 0.0 & 0.015 & 0.4808 & 0.342 \\
+\m{B6c_best} & 0.0 & 0.1037 & 0.9445 & 1.0 & 0.0 & 0.0 & 0.4998 & 0.3633 \\
+\m{B6c_guard} & 0.0 & 0.1026 & 0.9341 & 1.0 & 2.8 & 0.001 & 0.4575 & 0.3176 \\
+\midrule
+\m{Static3} & -- & -- & -- & -- & -- & -- & 0.5282 & 0.3886 \\
+\m{B6a_arch} & -- & -- & -- & -- & -- & -- & 0.5212 & 0.4042 \\
+\m{B6c_arch} & -- & -- & -- & -- & -- & -- & 0.5542 & 0.4316 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize On the 62 hard conflicts, \m{B6c_guard} collapses to \m{B0_shuf} on 29 (46.8\%) vs.\ 37 (59.7\%) for \m{B6c_best}, and wins at the 50/60/70\% cutoffs on 9 / 9 / 6 pairs (vs.\ 6 / 5 / 4 for \m{B6c_best} and 11 / 9 / 7 for \m{B6c_arch}). Wilcoxon on all 123 pairs: \m{B6c_best} vs.\ \m{B0_shuf} 69/52/2 ($r_{\mathrm{rb}}=+0.944$, $p=3.274{\times}10^{-13}$), \m{B6c_guard} vs.\ \m{B0_shuf} 60/47/16 ($r_{\mathrm{rb}}=+0.579$, $p=8.633{\times}10^{-8}$). \m{B6c_arch} beats \m{Static3} on 46/123 (37.4\%) pairs (mean $\Delta\mathrm{HV}=0.0260$, 95\% CI [0.0165, 0.0368]).
 
 \end{table}
 
@@ -775,6 +806,26 @@ Method & $t=1$ & $t=2$ & $t=3$ & $t=4$ & $t=5$ \\
 
 \end{table}
 
+
+\begin{table}[H]
+\caption{Turn-1 diagnosis of the guard's order loss on the LLM benchmark (30 scenarios, saved turn-1 outputs re-scored on Graphviz 14.1.2; data: T11). $g=\Dpos(\m{B1})-\Dpos(\m{B4})$; tier: the guard's selection tier; $\Rord$: median step-wise order retention of the baseline \m{B1} and of the two picks; guard $<$ best: scenarios where the guard's pick has lower $\Rord$ than \m{B6c_best}'s.}
+\label{tab:turn1}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrcrrrr@{}}
+\toprule
+Domain & $n$ & $g<0.03$ & $g<0$ & tier 1 / 2 & \m{B1} & \m{B6c_best} & \m{B6c_guard} & guard $<$ best \\
+\midrule
+Cloud microservices & 10 & 10 & 10 & 8 / 2 & 0.75 & 0.75 & 0.75 & 0 \\
+ML data pipelines & 10 & 10 & 3 & 10 / 0 & 1.00 & 1.00 & 1.00 & 0 \\
+OS state machines & 10 & 8 & 4 & 10 / 0 & 0.69 & 1.00 & 0.75 & 9 \\
+\midrule
+All & 30 & 28 & 17 & 28 / 2 & 0.75 & 1.00 & 0.80 & 9 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize All 9 such cases are OS state machines, and \m{B6c_best} lies in the guard's first tier with $\Rord=1.0$ in each. The guard prefers a lower $\dQcr$ in 6 of them and, at equal crossings, lower area distortion plus length excess in 3. The 30 scenarios start from only 20 distinct seed diagrams (Appendix~D.1), and these cases come from 5 of them.
+
+\end{table}
+
 \subsection{ELK comparison}
 Figure~\ref{fig:elk} and Table~\ref{tab:elk} compare the Graphviz methods with ELK Layered. Each engine's measures are taken against its own stateless layout, so drift is comparable across methods of one engine but not across engines. On synthetic E2--E4, \m{ELK_interactive} matches the stability of \m{B6c_guard} (median drift 0.0645, $\Rord=1.0$) but has a median of 59.0 crossings, against 38.5 for stateless ELK (18.5 more per pair at the median), and an area distortion of 0.290. On GitHub E2--E4 it adds 8.0 crossings at the median and has an area distortion of 0.439. \m{ELK_model_order} adds no crossings at the median but drifts far more (0.164 on synthetic, 0.153 on GitHub).
 
@@ -886,6 +937,77 @@ Scale & \m{B0} & \m{B1} & \m{B2} & \m{B3} & \m{B4} & \m{B4_prefilt} & \m{B6a} & 
 scale 0.25 & 20.0 & 23.3 & 3.3 & 15.6 & 1.1 & 11.1 & 2.2 & 2.2 & 2.2 \\
 scale 0.35 (default) & 0.0 & 2.2 & 0.0 & 2.2 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
 scale 0.50 & 0.0 & 2.2 & 0.0 & 2.2 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[H]
+\caption{Out-of-sample sensitivity on GitHub E2--E4 ($n=123$) to the drift mapping, by deterministic re-scoring of the saved archives (data: T10). \m{B6c_best} ranks first and \m{B6c_guard} beats \m{B0} and \m{B4} across all four mappings.}
+\label{tab:sens_gh}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Drift mapping & \m{B0} & \m{B1} & \m{B4} & \m{B4_prefilt} & \m{B6c_best} & \m{B6c_guard} & \m{Static3} & \m{B6c_arch} \\
+\midrule
+scale 0.25 & 0.4872 & 0.3921 & 0.3915 & 0.4029 & 0.5579 & 0.5376 & 0.5764 & 0.5866 \\
+scale 0.35 (default) & 0.5751 & 0.4572 & 0.4392 & 0.4807 & 0.6387 & 0.6067 & 0.6625 & 0.6724 \\
+scale 0.50 & 0.6423 & 0.5066 & 0.4754 & 0.5403 & 0.6997 & 0.6591 & 0.7277 & 0.7375 \\
+$\exp(-\Dpos/0.20)$ & 0.5251 & 0.4179 & 0.4025 & 0.436 & 0.5831 & 0.5568 & 0.6056 & 0.6143 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[H]
+\caption{Out-of-sample sensitivity of \m{B6c_guard} to its stability floor and distortion limit on GitHub E2--E4 ($n=123$, 46 hard conflicts; data: T10). Collapse: fallbacks to \m{B0}.}
+\label{tab:sens_gh2}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrcc@{}}
+\toprule
+Setting & mean HV (123) & mean HV$_{\mathrm{hc}}$ (46) & collapse & wins@50/60/70 \\
+\midrule
+floor $0.50\,g$ & 0.6042 & 0.3487 & 24/46 & 3 / 3 / 3 \\
+floor $0.60\,g$ (default) & 0.6067 & 0.3554 & 24/46 & 3 / 3 / 3 \\
+floor $0.70\,g$ & 0.607 & 0.3562 & 24/46 & 3 / 3 / 3 \\
+limit 0.25 & 0.6068 & 0.3555 & 24/46 & 3 / 3 / 3 \\
+limit 0.35 (default) & 0.6067 & 0.3554 & 24/46 & 3 / 3 / 3 \\
+limit 0.45 & 0.6067 & 0.3554 & 24/46 & 3 / 3 / 3 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[H]
+\caption{Out-of-sample sensitivity on the LLM multi-turn benchmark ($n=150$ transitions; data: T10). Multi-turn trajectories are fixed from the saved run and only cumulative HV scoring is varied, rather than re-branching trajectories. The ranking of all nine evaluated methods is identical across all four mappings.}
+\label{tab:sens_llm}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Drift mapping & \m{B0} & \m{B1} & \m{B2} & \m{B4} & \m{B4_prefilt} & \m{B6c_best} & \m{B6c_guard} \\
+\midrule
+scale 0.25 & 0.437 & 0.4188 & 0.465 & 0.3576 & 0.3698 & 0.4923 & 0.47 \\
+scale 0.35 (default) & 0.5047 & 0.4774 & 0.5172 & 0.4142 & 0.4309 & 0.5507 & 0.5336 \\
+scale 0.50 & 0.5571 & 0.522 & 0.5573 & 0.4576 & 0.4773 & 0.595 & 0.5819 \\
+$\exp(-\Dpos/0.20)$ & 0.4644 & 0.4376 & 0.4766 & 0.3838 & 0.394 & 0.5046 & 0.4865 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[H]
+\caption{Isolated single-factor ablation of internal \m{B6c} search constants on synthetic E2--E4 ($n=90$, Graphviz 14.1.2; data: T10). Collapse and wins@50/60/70 are reported for \m{B6c_guard} on the 47 hard conflicts; calls are median \dotbin search renders.}
+\label{tab:sens_abl}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrccc@{}}
+\toprule
+Search variant & \m{B6c_best} HV & \m{B6c_guard} HV & \m{B6c_arch} HV & collapse & wins@50/60/70 & calls \\
+\midrule
+default & 0.592 & 0.549 & 0.6445 & 4/47 & 18 / 18 / 13 & 12.0 \\
+uniform unit weights $(1,1,1,1)$ & 0.593 & 0.55 & 0.6451 & 4/47 & 18 / 18 / 13 & 12.0 \\
+equal $\Sstab/\Sread$ weights $(0.50,0.50)$ & 0.5936 & 0.549 & 0.6446 & 4/47 & 18 / 18 / 13 & 12.0 \\
+looser gate $\Sstab \ge 0.50$ & 0.592 & 0.549 & 0.6445 & 4/47 & 18 / 18 / 13 & 12.0 \\
+tighter gate $\Sstab \ge 0.70$ & 0.592 & 0.549 & 0.6445 & 4/47 & 18 / 18 / 13 & 12.0 \\
 \bottomrule
 \end{tabular}
 
@@ -1010,7 +1132,7 @@ The miner (\m{src/github_miner.py} in the artifact) searched public repositories
 The licenses of the 201 pairs are NOASSERTION 163, MIT 29, BSD-2-Clause 4, BSD-3-Clause 3, and Apache-2.0 2. Because most files carry no stated license, we do not redistribute them. The artifact holds a manifest with one row per pair: pair identifier, repository and URL, license, file path, the two commit SHAs, node and edge counts of both versions and of the surviving nodes, whether the graph has clusters or cycles, the edit class, the size bucket, and the \m{rankdir}. The files are recovered from the repositories at those SHAs.
 
 \subsection{Environment and seeds}
-All runs used Graphviz 14.1.2 (build 20260126.1125) and, for the cross-version check, Graphviz 2.43.0, on Linux 5.15 under WSL2 (glibc 2.35) with Python 3.10.12, NumPy 1.26.4, SciPy 1.15.1, and Matplotlib 3.10.0. The synthetic suite uses seed 20261207, and the bootstrap intervals use seed 20260607. The full synthetic suite ran in 155.96\,s on Graphviz 2.43.0 and 178.5\,s on 14.1.2. Timings in Section~\ref{sec:runtime} come from one harness on Graphviz 14.1.2. Each timed block parses $G_t$ and $G_{t+1}$, canonicalizes where the method does, emits \DOT, renders with \dotbin, and computes the measures. We time every pair three times after three warm-up pairs and keep the median. The layouts $L_t$ and the starting renders of the search methods (the \m{B0} reference, the \m{B1} anchor, and \m{B4}) are made before the timer starts in the \emph{uniform} block, and they are counted in the \emph{deployed} block.
+All runs used Graphviz 14.1.2 (build 20260126.1125) and, for the cross-version check, Graphviz 2.43.0, on Linux 5.15 under WSL2 (glibc 2.35) with Python 3.10.12, NumPy 1.26.4, SciPy 1.15.1, and Matplotlib 3.10.0. The synthetic suite uses seed 20261207, the bootstrap intervals use seed 20260607, and the GitHub declaration-order shuffle control uses seed 20261211. The full synthetic suite ran in 155.96\,s on Graphviz 2.43.0 and 178.5\,s on 14.1.2. Timings in Section~\ref{sec:runtime} come from one harness on Graphviz 14.1.2. Each timed block parses $G_t$ and $G_{t+1}$, canonicalizes where the method does, emits \DOT, renders with \dotbin, and computes the measures. We time every pair three times after three warm-up pairs and keep the median. The layouts $L_t$ and the starting renders of the search methods (the \m{B0} reference, the \m{B1} anchor, and \m{B4}) are made before the timer starts in the \emph{uniform} block, and they are counted in the \emph{deployed} block.
 
 \subsection{ELK configuration}
 \label{app:elkconf}

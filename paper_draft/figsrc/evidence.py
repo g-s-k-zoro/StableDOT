@@ -16,6 +16,7 @@ def _rows(name):
 T2, T3, T4 = _rows("T2_synthetic_stratified.csv"), _rows("T3_synthetic_stats_hv.csv"), _rows("T4_cross_version_gv.csv")
 T5, T6, T7 = _rows("T5_github_stratified.csv"), _rows("T6_github_stats_hv.csv"), _rows("T7_llm_multiturn.csv")
 T8, T9, T10 = _rows("T8_elk_comparison.csv"), _rows("T9_runtime_and_ablation.csv"), _rows("T10_sensitivity.csv")
+T11, T12 = _rows("T11_llm_turn1_diagnosis.csv"), _rows("T12_github_shuffle_control.csv")
 
 
 def f(x):

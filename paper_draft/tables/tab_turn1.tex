@@ -1,0 +1,18 @@
+\begin{table}[H]
+\caption{Turn-1 diagnosis of the guard's order loss on the LLM benchmark (30 scenarios, saved turn-1 outputs re-scored on Graphviz 14.1.2; data: T11). $g=\Dpos(\m{B1})-\Dpos(\m{B4})$; tier: the guard's selection tier; $\Rord$: median step-wise order retention of the baseline \m{B1} and of the two picks; guard $<$ best: scenarios where the guard's pick has lower $\Rord$ than \m{B6c_best}'s.}
+\label{tab:turn1}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrcrrrr@{}}
+\toprule
+Domain & $n$ & $g<0.03$ & $g<0$ & tier 1 / 2 & \m{B1} & \m{B6c_best} & \m{B6c_guard} & guard $<$ best \\
+\midrule
+Cloud microservices & 10 & 10 & 10 & 8 / 2 & 0.75 & 0.75 & 0.75 & 0 \\
+ML data pipelines & 10 & 10 & 3 & 10 / 0 & 1.00 & 1.00 & 1.00 & 0 \\
+OS state machines & 10 & 8 & 4 & 10 / 0 & 0.69 & 1.00 & 0.75 & 9 \\
+\midrule
+All & 30 & 28 & 17 & 28 / 2 & 0.75 & 1.00 & 0.80 & 9 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize All 9 such cases are OS state machines, and \m{B6c_best} lies in the guard's first tier with $\Rord=1.0$ in each. The guard prefers a lower $\dQcr$ in 6 of them and, at equal crossings, lower area distortion plus length excess in 3. The 30 scenarios start from only 20 distinct seed diagrams (Appendix~D.1), and these cases come from 5 of them.
+
+\end{table}
