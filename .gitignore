@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .pytest_cache/
 cache/github_miner/clones/
+# Mined third-party files: mostly unlicensed, never commit (see Appendix E)
+data_raw/
